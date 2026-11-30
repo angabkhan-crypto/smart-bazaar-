@@ -1080,17 +1080,38 @@
     .nearby-card .shop-btn{margin-top:8px;padding:7px 11px;border-radius:8px;border:1px solid #0f766e;background:#0f766e;color:#fff;font-weight:700;cursor:pointer}
     .vendor-loc-box{margin-top:12px;border-top:1px dashed var(--border);padding-top:10px;font-size:.88rem}
     .vendor-loc-box summary{cursor:pointer;font-weight:800}
-    .sb-qr-card{background:#fff;border:1px solid #bfdbfe;border-radius:12px;padding:12px;margin-top:12px}
-    .sb-qr-card img{width:180px;height:180px;background:#fff;border:1px solid #e2e8f0;border-radius:8px}
-    .sb-qr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-      .sb-main-logo{width:56px;height:56px;object-fit:cover;flex:0 0 auto;display:block;border-radius:14px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
-      .edit-price-btn{background:#0f766e;color:#fff;border:1px solid #0f766e;border-radius:8px;padding:6px 10px;cursor:pointer;margin-right:6px}
-  </style>
+  
+    /* ---- Recommended layout: logo beside name, compact header ---- */
+    #home .brand-row{display:flex;align-items:center;justify-content:center;gap:10px}
+    #home .brand-row h1{margin:0;font-size:1.9rem;line-height:1.1}
+    .sb-main-logo{width:56px;height:56px;object-fit:cover;flex:0 0 auto;display:block;border-radius:14px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+    .sb-main-logo-wrap{display:none}
+    #homeTagline{margin-top:6px}
+    .home-hero-banner img{max-height:360px;object-fit:cover}
+  
+/* ===== SB PATCH: notif + image + admin modal ===== */
+.lang-switch-bar{z-index:9999!important}.header{padding-top:34px}
+.sb-notif-card{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10001;display:none;align-items:center;justify-content:center;padding:16px}
+.sb-notif-card.show{display:flex}.sb-notif-inner{background:#fff;border-radius:18px;padding:18px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.sb-notif-icon{font-size:2.2rem}.sb-notif-top{font-size:1.15rem;font-weight:800;margin:6px 0}
+.sb-notif-benefits{text-align:left;font-size:.88rem;color:#334155;padding-left:18px;line-height:1.6}
+.sb-notif-btns{display:flex;gap:8px;margin-top:12px}.sb-notif-btns button{flex:1;padding:11px;border-radius:10px;border:none;font-weight:800;cursor:pointer}
+#sbNotifOn{background:#0f766e;color:#fff}#sbNotifLater{background:#e2e8f0;color:#0f172a}
+#sbNotifNever{width:100%;background:transparent;border:none;color:#64748b;font-size:.82rem;margin-top:8px;cursor:pointer}
+.sb-notif-small{font-size:.78rem;color:#94a3b8}
+.sb-mainadmin-fab{position:static;display:block;width:100%;background:#991b1b;color:#fff;border:none;padding:12px 14px;border-radius:10px;font-weight:800;font-size:.95rem;margin:10px 0;cursor:pointer}
+.sb-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10002;display:none;align-items:flex-end;justify-content:center}
+.sb-modal.show{display:flex}.sb-modal-box{background:#fff;width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.sb-admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.sb-admin-stats div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px;text-align:center}.sb-admin-stats b{display:block;font-size:1.25rem}
+.sb-shop-row{border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:8px}
+.sb-img-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.sb-img-row button{padding:9px 11px;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc;font-weight:700;cursor:pointer}
+.sb-img-preview{width:100%;max-height:180px;object-fit:cover;border-radius:10px;display:none;margin-top:8px;border:1px solid #e2e8f0}
+.sb-img-preview.blocked{filter:blur(18px)}.sb-block-msg{display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:10px;border-radius:8px;font-weight:700;margin-top:8px}
+</style>
 </head>
 <body>
-  <template id="sbLogoTemplate">
-    <span aria-hidden="true" style="font-size:1.3rem;line-height:1">🛍️</span>
-  </template>
+  <!-- Single basket-only logo, home only -->
+  <template id="sbLogoTemplate"></template>
 
   <template id="sbLangSwitchTemplate">
     <div class="lang-switch-bar" role="group" aria-label="Language Switcher">
@@ -1117,6 +1138,16 @@
       />
     </div>
     <main class="main-container">
+      <section class="hero-card">
+        <h2 id="homeHeroTitle">সবকিছু এক প্ল্যাটফর্মে</h2>
+        <p class="description" id="homeHeroDesc">ক্রেতা হিসেবে খুচরা বা পাইকারি পণ্য কিনুন, অথবা নিজের দোকান নিবন্ধন করে ব্যবসা পরিচালনা করুন।</p>
+        <div class="hero-actions">
+          <a class="btn" id="homeShopBtn" href="#customer">🛒 কেনাকাটা শুরু করুন</a>
+          <a class="btn vendor" id="homeVendorBtn" href="#business">🏪 ব্যবসায়ী আবেদন</a>
+          <a class="btn track" id="homeOrdersBtn" href="#myOrders">📋 আমার অর্ডার</a>
+          <a class="btn secondary" id="homeDashBtn" href="#dashboard">🔐 ড্যাশবোর্ড</a>
+        </div>
+      </section>
       <div class="ticker-wrap">
         <span class="ticker-badge" id="tickerBadge">ঘোষণা</span>
         <div class="ticker-marquee">
@@ -1132,16 +1163,7 @@
         <div class="fav-shops-list" id="homeFavShopsList"></div>
       </section>
 
-      <section class="hero-card">
-        <h2 id="homeHeroTitle">সবকিছু এক প্ল্যাটফর্মে</h2>
-        <p class="description" id="homeHeroDesc">ক্রেতা হিসেবে খুচরা বা পাইকারি পণ্য কিনুন, অথবা নিজের দোকান নিবন্ধন করে ব্যবসা পরিচালনা করুন।</p>
-        <div class="hero-actions">
-          <a class="btn" id="homeShopBtn" href="#customer">🛒 কেনাকাটা শুরু করুন</a>
-          <a class="btn vendor" id="homeVendorBtn" href="#business">🏪 ব্যবসায়ী আবেদন</a>
-          <a class="btn track" id="homeOrdersBtn" href="#myOrders">📋 আমার অর্ডার</a>
-          <a class="btn secondary" id="homeDashBtn" href="#dashboard">🔐 ড্যাশবোর্ড</a>
-        </div>
-      </section>
+      
 
       <h3 class="sec-title" id="homeFeaturedTitle">✨ নির্বাচিত পণ্যসমূহ</h3>
       <div id="homeFeaturedGrid" class="product-grid"></div>
@@ -1398,6 +1420,7 @@
     </header>
     <main class="main-container">
       <a class="back" id="dashBackHome" href="#home">← হোম পেজে ফিরুন</a>
+      <button type="button" class="sb-mainadmin-fab" id="sbMainAdminFab">🛡️ Main Admin ড্যাশবোর্ড খুলুন</button>
 
       <div class="dash-net" id="dashNet"></div>
       <div class="loading-banner" id="dashLoadingBanner">⏳ আপনার দোকানের তথ্য ও অর্ডার লোড হচ্ছে...</div>
@@ -1531,19 +1554,6 @@
           <h4 id="vendorShopSettingsTitle">🏪 আমার নিজস্ব দোকান, ডেলিভারি চার্জ ও পেমেন্ট ওয়ালেট</h4>
           <div id="myShopLinkBox" style="font-size:.86rem;color:#334155;margin-bottom:8px;word-break:break-all"></div>
           <button type="button" class="copy-btn" id="copyMyShopLinkBtn">🔗 দোকানের লিঙ্ক কপি করুন</button>
-          <div class="sb-qr-card" id="vendorQrCard">
-            <h4 style="margin:0 0 6px">📷 আমার দোকানের QR কোড</h4>
-            <p style="font-size:.86rem;color:#475569;margin:0 0 10px">স্ক্যান করলে শুধু এই দোকানের পণ্য খুলবে। প্রিন্ট করে দোকানে টাঙাতে পারবেন।</p>
-            <img id="vendorQrImg" alt="Vendor shop QR code" style="display:none">
-            <div id="vendorQrLinkText" style="font-size:.82rem;color:#334155;word-break:break-all;margin-top:8px"></div>
-            <div class="sb-qr-actions">
-              <button type="button" class="copy-btn" id="vendorQrCopyBtn">🔗 লিঙ্ক কপি</button>
-              <button type="button" class="copy-btn" id="vendorQrShareBtn">📤 শেয়ার / পাবলিশ</button>
-              <button type="button" class="copy-btn" id="vendorQrDownloadBtn">⬇️ ডাউনলোড</button>
-              <button type="button" class="copy-btn" id="vendorQrPrintBtn">🖨️ প্রিন্ট</button>
-            </div>
-            <div id="vendorQrMsg" style="font-size:.85rem;color:#065f46;font-weight:700;margin-top:8px;display:none"></div>
-          </div>
 
           <label style="margin-top:12px;font-size:.9rem" id="vendorDelivLabel">🚚 আমার দোকানের ডেলিভারি চার্জ (৳ — ০ দিলে ফ্রি ডেলিভারি)</label>
           <div class="setting-row">
@@ -1619,6 +1629,10 @@
 
               <label id="pImgLabel">পণ্যের ছবির লিংক (ঐচ্ছিক — না দিলে বা লোড না হলে ইমোজি বসবে)</label>
               <input type="url" id="pImg" placeholder="https://... (ঐচ্ছিক)">
+              <div class="sb-img-row"><button type="button" id="sbImgFileBtn">🖼️ ফাইল থেকে</button><button type="button" id="sbImgCamBtn">📷 ক্যামেরা</button><button type="button" id="sbImgClearBtn">✕ ছবি বাদ দিন</button></div>
+              <input type="file" id="sbImgFileInput" accept="image/*" style="display:none"><input type="file" id="sbImgCamInput" accept="image/*" capture="environment" style="display:none">
+              <img id="sbImgPreview" class="sb-img-preview" alt="পণ্যের ছবি প্রিভিউ">
+              <div id="sbBlockMsg" class="sb-block-msg">⛔ এই ছবি / নাম অশ্লীল / অনুপযুক্ত মনে হচ্ছে। ছবিটি Blur করা হয়েছে — এই পণ্য যোগ করা যাবে না।</div>
 
               <div class="row2">
                 <div>
@@ -1733,14 +1747,13 @@
     <footer><p>© 2026 Smart Bazar | সর্বস্বত্ব সংরক্ষিত</p></footer>
   </div>
 
+
+  <div class="sb-notif-card" id="sbNotifCard"><div class="sb-notif-inner"><div class="sb-notif-icon">🔔</div><div class="sb-notif-top">স্বাগতম Smart Bazar-এ 🎉</div><p style="font-size:.88rem;color:#64748b;margin:0">নোটিফিকেশন চালু করলে আপনি সবার আগে সব আপডেট পাবেন।</p><ul class="sb-notif-benefits"><li>✅ <b>নতুন অর্ডার</b> আসলেই সাথে সাথে জানতে পারবেন</li><li>📦 <b>অর্ডার স্ট্যাটাস</b> — কনফার্ম / ডেলিভারি / বাতিল হলে নোটিফিকেশন</li><li>🎁 <b>নতুন অফার ও ছাড়</b> মিস হবে না</li><li>✨ <b>নতুন পণ্য</b> আসলেই প্রথমে দেখতে পারবেন</li></ul><div class="sb-notif-btns"><button type="button" id="sbNotifOn">🔔 নোটিফিকেশন চালু করুন</button><button type="button" id="sbNotifLater">পরে</button></div><button type="button" id="sbNotifNever">বিরক্ত করবো না</button><p class="sb-notif-small">আপনি চাইলে পরে যেকোনো সময় বন্ধ করতে পারবেন।</p></div></div>
+  <div class="sb-modal" id="sbAdminModal"><div class="sb-modal-box"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🛡️ Main Admin ড্যাশবোর্ড</h3><button type="button" id="sbAdminClose" style="border:none;background:#fee2e2;padding:6px 10px;border-radius:8px;font-weight:800;cursor:pointer">✕</button></div><div class="sb-admin-stats"><div><b id="sbStatTotal">0</b><span>মোট দোকান</span></div><div><b id="sbStatApproved">0</b><span>অনুমতি পেয়েছে</span></div><div><b id="sbStatBlocked">0</b><span>Block</span></div></div><p style="font-size:.85rem;color:#64748b">Gate = দোকান সাময়িক বন্ধ থাকবে। সারা জীবন Block = আর কখনো খুলবে না।</p><div id="sbAdminShopList"></div><hr style="margin:16px 0"><h3 style="margin:0">🆕 গত ৭ দিনে দোকানদাররা কী কী নতুন পণ্য যোগ করেছে</h3><p style="font-size:.85rem;color:#64748b">শুধুমাত্র Main Admin দেখবে। কোনো পণ্যে সমস্যা থাকলে নিচ থেকে ডিলিট করে দিতে পারবে। ব্যবসায়ীদের পণ্য যোগ করতে কোনো সমস্যা হবে না।</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button type="button" class="ok-btn" id="sbRecent7Btn">📅 গত ৭ দিন</button><button type="button" class="edit-btn" id="sbRecentAllBtn">📋 সব দেখুন</button></div><div id="sbAdminRecent"></div></div></div>
 <script>
 (function () {
   var logoTpl = document.getElementById("sbLogoTemplate");
-  if (logoTpl && logoTpl.content) {
-    document.querySelectorAll("[data-logo-slot]").forEach(function (slot) {
-      slot.insertBefore(logoTpl.content.cloneNode(true), slot.firstChild);
-    });
-  }
+  /* Single logo: do NOT inject logo into every header. */
 
   var langTpl = document.getElementById("sbLangSwitchTemplate");
   if (langTpl && langTpl.content) {
@@ -2363,41 +2376,8 @@ function loadFavoriteShops() {
 
 var FAVORITE_SHOPS = loadFavoriteShops();
 
-var SB_FAV_SYNCING = false;
-function syncFavoritesToAccount(){
-  try{
-    if(window.SB && window.SB._firebase && window.SB._firebase.auth && window.SB._firebase.auth.currentUser){
-      var u = window.SB._firebase.auth.currentUser;
-      if(window.SB._firebase.db){
-        window.SB._firebase.db.collection("favorites").doc(u.uid).set({shops: FAVORITE_SHOPS, updatedAt: firebase.firestore.FieldValue.serverTimestamp()}, {merge:true}).catch(function(){});
-      }
-    }
-  }catch(e){}
-}
-async function loadFavoritesFromAccount(){
-  try{
-    if(window.SB && window.SB._firebase && window.SB._firebase.auth && window.SB._firebase.auth.currentUser && window.SB._firebase.db){
-      var u = window.SB._firebase.auth.currentUser;
-      var d = await window.SB._firebase.db.collection("favorites").doc(u.uid).get();
-      if(d.exists && Array.isArray(d.data().shops) && d.data().shops.length){
-        SB_FAV_SYNCING = true;
-        FAVORITE_SHOPS = d.data().shops;
-        try{ localStorage.setItem("sb_favorite_shops_v1", JSON.stringify(FAVORITE_SHOPS)); }catch(e){}
-        renderFavoriteShopsBar();
-        SB_FAV_SYNCING = false;
-      }
-    }
-  }catch(e){}
-}
 function saveFavoriteShops(list) {
   FAVORITE_SHOPS = list;
-  if(!SB_FAV_SYNCING) syncFavoritesToAccount();
-  try {
-    if (typeof currentSession !== "undefined" && currentSession && currentSession.uid
-        && window.SB && typeof window.SB.saveFavorites === "function") {
-      window.SB.saveFavorites(currentSession.uid, FAVORITE_SHOPS).catch(function () {});
-    }
-  } catch (e) {}
   try {
     localStorage.setItem("sb_favorite_shops_v1", JSON.stringify(FAVORITE_SHOPS));
   } catch (e) {}
@@ -2461,13 +2441,6 @@ function openFavoriteShopFilter(shopObj) {
   showPage();
 }
 
-function applyShopQueryFromUrl(){
-  try{
-    var q = new URLSearchParams(location.search).get("shop");
-    if(q){ filterShopUid = q; state.query=""; state.cat="সব"; }
-  }catch(e){}
-}
-applyShopQueryFromUrl();
 function renderFavoriteShopsBar() {
   var targets = [
     { titleId: "homeFavTitle", badgeId: "homeFavCountBadge", listId: "homeFavShopsList" },
@@ -3768,14 +3741,7 @@ document.getElementById("orderForm").addEventListener("submit", async function (
       });
     });
 
-    var orderVendorUids = [];
-    cart.forEach(function (c) {
-      var ou = c.ownerUid || "admin";
-      if (orderVendorUids.indexOf(ou) === -1) orderVendorUids.push(ou);
-    });
     var orderPayload = {
-      vendorUids: orderVendorUids,
-      customerUid: (typeof currentSession !== "undefined" && currentSession && currentSession.uid) ? currentSession.uid : "",
       orderCode: orderCode,
       customerName: customerName,
       customerPhone: cleanPhone,
@@ -4298,28 +4264,7 @@ var renderDashboardOrders = null;
       div.innerHTML =
         "<div><b>" + esc(em) + " " + esc(displayProdName(p)) + "</b>" +
         "<small>" + esc(labelCat(p.cat)) + " · ৳ " + fmtNum(p.retail) + " / ৳ " + fmtNum(p.wholesale) + " (" + esc(displayProdUnit(p)) + ")</small></div>" +
-        "<div class='btns'><button type='button' class='edit-price-btn' data-edit-id='" + esc(p.id) + "'>" + (CURRENT_LANG === "en" ? "Change Price" : "দাম বদলান") + "</button><button type='button' class='del-btn' data-del-id='" + esc(p.id) + "'>" + (CURRENT_LANG === "en" ? "Delete" : "মুছুন") + "</button></div>";
-      div.querySelector("[data-edit-id]").addEventListener("click", async function () {
-        var newRetail = prompt(CURRENT_LANG === "en" ? "New retail price:" : "নতুন খুচরা দাম (৳):", String(p.retail || ""));
-        if (newRetail === null) return;
-        var newWholesale = prompt(CURRENT_LANG === "en" ? "New wholesale price:" : "নতুন পাইকারি দাম (৳):", String(p.wholesale || ""));
-        if (newWholesale === null) return;
-        var r = Number(newRetail), w = Number(newWholesale);
-        if (!r || r <= 0 || !w || w <= 0) { alert(CURRENT_LANG === "en" ? "Please enter valid prices." : "সঠিক দাম দিন।"); return; }
-        try {
-          if (typeof window.SB.updateRemoteProduct === "function") {
-            await window.SB.updateRemoteProduct(p.id, { retail: r, wholesale: w });
-          } else {
-            var nextRemote = REMOTE.map(function (item) { return item.id === p.id ? Object.assign({}, item, { retail: r, wholesale: w }) : item; });
-            localStorage.setItem("sb_demo_remote_products", JSON.stringify(nextRemote));
-            window.SB.setRemote(nextRemote);
-          }
-          alert(CURRENT_LANG === "en" ? "Price updated." : "দাম বদলে গেছে ✅");
-        } catch (e) {
-          alert(CURRENT_LANG === "en" ? "Price update failed. Please try again." : "দাম বদলানো যায়নি। আবার চেষ্টা করুন।");
-        }
-        renderMyProductsList();
-      });
+        "<div class='btns'><button type='button' class='del-btn' data-del-id='" + esc(p.id) + "'>" + (CURRENT_LANG === "en" ? "Delete" : "মুছুন") + "</button></div>";
       div.querySelector("[data-del-id]").addEventListener("click", async function () {
         var idToDel = this.getAttribute("data-del-id");
         if (typeof window.SB.deleteRemoteProduct === "function") {
@@ -4433,63 +4378,8 @@ var renderDashboardOrders = null;
     };
   }
 
-  async function syncFavoritesFromCloud() {
-    try {
-      if (!currentSession || !currentSession.uid) return;
-      if (!window.SB || typeof window.SB.loadFavorites !== "function") return;
-      var remote = await window.SB.loadFavorites(currentSession.uid);
-      if (Array.isArray(remote) && remote.length > 0) {
-        FAVORITE_SHOPS = remote;
-        try { localStorage.setItem("sb_favorite_shops_v1", JSON.stringify(FAVORITE_SHOPS)); } catch (e) {}
-        renderFavoriteShopsBar();
-        if (typeof renderProducts === "function") renderProducts();
-      }
-    } catch (e) {}
-  }
-
-  function renderVendorQr() {
-    var box = document.getElementById("vendorQrBox");
-    if (!box) return;
-    if (!currentSession || currentSession.role !== "vendor") { box.style.display = "none"; return; }
-    box.style.display = "block";
-    var shopName = currentSession.shopName || currentSession.shop || "আমার দোকান";
-    var shopLink = location.origin + location.pathname + "?shop=" + encodeURIComponent(currentSession.uid);
-    var qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=" + encodeURIComponent(shopLink);
-    var nameEl = document.getElementById("vendorQrShopName");
-    if (nameEl) nameEl.textContent = "🏪 " + shopName;
-    var img = document.getElementById("vendorQrImg");
-    if (img) { img.src = qrUrl; img.alt = shopName + " QR code"; }
-    var linkEl = document.getElementById("vendorQrLink");
-    if (linkEl) { linkEl.textContent = shopLink; linkEl.href = shopLink; }
-    var dl = document.getElementById("vendorQrDownload");
-    if (dl) { dl.href = qrUrl; dl.download = "amar-dokan-qr.png"; }
-    var copyBtn = document.getElementById("vendorQrCopy");
-    if (copyBtn) copyBtn.onclick = function () {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shopLink).then(function () { showVendorWaFeedback("✅ দোকানের লিংক কপি হয়ে গেছে।"); }).catch(function () { prompt("দোকানের লিংক:", shopLink); });
-      } else { prompt("দোকানের লিংক:", shopLink); }
-    };
-    var shareBtn = document.getElementById("vendorQrShare");
-    if (shareBtn) shareBtn.onclick = function () {
-      if (navigator.share) {
-        navigator.share({ title: shopName, text: shopName + " — Smart Bazar", url: shopLink }).catch(function () {});
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shopLink).then(function () { showVendorWaFeedback("✅ লিংক কপি হয়ে গেছে — এখন যাকে খুশি পাঠিয়ে দাও।"); });
-      } else { prompt("দোকানের লিংক:", shopLink); }
-    };
-    var printBtn = document.getElementById("vendorQrPrint");
-    if (printBtn) printBtn.onclick = function () {
-      var w = window.open("", "_blank");
-      if (!w) { alert("পপ-আপ বন্ধ আছে। QR ছবিতে চাপ দিয়ে ধরে রেখে ডাউনলোড / প্রিন্ট করো।"); return; }
-      w.document.write("<html><head><title>" + shopName + " QR</title></head><body style='text-align:center;font-family:system-ui;padding:24px'><h2>" + shopName + "</h2><img src='" + qrUrl + "' style='width:300px;height:300px'><p style='font-size:14px'>" + shopLink + "</p><p>QR স্ক্যান করলেই দোকানের পণ্য দেখা যাবে</p><script>window.onload=function(){window.print();}<\/script></body></html>");
-      w.document.close();
-    };
-  }
-
   function enterDashboard(session) {
     currentSession = session;
-    syncFavoritesFromCloud();
-    renderVendorQr();
     dashLock.style.display = "none";
     dashBody.style.display = "block";
     var roleTag = session.role === "admin" ? " [Main Admin]" : (CURRENT_LANG === "en" ? " [Merchant]" : " [ব্যবসায়ী]");
@@ -4700,35 +4590,6 @@ var renderDashboardOrders = null;
   }
 })();
 
-// Vendor QR: only own shop, generated from own session uid
-function refreshVendorQr(){
-  var img=document.getElementById("vendorQrImg"); var linkEl=document.getElementById("vendorQrLinkText");
-  if(!img || !linkEl) return;
-  var uid=(typeof currentSession!=="undefined" && currentSession && currentSession.uid) ? currentSession.uid : "";
-  if(!uid){ img.style.display="none"; linkEl.textContent=""; return; }
-  var url=location.origin+location.pathname+"?shop="+encodeURIComponent(uid)+"#customer";
-  linkEl.textContent=url;
-  img.src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=10&data="+encodeURIComponent(url);
-  img.style.display="block";
-  var msg=document.getElementById("vendorQrMsg"); if(msg) msg.style.display="none";
-  var bind=function(id,fn){ var b=document.getElementById(id); if(b) b.onclick=fn; };
-  bind("vendorQrCopyBtn", function(){ copyTextWithFeedback(url, url); });
-  bind("vendorQrShareBtn", function(){
-    if(navigator.share){ navigator.share({title:"Smart Bazar - "+((currentSession&&currentSession.shopName)||"Shop"), text:"আমার দোকানের পণ্য দেখুন", url:url}).catch(function(){}); }
-    else copyTextWithFeedback(url, url);
-  });
-  bind("vendorQrDownloadBtn", function(){
-    var a=document.createElement("a"); a.href=img.src; a.download="smart-bazar-shop-qr.png"; document.body.appendChild(a); a.click(); a.remove();
-  });
-  bind("vendorQrPrintBtn", function(){
-    var w=window.open("","_blank"); if(!w) return;
-    w.document.write("<html><head><title>Shop QR</title></head><body style='text-align:center;font-family:sans-serif'><h2>"+esc(((currentSession&&currentSession.shopName)||"Smart Bazar"))+"</h2><img src='"+img.src+"' style='width:320px;height:320px'><p style='word-break:break-all'>"+esc(url)+"</p><script>window.onload=function(){window.print()}<\/script></body></html>"); w.document.close();
-  });
-}
-// Hook into enterDashboard via polling once: call refreshVendorQr when dashBody becomes visible
-setInterval(function(){ var b=document.getElementById("dashBody"); if(b && b.style.display!=="none") refreshVendorQr(); }, 1500);
-// Load account favorites when Firebase auth ready
-document.addEventListener("DOMContentLoaded", function(){ setTimeout(loadFavoritesFromAccount, 1200); });
 applyLanguageUI();
 showPage();
 </script>
@@ -4828,22 +4689,6 @@ showPage();
       var ref = await db.collection("products").add(Object.assign({}, p, {createdAt: firebase.firestore.FieldValue.serverTimestamp()}));
       return ref.id;
     };
-    window.SB.updateRemoteProduct = async function(id, patch){
-      await db.collection("products").doc(id).update(patch);
-    };
-    window.SB.loadFavorites = async function(uid){
-      var doc = await db.collection("favorites").doc(uid).get();
-      if (!doc.exists) return null;
-      var d = doc.data() || {};
-      return Array.isArray(d.shops) ? d.shops : [];
-    };
-    window.SB.saveFavorites = async function(uid, list){
-      await db.collection("favorites").doc(uid).set({
-        uid: uid,
-        shops: list || [],
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
-    };
     window.SB.deleteRemoteProduct = async function(id){
       await db.collection("products").doc(id).delete();
     };
@@ -4867,39 +4712,10 @@ showPage();
       await db.collection("orders").add(Object.assign({}, orderPayload, {createdAt: firebase.firestore.FieldValue.serverTimestamp()}));
     };
     window.SB.firestoreFetchOrders = async function(query, isPhone){
-      var uid = (auth.currentUser && auth.currentUser.uid) || null;
-      var isAdmin = false;
-      if (uid) {
-        try {
-          var aDoc = await db.collection("admins").doc(uid).get();
-          if (aDoc.exists) {
-            var aData = aDoc.data() || {};
-            isAdmin = (aData.role === "main_admin" && aData.isActive === true);
-          }
-        } catch (e) {}
-      }
+      var snap = await db.collection("orders").orderBy("createdAt","desc").limit(20).get();
       var list = [];
-      var seen = {};
-      function pushSnap(snap) {
-        snap.forEach(function (d) {
-          if (seen[d.id]) return; seen[d.id] = true;
-          var o = d.data(); o.id = d.id; list.push(o);
-        });
-      }
-      try {
-        if (isAdmin) {
-          var snap = await db.collection("orders").orderBy("createdAt", "desc").limit(50).get();
-          pushSnap(snap);
-        } else if (uid) {
-          var vSnap = await db.collection("orders").where("vendorUids", "array-contains", uid).limit(50).get();
-          pushSnap(vSnap);
-          var cSnap = await db.collection("orders").where("customerUid", "==", uid).limit(50).get();
-          pushSnap(cSnap);
-          list.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
-        } else {
-          return [];
-        }
-      } catch (e) { console.warn("orders fetch failed", e); }
+      snap.forEach(function(d){ var o=d.data(); o.id=d.id; list.push(o); });
+      // Filter client-side by phone/code if needed - main script handles display via loadCustomerOrders override below
       return list;
     };
     window.SB.loadCustomerOrders = async function(rawQuery){
@@ -4969,7 +4785,7 @@ showPage();
     auth.onAuthStateChanged(async function(user){
       if(user && window.SB._autoLoginDone!==true){
         // Don't auto-enter dashboard on homepage load - only store session hint
-        window.SB._currentFirebaseUser = user; if(typeof loadFavoritesFromAccount==='function') loadFavoritesFromAccount();
+        window.SB._currentFirebaseUser = user;
       }
     });
     console.log("✅ Smart Bazar Firebase connected: smart-bazaar-4eb42");
@@ -5178,8 +4994,89 @@ showPage();
 })();
 </script>
 
+
+<script>
+/* ===== SB PATCH: 1)Notif 2)Image File/Camera 3)Adult Block 4)Main Admin 5)Last 7 days ===== */
+(function(){
+  function ls(k,fb){try{var v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch(e){return fb}}
+  function setLs(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  /* 1) NOTIFICATION - center card, 1-time permission */
+  (function(){var card=document.getElementById('sbNotifCard');if(!card)return;
+    var never=null,later=0;try{never=localStorage.getItem('sb_notif_never');later=parseInt(localStorage.getItem('sb_notif_later')||'0',10)}catch(e){}
+    if(never==='1')return; if(later&&Date.now()<later)return;
+    setTimeout(function(){card.classList.add('show')},1200);
+    document.getElementById('sbNotifOn').onclick=function(){try{localStorage.setItem('sb_notif_never','1')}catch(e){}card.classList.remove('show');
+      if('Notification' in window){Notification.requestPermission().then(function(p){if(p==='granted'){try{new Notification('Smart Bazar 🎉',{body:'নোটিফিকেশন চালু হয়েছে! নতুন অর্ডার, অফার আর আপডেট পাবেন।'})}catch(e){}}})}else{alert('এই ব্রাউজারে নোটিফিকেশন সাপোর্ট করে না।')}};
+    document.getElementById('sbNotifLater').onclick=function(){try{localStorage.setItem('sb_notif_later',String(Date.now()+24*60*60*1000))}catch(e){}card.classList.remove('show')};
+    document.getElementById('sbNotifNever').onclick=function(){try{localStorage.setItem('sb_notif_never','1')}catch(e){}card.classList.remove('show')};
+  })();
+  /* 2+3) IMAGE + ADULT BLOCK */
+  var SB_IMG_BLOCKED=false;
+  var BAD=['sex','porn','nude','naked','xxx','adult','sexy','চটি','সেক্স','নগ্ন','উলঙ্গ','অশ্লীল','porno','boobs','pussy','dick'];
+  function checkBad(text){var t=String(text||'').toLowerCase();var bad=BAD.some(function(w){return t.indexOf(w)!==-1});
+    SB_IMG_BLOCKED=bad;var msg=document.getElementById('sbBlockMsg');var prev=document.getElementById('sbImgPreview');
+    if(msg)msg.style.display=bad?'block':'none';if(prev)prev.classList.toggle('blocked',bad);return bad;}
+  function setPrev(src){var p=document.getElementById('sbImgPreview');if(!p)return;if(src){p.src=src;p.style.display='block';}else{p.src='';p.style.display='none';}}
+  function readFile(f){if(!f)return;var r=new FileReader();r.onload=function(){var pImg=document.getElementById('pImg');if(pImg)pImg.value=r.result;setPrev(r.result);checkBad(document.getElementById('pName')?document.getElementById('pName').value:'')};r.readAsDataURL(f);}
+  function bind(){var f=document.getElementById('sbImgFileBtn');if(f)f.onclick=function(){document.getElementById('sbImgFileInput').click()};
+    var c=document.getElementById('sbImgCamBtn');if(c)c.onclick=function(){document.getElementById('sbImgCamInput').click()};
+    var fi=document.getElementById('sbImgFileInput');if(fi)fi.onchange=function(){readFile(this.files[0])};
+    var ci=document.getElementById('sbImgCamInput');if(ci)ci.onchange=function(){readFile(this.files[0])};
+    var cl=document.getElementById('sbImgClearBtn');if(cl)cl.onclick=function(){SB_IMG_BLOCKED=false;var p=document.getElementById('pImg');if(p)p.value='';var a=document.getElementById('sbImgFileInput');if(a)a.value='';var b=document.getElementById('sbImgCamInput');if(b)b.value='';setPrev('');checkBad('');};
+    var pn=document.getElementById('pName');if(pn)pn.addEventListener('input',function(){checkBad(this.value)});
+    var pi=document.getElementById('pImg');if(pi)pi.addEventListener('input',function(){var v=this.value.trim();setPrev(v||'');});
+    /* Capture-phase block: existing submit handler runs AFTER this, so blocked product never gets added */
+    var form=document.getElementById('productForm');if(form)form.addEventListener('submit',function(e){if(SB_IMG_BLOCKED||checkBad(pn?pn.value:'')){e.preventDefault();e.stopPropagation();alert('⛔ এই ছবি / নাম অশ্লীল / অনুপযুক্ত — এই পণ্য যোগ করা যাবে না।');}},true);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
+  /* 4+5) MAIN ADMIN MODAL + LAST 7 DAYS */
+  var SB_ADMIN_SHOPS=ls('sb_admin_shops',[]);
+  function saveShops(){setLs('sb_admin_shops',SB_ADMIN_SHOPS)}
+  function allProducts(){var list=[];try{if(Array.isArray(window.PRODUCTS))list=list.concat(window.PRODUCTS)}catch(e){}try{var r=ls('sb_demo_remote_products',[]);r.forEach(function(p){if(!list.some(function(x){return x.id===p.id}))list.push(p)})}catch(e){}return list;}
+  function renderAdmin(){
+    var apps=ls('sb_demo_apps',[]);
+    // Merge apps into admin shop list (keep Gate/Block state)
+    apps.forEach(function(a){var uid=a.uid||a.id;if(!SB_ADMIN_SHOPS.some(function(s){return s.uid===uid})){SB_ADMIN_SHOPS.push({uid:uid,name:a.businessName||'দোকান',owner:a.ownerName||'',status:a.status||'pending'})}});
+    saveShops();
+    var tot=document.getElementById('sbStatTotal');if(tot)tot.textContent=SB_ADMIN_SHOPS.length;
+    var ap=document.getElementById('sbStatApproved');if(ap)ap.textContent=SB_ADMIN_SHOPS.filter(function(s){return s.status==='approved'}).length;
+    var bl=document.getElementById('sbStatBlocked');if(bl)bl.textContent=SB_ADMIN_SHOPS.filter(function(s){return s.status==='blocked'}).length;
+    var listEl=document.getElementById('sbAdminShopList');if(listEl){listEl.innerHTML='';if(!SB_ADMIN_SHOPS.length)listEl.innerHTML='<div class="empty">এখনো কোনো দোকান নেই।</div>';
+      SB_ADMIN_SHOPS.forEach(function(sh){var d=document.createElement('div');d.className='sb-shop-row';
+        d.innerHTML='<b>🏪 '+String(sh.name||'').replace(/</g,'&lt;')+'</b> <small>('+String(sh.owner||'')+')</small> <span class="badge">'+String(sh.status||'pending')+'</span><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button type="button" class="ok-btn" data-act="approved">✅ অনুমতি দিন</button><button type="button" class="edit-btn" data-act="gate">🚪 Gate (সাময়িক বন্ধ)</button><button type="button" class="del-btn" data-act="blocked">⛔ সারা জীবন Block</button></div>';
+        d.querySelectorAll('button').forEach(function(b){b.onclick=function(){sh.status=b.getAttribute('data-act');saveShops();renderAdmin();}});
+        listEl.appendChild(d);});}
+    renderRecent('7');
+  }
+  function renderRecent(mode){
+    var box=document.getElementById('sbAdminRecent');if(!box)return;box.innerHTML='';
+    var cutoff=Date.now()-7*24*60*60*1000;
+    var prods=allProducts().filter(function(p){if(mode==='7'){var ts=p.createdAt||p.created||0;if(typeof ts==='string')ts=Date.parse(ts)||0;return ts>=cutoff;}return true;});
+    // Only vendor products (not base Smart Bazar demo) if possible
+    var vendorProds=prods.filter(function(p){return p.ownerUid&&p.ownerUid!=='admin'});
+    var show=vendorProds.length?vendorProds:prods;
+    show=show.slice().sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)}).slice(0,50);
+    if(!show.length){box.innerHTML='<div class="empty">গত ৭ দিনে কোনো নতুন পণ্য যোগ হয়নি।</div>';return;}
+    show.forEach(function(p){var d=document.createElement('div');d.className='sb-shop-row';
+      var when=p.createdAt?new Date(p.createdAt).toLocaleString('bn-BD'):'';
+      d.innerHTML='<b>'+String(p.name||'').replace(/</g,'&lt;')+'</b> <small>🏪 '+String(p.shop||'')+' · ৳ '+String(p.retail||'')+' · '+String(p.cat||'')+' · '+when+'</small><br>'+(p.img?'<img src="'+String(p.img).replace(/"/g,'')+'" style="width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-top:6px">':'')+'<div style="margin-top:8px"><button type="button" class="del-btn" data-del="'+String(p.id||'')+'">🗑️ এই পণ্য ডিলিট</button></div>';
+      var del=d.querySelector('[data-del]');if(del)del.onclick=function(){if(!confirm('এই পণ্যটি ডিলিট করবেন?'))return;
+        var rem=ls('sb_demo_remote_products',[]).filter(function(x){return String(x.id)!==String(p.id)});setLs('sb_demo_remote_products',rem);
+        if(window.SB&&window.SB.deleteRemoteProduct){try{window.SB.deleteRemoteProduct(p.id)}catch(e){}}
+        renderRecent(mode);alert('পণ্য ডিলিট হয়েছে।');};
+      box.appendChild(d);});
+  }
+  var fab=document.getElementById('sbMainAdminFab');if(fab)fab.onclick=function(){renderAdmin();var m=document.getElementById('sbAdminModal');if(m)m.classList.add('show');};
+  var closeBtn=document.getElementById('sbAdminClose');if(closeBtn)closeBtn.onclick=function(){document.getElementById('sbAdminModal').classList.remove('show');};
+  var m=document.getElementById('sbAdminModal');if(m)m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('show')});
+  var b7=document.getElementById('sbRecent7Btn');if(b7)b7.onclick=function(){renderRecent('7')};
+  var ba=document.getElementById('sbRecentAllBtn');if(ba)ba.onclick=function(){renderRecent('all')};
+})();
+</script>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
 </html>
+
+
 
 
   
