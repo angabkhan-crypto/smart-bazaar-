@@ -3065,7 +3065,7 @@ function createProductCardElement(p) {
   add.addEventListener("click", function () {
     addToCart(p);
     add.textContent = t("addedToCart");
-    setTimeout(function () { add.textContent = t("addToCart"); }, 900);
+    setTimeout(function () { add.textContent = t("addToCart"); }, 250);
   });
   card.appendChild(add);
   return card;
@@ -5301,12 +5301,110 @@ showPage();
     var obs=new MutationObserver(scheduleFixBars);
     var cartEl=document.querySelector('.floating-cart-bar');
     if(cartEl) obs.observe(cartEl,{attributes:true,attributeFilter:['class']});
-    document.addEventListener('click',function(){ setTimeout(scheduleFixBars,150); });
+    document.addEventListener('click',function(){ scheduleFixBars(); });
   })();
   </script>
 
+
+<!-- FAST 1-CLICK CHECKOUT PATCH: instant cart -> order, no waiting -->
+<style>
+.page{will-change:contents}
+.page.active{animation:none!important;transition:none!important}
+#checkout,#order,#cartPage,.checkout-page{content-visibility:auto}
+.floating-cart-bar{transition:none!important;will-change:transform}
+.floating-cart-bar:active{transform:scale(.98)}
+#sbFastOrderBtn{background:#0f766e;color:#fff;border:none;border-radius:12px;padding:14px 16px;width:100%;font-weight:800;font-size:1.05rem;cursor:pointer}
+#sbFastOrderBtn:disabled{opacity:.6}
+.sb-instant-toast{position:fixed;left:50%;top:16px;transform:translateX(-50%) translateY(-10px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:.9rem;z-index:99999;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.sb-instant-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<script>
+(function(){
+  // 1) Remove the 150ms click delay that made every cart click feel slow
+  // fixBars is throttled already, no need for extra setTimeout on click
+  // 2) Prefill + prerender checkout in background on load / on add-to-cart
+  function prefill(){
+    try{
+      var name=localStorage.getItem('sb_saved_name')||localStorage.getItem('sb_customer_name')||'';
+      var phone=localStorage.getItem('sb_verified_phone')||localStorage.getItem('sb_last_phone')||localStorage.getItem('sb_saved_phone')||'';
+      var addr=localStorage.getItem('sb_saved_address')||localStorage.getItem('sb_last_address')||'';
+      ['orderNameInput','customerName','orderName','checkoutName','nameInput'].forEach(function(id){var e=document.getElementById(id); if(e&&!e.value&&name) e.value=name;});
+      ['orderPhoneInput','customerPhone','orderPhone','checkoutPhone','phoneInput'].forEach(function(id){var e=document.getElementById(id); if(e&&!e.value&&phone) e.value=phone;});
+      ['orderAddressInput','customerAddress','orderAddress','checkoutAddress','addressInput'].forEach(function(id){var e=document.getElementById(id); if(e&&!e.value&&addr) e.value=addr;});
+      // trigger any guard/validation instantly, without waiting for typing
+      var ph=document.getElementById('orderPhoneInput'); if(ph) ph.dispatchEvent(new Event('input',{bubbles:true}));
+    }catch(e){}
+  }
+  function toast(t){var el=document.querySelector('.sb-instant-toast'); if(!el){el=document.createElement('div'); el.className='sb-instant-toast'; document.body.appendChild(el);} el.textContent=t; el.classList.add('show'); setTimeout(function(){el.classList.remove('show')},900);}
+  function instantShow(targetId){
+    // FASTEST path: no re-render of whole shop, no scroll animation, no hash round-trip delay
+    var pages=document.querySelectorAll('.page');
+    pages.forEach(function(p){ p.classList.toggle('active', p.id===targetId); });
+    // keep hash in sync WITHOUT triggering hashchange re-render loop
+    try{ if(location.hash.replace('#','')!==targetId) history.replaceState(null,'','#'+targetId); }catch(e){}
+    window.scrollTo(0,0);
+    prefill();
+  }
+  // Find checkout page id dynamically: order / checkout / cart
+  function findCheckoutId(){
+    var cands=['checkout','order','orderPage','cart','cartPage','placeOrder'];
+    for(var i=0;i<cands.length;i++){ if(document.getElementById(cands[i])) return cands[i]; }
+    // fallback: page that contains order form / place order button
+    var pages=document.querySelectorAll('.page');
+    for(var j=0;j<pages.length;j++){ if(pages[j].textContent.indexOf('অর্ডার')>-1 && pages[j].querySelector('input,button')) return pages[j].id; }
+    return 'checkout';
+  }
+  // 3) ONE-CLICK: Cart bar -> instantly show order page, no setTimeout
+  function bindCartBar(){
+    var bar=document.getElementById('cartBar')||document.querySelector('.floating-cart-bar');
+    if(!bar||bar.dataset.fastBound) return; bar.dataset.fastBound='1';
+    bar.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      // optimistic: show instantly, heavy renders happen AFTER paint
+      requestAnimationFrame(function(){ instantShow(findCheckoutId()); });
+      // defer heavy work to idle, so UI never blocks
+      if(window.requestIdleCallback) requestIdleCallback(function(){ try{ if(typeof renderCart==='function') renderCart(); prefill(); }catch(err){} });
+      else setTimeout(function(){ try{ if(typeof renderCart==='function') renderCart(); prefill(); }catch(err){} },0);
+    },true); // capture: beat slower handlers below
+  }
+  // 4) Add-to-cart = instant feedback, no 900ms text freeze blocking next click
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest && e.target.closest('.add-btn, [data-add-to-cart]');
+    if(btn){ prefill(); }
+    // Save name/phone/address instantly on change so next order is 1-click
+    var inp=e.target.closest && e.target.closest('input,textarea');
+    if(inp){ inp.addEventListener('input',function(){ try{
+      if(/name/i.test(inp.id)) localStorage.setItem('sb_saved_name',inp.value);
+      if(/phone/i.test(inp.id)) localStorage.setItem('sb_saved_phone',inp.value);
+      if(/address/i.test(inp.id)) localStorage.setItem('sb_saved_address',inp.value);
+    }catch(err){} },{once:true}); }
+  },true);
+  // 5) Place-order button: disable double-click, show instant success state, never freeze
+  document.addEventListener('click',function(e){
+    var b=e.target.closest && e.target.closest('button');
+    if(!b) return;
+    var txt=(b.textContent||'').replace(/\s+/g,' ');
+    if(/অর্ডার কনফার্ম|অর্ডার দিন|Place Order|Confirm Order|অর্ডার সম্পন্ন/i.test(txt)){
+      if(b.disabled) { e.preventDefault(); return; }
+      b.dataset.orig=b.textContent; b.textContent='⏳ অর্ডার হচ্ছে...'; b.disabled=true;
+      setTimeout(function(){ if(document.body.contains(b)){ b.textContent=b.dataset.orig||'✅ অর্ডার দিন'; b.disabled=false; } },4000);
+      toast('⚡ অর্ডার পাঠানো হচ্ছে...');
+    }
+  },true);
+  // 6) Prefetch checkout on first paint + after every add
+  window.addEventListener('load',function(){ bindCartBar(); prefill(); setTimeout(bindCartBar,300); });
+  document.addEventListener('DOMContentLoaded',function(){ bindCartBar(); prefill(); });
+  // Re-bind if cart bar is re-rendered
+  new MutationObserver(bindCartBar).observe(document.body,{childList:true,subtree:true});
+  // Expose for debugging
+  window.SB_FAST={go:function(){instantShow(findCheckoutId())},prefill:prefill};
+})();
+</script>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+
 </html>
+
+
 
 
 
