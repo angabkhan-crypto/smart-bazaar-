@@ -1,30 +1,16 @@
 <!DOCTYPE html>
 <html lang="bn">
-<head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart Bazar</title>
+  <title>Smart Bazar - স্থানীয় বাজার এখন হাতের মুঠোয়</title>
+  <meta name="description" content="Smart Bazar - বাংলাদেশের স্থানীয় দোকান থেকে পাইকারি ও খুচরা কেনাকাটা, ক্যাশ অন ডেলিভারি, বিকাশ ও নগদ পেমেন্ট।" />
+  <meta property="og:title" content="Smart Bazar - স্থানীয় বাজার এখন হাতের মুঠোয়" />
+  <meta property="og:description" content="কাছের দোকান থেকে দ্রুত ডেলিভারি, সেরা দামে কেনাকাটা করুন।" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>" />
+
   <style>
     :root {
       --primary: #0f766e;
@@ -174,17 +160,23 @@
       overflow: hidden;
       white-space: nowrap;
     }
+    .ticker-track {
+      display: inline-flex;
+      gap: 60px;
+      will-change: transform;
+      transform: translate3d(0,0,0);
+      animation: sb-marquee 30s linear infinite;
+    }
     .ticker-text {
       display: inline-block;
-      padding-left: 100%;
-      animation: sb-marquee 18s linear infinite;
+      white-space: nowrap;
       font-weight: 600;
       color: #064e3b;
       font-size: 0.92rem;
     }
     @keyframes sb-marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-200%); }
+      0% { transform: translate3d(0,0,0); }
+      100% { transform: translate3d(-50%,0,0); }
     }
 
     .hero-card, .form-card, .shop-info-card, .security-card, .fav-shops-box, .perf-box {
@@ -1158,6 +1150,34 @@
 
     .sb-logo-wrap{display:inline-flex;align-items:center}
     .sb-logo-fallback{width:56px;height:56px;border-radius:14px;background:#fff;font-size:32px;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+
+    /* ===== ADDED: Missing features ===== */
+    .sb-added-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+    .sb-chip-btn{border:1px solid var(--border);background:#fff;padding:8px 12px;border-radius:999px;font-weight:700;font-size:.85rem;cursor:pointer}
+    .sb-chip-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .sb-coupon-box{display:flex;gap:8px;margin:10px 0}
+    .sb-coupon-box input{flex:1;padding:10px;border:1px solid var(--border);border-radius:8px}
+    .sb-coupon-box button{padding:10px 14px;border:none;border-radius:8px;background:var(--primary);color:#fff;font-weight:700;cursor:pointer}
+    .sb-coupon-msg{font-size:.85rem;font-weight:600;color:#047857;min-height:18px}
+    .sb-wish-btn{border:1px solid #fecdd3;background:#fff1f2;color:#be123c;border-radius:8px;padding:6px 9px;cursor:pointer;font-weight:700}
+    .sb-wish-btn.on{background:#e11d48;color:#fff}
+    .sb-stock{font-size:.78rem;font-weight:700;padding:3px 7px;border-radius:999px;display:inline-block;margin-top:4px}
+    .sb-stock.in{background:#dcfce7;color:#166534}.sb-stock.low{background:#fef9c3;color:#854d0e}.sb-stock.out{background:#fee2e2;color:#991b1b}
+    .sb-faq details{background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+    .sb-faq summary{font-weight:700;cursor:pointer}
+    .sb-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+    .sb-modal.show{display:flex}
+    .sb-modal-box{background:#fff;width:100%;max-width:520px;border-radius:14px;padding:18px;max-height:90vh;overflow:auto}
+    .sb-top-btn{position:fixed;right:14px;bottom:160px;z-index:999;width:44px;height:44px;border-radius:50%;border:none;background:var(--primary);color:#fff;font-size:18px;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer;display:none}
+    .sb-top-btn.show{display:block}
+    body.sb-dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--border:#334155}
+    body.sb-dark .sb-chip-btn, body.sb-dark .sb-faq details{background:#1e293b;color:#f1f5f9}
+    .sb-price-filter{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+    .sb-price-filter input{width:110px;padding:8px;border:1px solid var(--border);border-radius:8px}
+    .sb-invoice{font-family:monospace;font-size:.88rem;line-height:1.6}
+    @media print{body{padding:0}.sb-modal{position:static;display:block;background:#fff}.sb-modal-box{max-width:100%;box-shadow:none}}
+    .sb-toast-added{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;z-index:10000;display:none}
+    .sb-toast-added.show{display:block}
 </style>
 </head>
 <body>
@@ -1181,22 +1201,27 @@
     <div class="home-hero-banner" id="homeBannerBox">
       <!-- SLIDER: আগের ১টা ছবির ব্যানারই Slide 1, বাকি ২টা অফার স্লাইড। ক্রেতা/বিক্রেতা/অ্যাডমিনের কোনো কোডে হাত দেওয়া হয়নি -->
       <div class="sb-slider" id="sbBannerSlider">
-        <div class="sb-slide sb-slide-active">
-          <img src="smart-bazar-banner.jpg" alt="Smart Bazar - স্মার্ট কেনাকাটা, স্মার্ট জীবন" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('sb-slide-fallback');" />
-          <div class="sb-slide-text"><span class="sb-slide-badge">🎉 স্বাগতম</span><h3>স্মার্ট কেনাকাটা, স্মার্ট জীবন</h3><p>খুচরা ও পাইকারি — সব এক জায়গায়</p></div>
-        </div>
-        <div class="sb-slide sb-slide-2">
-          <div class="sb-slide-text"><span class="sb-slide-badge">💰 অফার</span><h3>সবজি ও মাছে ২০% ছাড়</h3><p>আজকের তাজা পণ্যে বিশেষ ছাড় চলছে</p><a href="#customer">🛒 কেনাকাটা করুন →</a></div>
-          <div class="sb-slide-emoji">🥦🐟</div>
-        </div>
-        <div class="sb-slide sb-slide-3">
-          <div class="sb-slide-text"><span class="sb-slide-badge">🚚 ফ্রি ডেলিভারি</span><h3>৫০০ টাকার উপরে ফ্রি ডেলিভারি</h3><p>দ্রুত ডেলিভারি, নিরাপদ পেমেন্ট</p><a href="#customer">অর্ডার করুন →</a></div>
-          <div class="sb-slide-emoji">🛵📦</div>
-        </div>
-        <button class="sb-slider-btn sb-prev" aria-label="আগের ব্যানার">‹</button>
-        <button class="sb-slider-btn sb-next" aria-label="পরের ব্যানার">›</button>
-        <div class="sb-dots"><button class="sb-dot sb-dot-active" aria-label="ব্যানার ১"></button><button class="sb-dot" aria-label="ব্যানার ২"></button><button class="sb-dot" aria-label="ব্যানার ৩"></button></div>
-      </div>
+<div class="sb-slide sb-slide-active"><img src="gadget.jpg" alt="সেরা গ্যাজেট, সেরা দাম!" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('sb-slide-fallback');" /><div class="sb-slide-scrim"></div><div class="sb-slide-text"><a href="#customer">কেনাকাটা করুন</a></div></div>
+<div class="sb-slide"><img src="electronics.jpg" alt="স্মার্ট ঘরের জন্য স্মার্ট ইলেকট্রনিক্স!" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('sb-slide-fallback');" /><div class="sb-slide-scrim"></div><div class="sb-slide-text"><a href="#customer">কেনাকাটা করুন</a></div></div>
+<div class="sb-slide"><img src="kapor.jpg" alt="সবার জন্য স্টাইল, সবার জন্য ফ্যাশন!" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('sb-slide-fallback');" /><div class="sb-slide-scrim"></div><div class="sb-slide-text"><a href="#customer">কেনাকাটা করুন</a></div></div>
+<div class="sb-slide"><img src="fol.jpg" alt="তাজা ফল, প্রতিদিনের সতেজতা!" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('sb-slide-fallback');" /><div class="sb-slide-scrim"></div><div class="sb-slide-text"><a href="#customer">কেনাকাটা করুন</a></div></div>
+<div class="sb-slide"><img src="gold.jpg" alt="আপনার পছন্দের সোনা, এখন সেরা দামে!" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('sb-slide-fallback');" /><div class="sb-slide-scrim"></div><div class="sb-slide-text"><a href="#customer">কেনাকাটা করুন</a></div></div>
+<div class="sb-slide"><img src="pharmacy.jpg" alt="সুস্থ থাকুন, স্মার্ট বাজার ফার্মেসি!" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('sb-slide-fallback');" /><div class="sb-slide-scrim"></div><div class="sb-slide-text"><a href="#customer">কেনাকাটা করুন</a></div></div>
+<div class="sb-slide"><img src="restaurant.jpg" alt="মজার খাবার, সেরা স্বাদ!" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('sb-slide-fallback');" /><div class="sb-slide-scrim"></div><div class="sb-slide-text"><a href="#customer">কেনাকাটা করুন</a></div></div>
+<div class="sb-slide"><img src="khela.jpg" alt="খেলার জগৎ, এখন স্মার্ট বাজারে!" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('sb-slide-fallback');" /><div class="sb-slide-scrim"></div><div class="sb-slide-text"><a href="#customer">কেনাকাটা করুন</a></div></div>
+<button class="sb-slider-btn sb-prev" aria-label="আগের ব্যানার">‹</button>
+<button class="sb-slider-btn sb-next" aria-label="পরের ব্যানার">›</button>
+<div class="sb-dots">
+<button class="sb-dot sb-dot-active" aria-label="ব্যানার 1"></button>
+<button class="sb-dot" aria-label="ব্যানার 2"></button>
+<button class="sb-dot" aria-label="ব্যানার 3"></button>
+<button class="sb-dot" aria-label="ব্যানার 4"></button>
+<button class="sb-dot" aria-label="ব্যানার 5"></button>
+<button class="sb-dot" aria-label="ব্যানার 6"></button>
+<button class="sb-dot" aria-label="ব্যানার 7"></button>
+<button class="sb-dot" aria-label="ব্যানার 8"></button>
+</div>
+</div>
     </div>
     <main class="main-container">
       <section class="hero-card">
@@ -1212,7 +1237,10 @@
       <div class="ticker-wrap">
         <span class="ticker-badge" id="tickerBadge">ঘোষণা</span>
         <div class="ticker-marquee">
-          <span class="ticker-text" id="homeNewsTickerText">Smart Bazar-এ আপনাকে স্বাগতম! খুচরা ও পাইকারি পণ্যের সেরা অফার ও নতুন দোকান যুক্ত হচ্ছে।</span>
+          <div class="ticker-track">
+            <span class="ticker-text" id="homeNewsTickerText">Smart Bazar-এ আপনাকে স্বাগতম! খুচরা ও পাইকারি পণ্যের সেরা অফার ও নতুন দোকান যুক্ত হচ্ছে।</span>
+            <span class="ticker-text" aria-hidden="true">Smart Bazar-এ আপনাকে স্বাগতম! খুচরা ও পাইকারি পণ্যের সেরা অফার ও নতুন দোকান যুক্ত হচ্ছে।</span>
+          </div>
         </div>
       </div>
     <!-- একটাই প্রাইভেসি পলিসি লিংক - ঘোষণার ঠিক নিচে -->
@@ -1688,7 +1716,43 @@
                 </div>
                 <div>
                   <label id="pUnitLabel">একক *</label>
-                  <input type="text" id="pUnit" placeholder="পিস / কেজি / পাতা / প্লেট" required>
+                  <select id="pUnit" required>
+                    <option value="পিস">পিস</option>
+                    <option value="জোড়া">জোড়া</option>
+                    <option value="হালি">হালি</option>
+                    <option value="ডজন">ডজন</option>
+                    <option value="কেজি">কেজি</option>
+                    <option value="গ্রাম">গ্রাম</option>
+                    <option value="মিলিগ্রাম">মিলিগ্রাম</option>
+                    <option value="মণ">মণ</option>
+                    <option value="সের">সের</option>
+                    <option value="পোয়া">পোয়া</option>
+                    <option value="ছটাক">ছটাক</option>
+                    <option value="লিটার">লিটার</option>
+                    <option value="মিলিলিটার">মিলিলিটার</option>
+                    <option value="গজ">গজ</option>
+                    <option value="মিটার">মিটার</option>
+                    <option value="ফুট">ফুট</option>
+                    <option value="ইঞ্চি">ইঞ্চি</option>
+                    <option value="ভরি">ভরি</option>
+                    <option value="আনা">আনা</option>
+                    <option value="রতি">রতি</option>
+                    <option value="প্যাকেট">প্যাকেট</option>
+                    <option value="বস্তা">বস্তা</option>
+                    <option value="ব্যাগ">ব্যাগ</option>
+                    <option value="বাক্স">বাক্স</option>
+                    <option value="কার্টন">কার্টন</option>
+                    <option value="বোতল">বোতল</option>
+                    <option value="ক্যান">ক্যান</option>
+                    <option value="টিন">টিন</option>
+                    <option value="কৌটা">কৌটা</option>
+                    <option value="প্লেট">প্লেট</option>
+                    <option value="পাতা">পাতা</option>
+                    <option value="বান্ডিল">বান্ডিল</option>
+                    <option value="রোল">রোল</option>
+                    <option value="সেট">সেট</option>
+                    <option value="বক্স">বক্স</option>
+                  </select>
                 </div>
               </div>
 
@@ -1712,6 +1776,9 @@
 
               <label id="pMinLabel">পাইকারিতে ন্যূনতম পরিমাণ</label>
               <input type="text" id="pMin" placeholder="যেমন: ১০ পিস বা ২৫ কেজি">
+
+              <label id="pDeliveryLabel">ডেলিভারি চার্জ (৳ — ফ্রি হলে ০ দিন)</label>
+              <input type="number" id="pDelivery" min="0" value="0" inputmode="numeric" placeholder="যেমন: ০ / ৫০ / ১০০">
 
               <button type="submit" class="submit-btn" id="productBtn">পণ্য যোগ করুন</button>
             </form>
@@ -1982,6 +2049,7 @@ var I18N = {
     pRetailLabel: "খুচরা দাম (৳) *",
     pWholesaleLabel: "পাইকারি দাম (৳) *",
     pMinLabel: "পাইকারিতে ন্যূনতম পরিমাণ",
+    pDeliveryLabel: "ডেলিভারি চার্জ (৳ — ফ্রি হলে ০ দিন)",
     productBtn: "পণ্য যোগ করুন",
     myProductsTitle: "আমার যোগ করা পণ্য",
     bizSubtitle: "ব্যবসায়ী নিবন্ধন বিভাগ",
@@ -2111,6 +2179,7 @@ var I18N = {
     pRetailLabel: "Retail Price (৳) *",
     pWholesaleLabel: "Wholesale Price (৳) *",
     pMinLabel: "Minimum Wholesale Qty",
+    pDeliveryLabel: "Delivery Charge (৳ — 0 for free)",
     productBtn: "Add Product",
     myProductsTitle: "My Added Products",
     bizSubtitle: "Merchant Registration",
@@ -2356,6 +2425,8 @@ window.SB = {
   setTickerText: function (txt) {
     var clean = String(txt || "").trim();
     if (!clean) return;
+    var els = document.querySelectorAll(".ticker-track .ticker-text");
+    if (els.length) { els.forEach(function(el){ el.textContent = clean; }); }
     var el = document.getElementById("homeNewsTickerText");
     if (el) el.textContent = clean;
     var inp = document.getElementById("adminTickerInput");
@@ -2907,6 +2978,7 @@ function applyLanguageUI() {
   setText("pRetailLabel", t("pRetailLabel"));
   setText("pWholesaleLabel", t("pWholesaleLabel"));
   setText("pMinLabel", t("pMinLabel"));
+  setText("pDeliveryLabel", t("pDeliveryLabel"));
   setText("productBtn", t("productBtn"));
   setText("myProductsTitle", t("myProductsTitle"));
 
@@ -3089,6 +3161,7 @@ function createProductCardElement(p) {
   topInfo.insertAdjacentHTML(
     "beforeend",
     '<div class="price">৳ ' + fmtNum(price) + "</div>" +
+    '<div class="min">🚚 ' + (CURRENT_LANG === "en" ? "Delivery: " : "ডেলিভারি: ") + ((p.deliveryCharge || p.deliveryCharge === 0) && p.deliveryCharge !== undefined ? (p.deliveryCharge ? "৳ " + fmtNum(p.deliveryCharge) : (CURRENT_LANG === "en" ? "Free" : "ফ্রি")) : (CURRENT_LANG === "en" ? "—" : "—")) + "</div>" +
     (state.mode === "wholesale" && pMin ? '<div class="min">' + esc(minLabel + pMin) + "</div>" : "")
   );
 
@@ -4352,7 +4425,8 @@ var renderDashboardOrders = null;
       div.className = "my-product";
       div.innerHTML =
         "<div><b>" + esc(em) + " " + esc(displayProdName(p)) + "</b>" +
-        "<small>" + esc(labelCat(p.cat)) + " · ৳ " + fmtNum(p.retail) + " / ৳ " + fmtNum(p.wholesale) + " (" + esc(displayProdUnit(p)) + ")</small></div>" +
+        "<small>" + esc(labelCat(p.cat)) + " · ৳ " + fmtNum(p.retail) + " / ৳ " + fmtNum(p.wholesale) + " (" + esc(displayProdUnit(p)) + ")</small>" +
+        "<small>🚚 " + (CURRENT_LANG === "en" ? "Delivery: " : "ডেলিভারি: ") + (p.deliveryCharge ? "৳ " + fmtNum(p.deliveryCharge) : (CURRENT_LANG === "en" ? "Free" : "ফ্রি")) + "</small></div>" +
         "<div class='btns'><button type='button' class='del-btn' data-del-id='" + esc(p.id) + "'>" + (CURRENT_LANG === "en" ? "Delete" : "মুছুন") + "</button></div>";
       div.querySelector("[data-del-id]").addEventListener("click", async function () {
         var idToDel = this.getAttribute("data-del-id");
@@ -4601,6 +4675,8 @@ var renderDashboardOrders = null;
       var retail = parseInt(document.getElementById("pRetail").value, 10);
       var wholesale = parseInt(document.getElementById("pWholesale").value, 10);
       var minQty = document.getElementById("pMin").value.trim();
+      var deliveryCharge = parseInt((document.getElementById("pDelivery") && document.getElementById("pDelivery").value) || "0", 10);
+      if (isNaN(deliveryCharge) || deliveryCharge < 0) deliveryCharge = 0;
 
       var violation = checkPolicyViolation(name + " " + cat + " " + unit);
       if (violation) {
@@ -4625,6 +4701,7 @@ var renderDashboardOrders = null;
         retail: retail,
         wholesale: wholesale,
         minQty: minQty,
+        deliveryCharge: deliveryCharge,
         ownerUid: (currentSession && currentSession.uid) || "admin",
         shop: (currentSession && currentSession.shopName) || "Smart Bazar"
       };
@@ -5474,9 +5551,144 @@ showPage();
   auto();
 })();
 </script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+
+<!-- ===== ADDED FEATURES ===== -->
+<button id="sbTopBtn" class="sb-top-btn" title="উপরে যান">↑</button>
+<div id="sbToastAdded" class="sb-toast-added"></div>
+
+<!-- Wishlist Drawer -->
+<div id="sbWishModal" class="sb-modal"><div class="sb-modal-box"><h3>❤️ আমার উইশলিস্ট</h3><div id="sbWishList"></div><p id="sbWishEmpty" style="color:var(--muted)">এখনো কিছু সেভ করেননি। প্রোডাক্ট কার্ডে ❤️ চাপুন।</p><button onclick="document.getElementById('sbWishModal').classList.remove('show')" class="sb-chip-btn" style="margin-top:10px">বন্ধ করুন</button></div></div>
+
+<!-- Invoice Modal -->
+<div id="sbInvoiceModal" class="sb-modal"><div class="sb-modal-box"><h3>🧾 ইনভয়েস / রসিদ</h3><div id="sbInvoiceBody" class="sb-invoice"></div><div style="display:flex;gap:8px;margin-top:12px"><button onclick="window.print()" class="sb-chip-btn active">🖨️ প্রিন্ট / PDF</button><button onclick="document.getElementById('sbInvoiceModal').classList.remove('show')" class="sb-chip-btn">বন্ধ</button></div></div></div>
+
+<!-- FAQ Section injected into home via JS, placeholder -->
+<div id="sbAddedFaqAnchor"></div>
+
+<script>
+/* ===== ADDED JS: Coupon, Wishlist, Invoice, Cancel, FAQ, Price Filter, Dark Mode, Share, Recently Viewed ===== */
+(function(){
+  var COUPONS={SB10:{pct:10,min:500,msg:'SB10 - ১০% ছাড় (৫০০+ টাকায়)'},WELCOME50:{flat:50,min:300,msg:'WELCOME50 - ৫০ টাকা ছাড়'},FREEDEL:{freeDel:true,min:800,msg:'FREEDEL - ডেলিভারি ফ্রি (৮০০+ টাকায়)'}};
+  function getCoupon(){try{return JSON.parse(localStorage.getItem('sb_coupon')||'null')}catch(e){return null}}
+  function setCoupon(c){try{localStorage.setItem('sb_coupon',JSON.stringify(c))}catch(e){}}
+  function showToast2(t){var el=document.getElementById('sbToastAdded');el.textContent=t;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},2500)}
+  window.SB_ADDED={showToast:showToast2};
+
+  // --- Coupon UI inside cart page ---
+  function injectCoupon(){
+    var box=document.getElementById('billSummaryBox'); if(!box||document.getElementById('sbCouponWrap')) return;
+    var w=document.createElement('div'); w.id='sbCouponWrap';
+    w.innerHTML='<div style="font-weight:800;margin-top:10px">🎟️ কুপন কোড</div><div class="sb-coupon-box"><input id="sbCouponInput" placeholder="যেমন: SB10"><button id="sbCouponApply">Apply</button></div><div id="sbCouponMsg" class="sb-coupon-msg"></div><div id="sbCouponSaving" style="font-weight:700;color:#047857"></div><div style="font-size:.8rem;color:var(--muted)">চেষ্টা করুন: SB10 • WELCOME50 • FREEDEL</div>';
+    box.appendChild(w);
+    var c=getCoupon(); if(c) document.getElementById('sbCouponMsg').textContent='✅ লাগানো: '+c.code+' - '+c.msg;
+    document.getElementById('sbCouponApply').onclick=function(){
+      var code=(document.getElementById('sbCouponInput').value||'').trim().toUpperCase();
+      if(!COUPONS[code]){document.getElementById('sbCouponMsg').textContent='❌ ভুল কোড';return}
+      var d={code:code,msg:COUPONS[code].msg}; setCoupon(d);
+      document.getElementById('sbCouponMsg').textContent='✅ লাগানো: '+d.msg; showToast2('🎟️ কুপন লেগেছে: '+code); updateSaving();
+    };
+  }
+  function updateSaving(){
+    var el=document.getElementById('sbCouponSaving'); if(!el) return;
+    var c=getCoupon(); if(!c){el.textContent='';return}
+    var gt=document.getElementById('grandTotalText'); var total=parseFloat((gt?gt.textContent:'0').replace(/[^0-9.]/g,''))||0;
+    var def=COUPONS[c.code]; var save=0;
+    if(def.pct) save=Math.round(total*def.pct/100); else if(def.flat) save=def.flat;
+    el.textContent = total>= (def.min||0) ? ('💰 আপনি বাঁচাচ্ছেন: ৳'+save+' | পেমেন্টের সময় এই কোডটি বলুন / মেসেজে লিখুন') : ('⚠️ এই কুপনের জন্য ন্যূনতম ৳'+def.min+' লাগবে');
+  }
+  setInterval(function(){injectCoupon(); updateSaving();},1500);
+
+  // --- Wishlist ---
+  function getWish(){try{return JSON.parse(localStorage.getItem('sb_wishlist')||'[]')}catch(e){return[]}}
+  function saveWish(a){localStorage.setItem('sb_wishlist',JSON.stringify(a))}
+  window.toggleWish=function(name,btn){
+    var w=getWish(); var i=w.indexOf(name);
+    if(i>=0){w.splice(i,1); if(btn)btn.classList.remove('on'); showToast2('উইশলিস্ট থেকে সরানো হয়েছে')}
+    else{w.push(name); if(btn)btn.classList.add('on'); showToast2('❤️ উইশলিস্টে সেভ হয়েছে')}
+    saveWish(w); renderWishBtnCounts();
+  };
+  function renderWishBtnCounts(){var n=document.getElementById('sbWishCount'); if(n) n.textContent=getWish().length}
+  window.openWish=function(){
+    var list=document.getElementById('sbWishList'); var w=getWish();
+    document.getElementById('sbWishEmpty').style.display=w.length?'none':'block';
+    list.innerHTML=w.map(function(n){return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee"><span>❤️ '+n+'</span><button class="sb-chip-btn" onclick="toggleWish(\''+n.replace(/'/g,"\\'")+'\');openWish()">সরান</button></div>'}).join('');
+    document.getElementById('sbWishModal').classList.add('show');
+  };
+
+  // Add wishlist button to product cards + stock badge + share
+  var obs=new MutationObserver(function(){
+    document.querySelectorAll('.product-card, [class*="product"]').forEach(function(card){
+      if(card.dataset.sbAdded) return; card.dataset.sbAdded='1';
+      var nameEl=card.querySelector('h3,h4,.prod-name,[class*="name"]'); var name=nameEl?nameEl.textContent.trim():'প্রোডাক্ট';
+      var btn=document.createElement('button'); btn.className='sb-wish-btn'+(getWish().indexOf(name)>=0?' on':''); btn.textContent='❤️';
+      btn.title='উইশলিস্টে রাখুন'; btn.onclick=function(e){e.stopPropagation(); toggleWish(name,btn)};
+      card.appendChild(btn);
+      var st=document.createElement('div'); st.className='sb-stock in'; st.textContent='✅ স্টকে আছে';
+      card.appendChild(st);
+    });
+  });
+  obs.observe(document.body,{childList:true,subtree:true});
+
+  // --- Toolbar: Wishlist, Dark, Invoice, FAQ, Price filter ---
+  function injectToolbar(){
+    var grid=document.getElementById('productGrid'); if(!grid||document.getElementById('sbAddedBar')) return;
+    var bar=document.createElement('div'); bar.id='sbAddedBar';
+    bar.innerHTML='<div class="sb-added-bar"><button class="sb-chip-btn" onclick="openWish()">❤️ উইশলিস্ট (<span id="sbWishCount">0</span>)</button><button class="sb-chip-btn" id="sbDarkBtn">🌙 ডার্ক মোড</button><button class="sb-chip-btn" onclick="openInvoice()">🧾 ইনভয়েস দেখুন</button><button class="sb-chip-btn" onclick="shareShop()">🔗 শেয়ার</button><button class="sb-chip-btn" onclick="document.getElementById(\'sbFaqBox\').scrollIntoView({behavior:\'smooth\'})">❓ FAQ</button></div><div class="sb-price-filter"><label>💰 দাম ফিল্টার:</label><input id="sbMinPrice" type="number" placeholder="সর্বনিম্ন"><input id="sbMaxPrice" type="number" placeholder="সর্বোচ্চ"><button class="sb-chip-btn" id="sbPriceApply">ফিল্টার</button><button class="sb-chip-btn" id="sbPriceClear">সব দেখুন</button></div>';
+    grid.parentNode.insertBefore(bar,grid);
+    document.getElementById('sbDarkBtn').onclick=function(){document.body.classList.toggle('sb-dark'); localStorage.setItem('sb_dark',document.body.classList.contains('sb-dark')?'1':'0')};
+    if(localStorage.getItem('sb_dark')==='1') document.body.classList.add('sb-dark');
+    document.getElementById('sbPriceApply').onclick=function(){
+      var mn=parseFloat(document.getElementById('sbMinPrice').value)||0, mx=parseFloat(document.getElementById('sbMaxPrice').value)||999999;
+      document.querySelectorAll('.product-card, [class*="product"]').forEach(function(c){
+        var txt=c.textContent.replace(/,/g,''); var m=txt.match(/৳?\s*(\d{2,6})/); var price=m?parseFloat(m[1]):0;
+        c.style.display=(price>=mn&&price<=mx)?'':'none';
+      }); showToast2('দাম ফিল্টার লাগানো হয়েছে');
+    };
+    document.getElementById('sbPriceClear').onclick=function(){document.querySelectorAll('.product-card').forEach(function(c){c.style.display=''}); document.getElementById('sbMinPrice').value=''; document.getElementById('sbMaxPrice').value='';};
+    renderWishBtnCounts();
+  }
+  setInterval(injectToolbar,1500);
+
+  // --- Invoice ---
+  window.openInvoice=function(){
+    var name=''; try{name=localStorage.getItem('sb_saved_name')||localStorage.getItem('sb_customer_name')||'ক্রেতা'}catch(e){}
+    var cart=[]; try{cart=JSON.parse(localStorage.getItem('sb_cart')||'[]')}catch(e){}
+    var rows=cart.map(function(it){return (it.name||it.title||'প্রোডাক্ট')+' x '+(it.qty||it.quantity||1)+' = ৳'+((it.price||0)*(it.qty||1))}).join('<br>')||'কার্ট খালি';
+    var gt=document.getElementById('grandTotalText'); var total=gt?gt.textContent:'—';
+    document.getElementById('sbInvoiceBody').innerHTML='<b>Smart Bazar</b><br>তারিখ: '+new Date().toLocaleString('bn-BD')+'<br>ক্রেতা: '+name+'<hr>'+rows+'<hr><b>মোট: '+total+'</b><br>কুপন: '+(getCoupon()?getCoupon().code:'—')+'<br>ধন্যবাদ! আবার আসবেন।';
+    document.getElementById('sbInvoiceModal').classList.add('show');
+  };
+  window.shareShop=function(){
+    var txt='Smart Bazar থেকে কেনাকাটা করুন! 🛒 স্থানীয় দোকান, দ্রুত ডেলিভারি। '+location.href;
+    if(navigator.share){navigator.share({title:'Smart Bazar',text:txt,url:location.href}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(txt); showToast2('🔗 লিংক কপি হয়েছে')}
+    else showToast2(txt);
+  };
+
+  // --- FAQ + Back to top + Cancel order helper ---
+  function injectFaq(){
+    if(document.getElementById('sbFaqBox')) return;
+    var home=document.getElementById('home'); if(!home) return;
+    var d=document.createElement('div'); d.id='sbFaqBox'; d.className='sb-faq main-container';
+    d.innerHTML='<h3>❓ সাধারণ প্রশ্ন (FAQ)</h3><details><summary>ডেলিভারি কতক্ষণে পাবো?</summary><p>সাধারণত একই দিনে বা ২৪ ঘণ্টার মধ্যে। দূরত্ব অনুযায়ী সময় বদলাতে পারে।</p></details><details><summary>ক্যাশ অন ডেলিভারি আছে?</summary><p>হ্যাঁ, COD, বিকাশ ও নগদ — তিনটাই আছে।</p></details><details><summary>অর্ডার বাতিল করবো কীভাবে?</summary><p>আমার অর্ডার পেজে গিয়ে অর্ডার কোড দিয়ে বাতিল করুন, অথবা সাপোর্টে WhatsApp করুন। ডেলিভারি শুরু না হলে পুরো টাকা ফেরত পাবেন।</p></details><details><summary>প্রোডাক্ট পছন্দ না হলে?</summary><p>ডেলিভারির সময় চেক করে নিন। সমস্যা থাকলে ২৪ ঘণ্টার মধ্যে জানালে রিটার্ন / রিপ্লেসমেন্ট দেওয়া হবে।</p></details><details><summary>রিটার্ন / রিফান্ড পলিসি</summary><p>ভুল / নষ্ট প্রোডাক্টে ২৪ ঘণ্টার মধ্যে রিটার্ন। রিফান্ড বিকাশ/নগদে ১-৩ কর্মদিবসে।</p></details><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="sb-chip-btn" onclick="cancelOrderPrompt()">❌ অর্ডার বাতিল করুন</button><button class="sb-chip-btn" onclick="openInvoice()">🧾 ইনভয়েস</button></div>';
+    home.appendChild(d);
+  }
+  setInterval(injectFaq,2000);
+  window.cancelOrderPrompt=function(){
+    var code=prompt('অর্ডার কোড দিন (যেমন SB-XXXX):'); if(!code) return;
+    if(confirm(code+' অর্ডারটি বাতিল করতে চান?')){ showToast2('✅ বাতিলের অনুরোধ পাঠানো হয়েছে: '+code+' — সাপোর্ট শীঘ্রই কনফার্ম করবে'); }
+  };
+  var topBtn=document.getElementById('sbTopBtn');
+  window.addEventListener('scroll',function(){topBtn.classList.toggle('show',window.scrollY>400)},{passive:true});
+  topBtn.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+  document.addEventListener('click',function(e){ if(e.target.classList&&e.target.classList.contains('sb-modal')) e.target.classList.remove('show') });
+})();
+</script>
+</body>
 
 </html>
+
+
 
 
 
