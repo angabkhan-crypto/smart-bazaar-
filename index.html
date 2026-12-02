@@ -1134,6 +1134,30 @@
     #sbPolicyModal .sb-policy-box p,#sbPolicyModal .sb-policy-box li{font-size:.9rem;line-height:1.65;color:#334155}
     #sbPolicyModal .sb-policy-close{float:right;border:none;background:#f1f5f9;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
     @media(max-width:520px){#sbPermanentPolicy{font-size:.76rem;gap:6px}}
+
+    /* --- SB Banner Slider (শুধু ব্যানার, বাকি সব আগের মতো) --- */
+    .sb-slider{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--border);box-shadow:0 4px 14px rgba(15,23,42,.15);background:#e2e8f0;aspect-ratio:1661/947;max-height:360px}
+    .sb-slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;pointer-events:none;display:flex;align-items:center;padding:22px 20px;overflow:hidden}
+    .sb-slide-active{opacity:1;pointer-events:auto;z-index:1}
+    .sb-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .sb-slide-fallback{background:linear-gradient(135deg,#0f766e,#0ea5e9)}
+    .sb-slide-2{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+    .sb-slide-3{background:linear-gradient(135deg,#059669,#0f766e)}
+    .sb-slide-text{position:relative;z-index:2;color:#fff;max-width:68%;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+    .sb-slide-text h3{margin:8px 0 6px;font-size:1.35rem;line-height:1.25}
+    .sb-slide-text p{margin:0;font-size:.92rem;opacity:.95}
+    .sb-slide-text a{display:inline-block;margin-top:10px;background:#fff;color:#0f172a;padding:7px 12px;border-radius:999px;font-weight:700;font-size:.85rem;text-decoration:none;text-shadow:none}
+    .sb-slide-badge{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);padding:3px 9px;border-radius:999px;font-size:.78rem;font-weight:700}
+    .sb-slide-emoji{position:relative;z-index:2;margin-left:auto;font-size:3rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+    .sb-slider-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:34px;height:34px;border:none;border-radius:50%;background:rgba(255,255,255,.92);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+    .sb-prev{left:10px}.sb-next{right:10px}
+    .sb-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:6px}
+    .sb-dot{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.6);cursor:pointer;padding:0}
+    .sb-dot-active{background:#fff;width:22px;border-radius:999px}
+    @media(max-width:560px){.sb-slider{aspect-ratio:16/9}.sb-slide-text h3{font-size:1.05rem}.sb-slide-emoji{font-size:2rem}.sb-slide-text{max-width:74%}}
+
+    .sb-logo-wrap{display:inline-flex;align-items:center}
+    .sb-logo-fallback{width:56px;height:56px;border-radius:14px;background:#fff;font-size:32px;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
@@ -1151,18 +1175,28 @@
   <div id="home" class="page active">
     <header class="header">
       <div data-lang-slot="1"></div>
-      <div class="brand-row" data-logo-slot="1"><img class="sb-main-logo" src="smart-bazar-logo.jpg" alt="Smart Bazar ঝুড়ি লোগো"><h1>Smart Bazar</h1></div>
+      <div class="brand-row" data-logo-slot="1"><span class="sb-logo-wrap"><img class="sb-main-logo" src="smart-bazar-logo.jpg" alt="Smart Bazar ঝুড়ি লোগো" onerror="this.style.display='none';document.getElementById('sbLogoFallback').style.display='flex';"><span id="sbLogoFallback" class="sb-logo-fallback" style="display:none">🧺</span></span><h1>Smart Bazar</h1></div>
       <p id="homeTagline">খুচরা ও পাইকারি কেনাকাটা, নিজস্ব দোকান ও দ্রুত ডেলিভারি</p>
     </header>
     <div class="home-hero-banner" id="homeBannerBox">
-      <img
-        src="smart-bazar-banner.jpg"
-        alt="Smart Bazar - স্মার্ট কেনাকাটা, স্মার্ট জীবন"
-        width="1661"
-        height="947"
-        fetchpriority="high"
-        onerror="this.parentElement.style.display='none';"
-      />
+      <!-- SLIDER: আগের ১টা ছবির ব্যানারই Slide 1, বাকি ২টা অফার স্লাইড। ক্রেতা/বিক্রেতা/অ্যাডমিনের কোনো কোডে হাত দেওয়া হয়নি -->
+      <div class="sb-slider" id="sbBannerSlider">
+        <div class="sb-slide sb-slide-active">
+          <img src="smart-bazar-banner.jpg" alt="Smart Bazar - স্মার্ট কেনাকাটা, স্মার্ট জীবন" fetchpriority="high" onerror="this.style.display='none';this.parentElement.classList.add('sb-slide-fallback');" />
+          <div class="sb-slide-text"><span class="sb-slide-badge">🎉 স্বাগতম</span><h3>স্মার্ট কেনাকাটা, স্মার্ট জীবন</h3><p>খুচরা ও পাইকারি — সব এক জায়গায়</p></div>
+        </div>
+        <div class="sb-slide sb-slide-2">
+          <div class="sb-slide-text"><span class="sb-slide-badge">💰 অফার</span><h3>সবজি ও মাছে ২০% ছাড়</h3><p>আজকের তাজা পণ্যে বিশেষ ছাড় চলছে</p><a href="#customer">🛒 কেনাকাটা করুন →</a></div>
+          <div class="sb-slide-emoji">🥦🐟</div>
+        </div>
+        <div class="sb-slide sb-slide-3">
+          <div class="sb-slide-text"><span class="sb-slide-badge">🚚 ফ্রি ডেলিভারি</span><h3>৫০০ টাকার উপরে ফ্রি ডেলিভারি</h3><p>দ্রুত ডেলিভারি, নিরাপদ পেমেন্ট</p><a href="#customer">অর্ডার করুন →</a></div>
+          <div class="sb-slide-emoji">🛵📦</div>
+        </div>
+        <button class="sb-slider-btn sb-prev" aria-label="আগের ব্যানার">‹</button>
+        <button class="sb-slider-btn sb-next" aria-label="পরের ব্যানার">›</button>
+        <div class="sb-dots"><button class="sb-dot sb-dot-active" aria-label="ব্যানার ১"></button><button class="sb-dot" aria-label="ব্যানার ২"></button><button class="sb-dot" aria-label="ব্যানার ৩"></button></div>
+      </div>
     </div>
     <main class="main-container">
       <section class="hero-card">
@@ -5419,9 +5453,32 @@ showPage();
 <script>
 (function(){ var v=document.getElementById('sbPrivacyViewBtn'); if(v) v.addEventListener('click', function(){ var m=document.getElementById('sbPolicyModal'); if(m) m.classList.add('show'); }); })();
 </script>
+
+<!-- SB Banner Slider JS - শুধু ব্যানার বদলায়, অন্য কোনো ফাংশনে হাত দেয় না -->
+<script>
+(function(){
+  var slides=document.querySelectorAll('#sbBannerSlider .sb-slide');
+  var dots=document.querySelectorAll('#sbBannerSlider .sb-dot');
+  if(!slides.length) return;
+  var i=0, timer=null;
+  function show(n){ i=(n+slides.length)%slides.length; slides.forEach(function(s,k){s.classList.toggle('sb-slide-active',k===i)}); dots.forEach(function(d,k){d.classList.toggle('sb-dot-active',k===i)}); }
+  function auto(){ clearInterval(timer); timer=setInterval(function(){show(i+1)},4000); }
+  var prev=document.querySelector('#sbBannerSlider .sb-prev'); var next=document.querySelector('#sbBannerSlider .sb-next');
+  if(prev) prev.addEventListener('click',function(){show(i-1);auto();});
+  if(next) next.addEventListener('click',function(){show(i+1);auto();});
+  dots.forEach(function(d,k){ d.addEventListener('click',function(){show(k);auto();}); });
+  var box=document.getElementById('sbBannerSlider');
+  if(box){ box.addEventListener('mouseenter',function(){clearInterval(timer)}); box.addEventListener('mouseleave',auto); }
+  // swipe
+  var sx=0; if(box){ box.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true}); box.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40){show(i+(dx<0?1:-1));auto();}},{passive:true}); }
+  auto();
+})();
+</script>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
 
 </html>
+
+
 
 
 
