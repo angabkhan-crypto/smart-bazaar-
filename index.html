@@ -5539,7 +5539,7 @@ showPage();
   if(!slides.length) return;
   var i=0, timer=null;
   function show(n){ i=(n+slides.length)%slides.length; slides.forEach(function(s,k){s.classList.toggle('sb-slide-active',k===i)}); dots.forEach(function(d,k){d.classList.toggle('sb-dot-active',k===i)}); }
-  function auto(){ clearInterval(timer); timer=setInterval(function(){show(i+1)},4000); }
+  function auto(){ clearInterval(timer); timer=setInterval(function(){show(i+1)},30000); }
   var prev=document.querySelector('#sbBannerSlider .sb-prev'); var next=document.querySelector('#sbBannerSlider .sb-next');
   if(prev) prev.addEventListener('click',function(){show(i-1);auto();});
   if(next) next.addEventListener('click',function(){show(i+1);auto();});
@@ -5687,6 +5687,8 @@ showPage();
 </body>
 
 </html>
+
+
 
 
 
