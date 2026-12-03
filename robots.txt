@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://angabkhan-crypto.github.io/smart-bazaar-/sitemap.xml
