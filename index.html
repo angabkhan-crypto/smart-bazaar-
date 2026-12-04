@@ -620,7 +620,7 @@
       position: fixed;
       left: 12px;
       right: 12px;
-      bottom: 64px;
+      bottom: 12px;
       z-index: 50;
       background: var(--primary-dark);
       color: #fff;
@@ -1119,19 +1119,6 @@
     #sbPrivacyAcceptBtn{background:#0f766e;color:#fff}
     #sbPrivacyReadBtn{background:#e2e8f0;color:#0f172a}
 
-    /* ---- Permanent Policy Bar (always visible, bottom of every page) ---- */
-    #sbPermanentPolicy{position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#0f172a;color:#fff;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:.82rem;line-height:1.5;box-shadow:0 -4px 18px rgba(0,0,0,.28)}
-    #sbPermanentPolicy a{color:#5eead4;font-weight:700;text-decoration:none;white-space:nowrap}
-    #sbPermanentPolicy .sb-wa-btn{background:#25D366!important;color:#fff}
-    #sbPermanentPolicy button{border:none;cursor:pointer;background:#0f766e;color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.82rem}
-    #sbPolicyModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10003;display:none;align-items:flex-end;justify-content:center}
-    #sbPolicyModal.show{display:flex}
-    #sbPolicyModal .sb-policy-box{background:#fff;width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px;color:#0f172a}
-    #sbPolicyModal .sb-policy-box h2{margin:0 0 8px}
-    #sbPolicyModal .sb-policy-box h3{margin:16px 0 4px;font-size:.98rem}
-    #sbPolicyModal .sb-policy-box p,#sbPolicyModal .sb-policy-box li{font-size:.9rem;line-height:1.65;color:#334155}
-    #sbPolicyModal .sb-policy-close{float:right;border:none;background:#f1f5f9;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
-    @media(max-width:520px){#sbPermanentPolicy{font-size:.76rem;gap:6px}}
 
     /* --- SB Banner Slider (শুধু ব্যানার, বাকি সব আগের মতো) --- */
     .sb-slider{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--border);box-shadow:0 4px 14px rgba(15,23,42,.15);background:#e2e8f0;aspect-ratio:1661/947;max-height:360px}
@@ -5421,10 +5408,6 @@ showPage();
     }catch(e){}
   })();
   </script>
-
-  
-  <!-- Permanent Policy Bar (was missing: CSS+JS existed, HTML did not) - opens the ONE policy modal -->
-  <div id="sbPermanentPolicy"><span>© Smart Bazar · আপনার তথ্য নিরাপদ রাখি</span><button type="button" id="sbPolicyOpenBtn">📄 প্রাইভেসি পলিসি</button></div>
   <!-- Permanent Policy Modal: full policy lives in THIS file, no external file needed -->
   <div id="sbPolicyModal" role="dialog" aria-modal="true" aria-labelledby="sbPolicyTitle">
     <div class="sb-policy-box">
@@ -5464,82 +5447,6 @@ showPage();
     document.querySelectorAll('a[href^="privacy-policy.html"]').forEach(function(a){
       a.addEventListener('click',openPolicy);
     });
-  })();
-  </script>
-
-
-  <!-- SMART FIX v2: Policy bar LOCKED to bottom, never goes up. Cart/Ad stack above it, Policy collapses to pill -->
-  <style>
-    /* 1) Policy bar ALWAYS bottom:0 - never moves up */
-    #sbPermanentPolicy{ bottom:0 !important; top:auto !important; transform:none !important; }
-    /* 2) Compact mode: when Cart or Ad is showing, Policy becomes small pill - so it never eats space / goes up */
-    #sbPermanentPolicy.sb-compact{ padding:6px 10px !important; gap:6px !important; }
-    #sbPermanentPolicy.sb-compact span{ display:none !important; }
-    #sbPermanentPolicy.sb-compact .sb-wa-btn{ display:none !important; }
-    #sbPermanentPolicy.sb-compact #sbPolicyOpenBtn{ padding:7px 14px !important; font-size:.82rem !important; }
-    #sbPermanentPolicy.sb-compact::before{ content:"© Smart Bazar · পলিসি"; font-size:.78rem; font-weight:700; color:#fff; }
-    /* 3) Cart always just above Policy (compact or full) */
-    .floating-cart-bar{ bottom: var(--sb-policy-h, 64px) !important; }
-    /* 4) Privacy bar: centre popup, NOT bottom-stacked - so it can never push Policy up */
-    #sbPrivacyBar{ left:12px !important; right:12px !important; bottom:auto !important; top:50% !important; transform:translateY(-50%) !important; max-width:420px; margin:0 auto; }
-    /* 5) Any bottom Ad (if any) stays at very bottom, Policy sits above it ONLY by ad height - handled by JS var */
-    #sbPermanentPolicy{ bottom: var(--sb-ad-h, 0px) !important; }
-    .floating-cart-bar{ bottom: calc(var(--sb-ad-h, 0px) + var(--sb-policy-h, 64px)) !important; }
-  </style>
-  <script>
-  (function(){
-    function findAd(){
-      // Any visible fixed bottom ad/banner (Google ad, promo banner, etc.)
-      var cands=document.querySelectorAll('[class*="ad-"],[class*="ads"],[id*="ad-"],[id*="Ad"],.ad-banner,.adsbygoogle,.bottom-ad,.sticky-ad');
-      for(var i=0;i<cands.length;i++){
-        var el=cands[i];
-        if(el.id==='sbPermanentPolicy'||el.id==='sbPrivacyBar') continue;
-        var cs=getComputedStyle(el);
-        if(cs.display==='none'||cs.visibility==='hidden') continue;
-        var r=el.getBoundingClientRect();
-        if(r.height>10 && r.bottom>=window.innerHeight-2 && r.top>window.innerHeight-r.height-5){
-          return Math.ceil(r.height);
-        }
-      }
-      return 0;
-    }
-    function fixBars(){
-      try{
-        var policy=document.getElementById('sbPermanentPolicy');
-        var cart=document.querySelector('.floating-cart-bar');
-        if(!policy) return;
-        var adH=findAd();
-        document.documentElement.style.setProperty('--sb-ad-h',adH+'px');
-        var cartVisible=!!(cart && cart.classList.contains('show'));
-        // Policy collapses to pill ONLY when Cart or Ad is showing - so it stays low & small
-        if(cartVisible||adH>0){ policy.classList.add('sb-compact'); }
-        else{ policy.classList.remove('sb-compact'); }
-        // Measure AFTER compact toggle
-        var policyH=Math.ceil(policy.getBoundingClientRect().height);
-        document.documentElement.style.setProperty('--sb-policy-h',(policyH+12)+'px');
-        var cartH=cartVisible?(Math.ceil(cart.getBoundingClientRect().height)+12):0;
-        document.body.style.paddingBottom=(adH+policyH+cartH+24)+'px';
-      }catch(e){}
-    }
-    // FIX: fixBars নিজেই DOM বদলায় (class/style/padding) - তাই body-র সব
-    // Mutation observe করলে fixBars -> mutation -> fixBars ... ইনফিনিট লুপ হয়ে
-    // কার্টে ক্লিক করলেই ট্যাব হ্যাং হতো। এখন শুধু কার্ট বারের class দেখা হয়,
-    // আর rAF দিয়ে throttle + re-entry guard দেওয়া আছে।
-    var fixScheduled=false, fixRunning=false;
-    function scheduleFixBars(){
-      if(fixScheduled||fixRunning) return;
-      fixScheduled=true;
-      requestAnimationFrame(function(){
-        fixScheduled=false; fixRunning=true;
-        try{ fixBars(); }finally{ fixRunning=false; }
-      });
-    }
-    window.addEventListener('load',scheduleFixBars);
-    window.addEventListener('resize',scheduleFixBars);
-    var obs=new MutationObserver(scheduleFixBars);
-    var cartEl=document.querySelector('.floating-cart-bar');
-    if(cartEl) obs.observe(cartEl,{attributes:true,attributeFilter:['class']});
-    document.addEventListener('click',function(){ scheduleFixBars(); });
   })();
   </script>
 
