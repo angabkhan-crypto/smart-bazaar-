@@ -1184,6 +1184,20 @@
     @media print{body{padding:0}.sb-modal{position:static;display:block;background:#fff}.sb-modal-box{max-width:100%;box-shadow:none}}
     .sb-toast-added{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;z-index:10000;display:none}
     .sb-toast-added.show{display:block}
+
+    /* ---- DBID / সরকারি অনুমতির জন্য লিগ্যাল ফুটার (শুধু যোগ করা, আগের কিছু বদলানো হয়নি) ---- */
+    .sb-legal-footer{position:static !important;display:block;background:#0f172a;color:#e2e8f0;text-align:center;padding:18px 12px 14px;margin:24px 0 0;font-size:.86rem;line-height:1.7}
+    .sb-legal-footer .sb-legal-links{display:flex;flex-wrap:wrap;gap:6px 4px;justify-content:center;margin-bottom:8px}
+    .sb-legal-footer .sb-legal-links button{border:none;background:transparent;color:#5eead4;font-weight:700;font-size:.86rem;cursor:pointer;padding:4px 6px;text-decoration:underline}
+    .sb-legal-footer .sb-legal-contact{color:#cbd5e1;font-size:.84rem}
+    .sb-legal-footer .sb-legal-copy{color:#94a3b8;font-size:.8rem;margin:6px 0 0}
+    #sbLegalModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10004;display:none;align-items:flex-end;justify-content:center}
+    #sbLegalModal.show{display:flex}
+    #sbLegalModal .sb-policy-box{background:#fff;width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px;color:#0f172a}
+    #sbLegalModal .sb-policy-box h2{margin:0 0 8px}
+    #sbLegalModal .sb-policy-box h3{margin:16px 0 4px;font-size:.98rem}
+    #sbLegalModal .sb-policy-box p,#sbLegalModal .sb-policy-box li{font-size:.9rem;line-height:1.65;color:#334155}
+    #sbLegalModal .sb-policy-close{float:right;border:none;background:#f1f5f9;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 /* ===== MODERN UI UPGRADE — original content, IDs, functions & data untouched ===== */
@@ -1293,8 +1307,15 @@ table{border-radius:14px;overflow:hidden}
           </div>
         </div>
       </div>
-    <!-- একটাই প্রাইভেসি পলিসি লিংক - ঘোষণার ঠিক নিচে -->
-    <div id="sbSinglePolicy" style="display:flex;justify-content:center;margin:0 0 14px"><button type="button" id="sbSinglePolicyBtn" style="border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.9rem;cursor:pointer">🔒 প্রাইভেসি পলিসি পড়ুন</button></div>
+    <!-- 🎥 সাহায্য ভিডিও - ঘোষণার ঠিক নিচে | লিংক Main Admin ড্যাশবোর্ড থেকে বসানো যায় -->
+    <section id="sbHelpVideo" style="margin:0 0 14px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px">
+      <h3 style="margin:0 0 6px;text-align:center;font-size:1rem;color:#065f46">🎥 Smart Bazar কিভাবে ব্যবহার করবেন — ভিডিও দেখুন</h3>
+      <p style="margin:0 0 10px;text-align:center;font-size:.85rem;color:#334155">কিভাবে কেনাকাটা করবেন • ব্যবসায়ীরা কিভাবে আবেদন করবেন • দোকান ও অর্ডার কিভাবে ম্যানেজ করবেন</p>
+      <div style="position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#000">
+        <iframe id="sbHelpVideoFrame" src="https://www.youtube.com/embed/PASTE_YOUTUBE_ID_HERE" title="Smart Bazar ব্যবহারের নিয়ম" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <p style="margin:10px 0 0;text-align:center"><a id="sbHelpVideoLink" href="https://youtu.be/PASTE_YOUTUBE_ID_HERE" target="_blank" rel="noopener" style="color:#065f46;font-weight:700">▶️ YouTube-এ খুলে দেখুন</a></p>
+    </section>
 
       <section class="fav-shops-box" id="homeFavShopsBox">
         <div class="fav-shops-head">
@@ -1313,7 +1334,7 @@ table{border-radius:14px;overflow:hidden}
         <a class="support-wa-btn" id="homeSupportBtn" href="#" data-support-wa="1">💬 কোনো সাহায্যের প্রয়োজন হলে Main Admin-কে WhatsApp করুন</a>
       </div>
     </main>
-    <footer><p id="homeFooterText">© 2026 Smart Bazar</p></footer>
+    <footer class="sb-legal-footer"><nav class="sb-legal-links" aria-label="আইনি তথ্য"><button type="button" data-legal="about">আমাদের সম্পর্কে</button> • <button type="button" data-legal="contact">যোগাযোগ</button> • <button type="button" data-legal="terms">শর্তাবলী</button> • <button type="button" data-legal="return">রিটার্ন / রিফান্ড</button> • <button type="button" data-legal="privacy">প্রাইভেসি পলিসি</button> • <button type="button" data-legal="seller">বিক্রেতার নিয়ম</button></nav><div class="sb-legal-contact">Smart Bazar — চান্দনা, গাজীপুর<br>মোবাইল: 01307-998875<br>ইমেইল: roxyrakib26@gmail.com</div><p class="sb-legal-copy" id="homeFooterText">© 2026 Smart Bazar</p></footer>
 
     <a class="floating-cart-bar" id="homeCartBar" href="#cart">
       <span id="homeCartBarCount">🛒 কার্ট (০টি পণ্য)</span>
@@ -1693,6 +1714,16 @@ table{border-radius:14px;overflow:hidden}
           <div id="adminTickerMsg" style="font-size:.86rem;color:var(--primary);margin-top:8px;display:none;font-weight:bold"></div>
         </div>
 
+        <div class="shop-info-card" id="adminVideoBox" style="display:none;border-left-color:var(--primary);border-color:#a7f3d0">
+          <h4 style="color:var(--primary)">🎥 হোম পেজের সাহায্য ভিডিও (YouTube লিংক)</h4>
+          <p style="font-size:.86rem;color:#475569;margin:0 0 8px">ঘোষণার নিচে যে ভিডিও দেখায়, তার YouTube লিংক এখানে বসান। পুরো লিংক দিলেও হবে, শুধু ID দিলেও হবে।</p>
+          <div class="setting-row">
+            <input type="text" id="adminVideoInput" placeholder="যেমন: https://youtu.be/AbC123XyZ  অথবা শুধু AbC123XyZ">
+            <button type="button" class="ok-btn" id="saveAdminVideoBtn">ভিডিও সেট করুন</button>
+          </div>
+          <div id="adminVideoMsg" style="font-size:.86rem;color:var(--primary);margin-top:8px;display:none;font-weight:bold"></div>
+        </div>
+
         <div class="shop-info-card" id="vendorWaBox" style="display:none">
           <h4 id="vendorShopSettingsTitle">🏪 আমার নিজস্ব দোকান, ডেলিভারি চার্জ ও পেমেন্ট ওয়ালেট</h4>
           <div id="myShopLinkBox" style="font-size:.86rem;color:#334155;margin-bottom:8px;word-break:break-all"></div>
@@ -1715,11 +1746,11 @@ table{border-radius:14px;overflow:hidden}
           <div class="wallet-grid3" style="margin-top:6px">
             <div>
               <label style="margin-top:0;font-size:.8rem;color:#be123c">📱 বিকাশ নম্বর</label>
-              <input type="tel" id="vendorBkashInput" placeholder="যেমন: 0185446655">
+              <input type="tel" id="vendorBkashInput" placeholder="যেমন: 01XXXXXXXXX">
             </div>
             <div>
               <label style="margin-top:0;font-size:.8rem;color:#c2410c">🟠 নগদ নম্বর</label>
-              <input type="tel" id="vendorNagadInput" placeholder="যেমন: 01741552288">
+              <input type="tel" id="vendorNagadInput" placeholder="যেমন: 01307998875">
             </div>
             <div>
               <label style="margin-top:0;font-size:.8rem;color:#6b21a8">🚀 রকেট নম্বর</label>
@@ -1877,11 +1908,11 @@ table{border-radius:14px;overflow:hidden}
           <div class="wallet-grid3">
             <div>
               <label style="margin-top:0;font-size:.8rem">বিকাশ</label>
-              <input type="tel" name="bkashNumber" id="bizBkashInput" placeholder="যেমন: 0185446655">
+              <input type="tel" name="bkashNumber" id="bizBkashInput" placeholder="যেমন: 01XXXXXXXXX">
             </div>
             <div>
               <label style="margin-top:0;font-size:.8rem">নগদ</label>
-              <input type="tel" name="nagadNumber" id="bizNagadInput" placeholder="যেমন: 01741552288">
+              <input type="tel" name="nagadNumber" id="bizNagadInput" placeholder="যেমন: 01307998875">
             </div>
             <div>
               <label style="margin-top:0;font-size:.8rem">রকেট</label>
@@ -2841,6 +2872,20 @@ function saveAndSyncCategories(nextMeta) {
   refreshAllCategoryViews();
 }
 
+
+/* SB FRESH CHECKOUT: প্রতিবার কেনাকাটায় অর্ডার ফরম খালি + বিক্রেতার নাম্বার নতুন করে লোড */
+function refreshCheckoutFresh(){
+  try{
+    ["orderNameInput","orderPhoneInput","orderAddressInput","trxIdInput","guardCodeInput"].forEach(function(id){
+      var el=document.getElementById(id); if(el) el.value="";
+    });
+    var guardBox=document.getElementById("phoneGuardBox"); if(guardBox) guardBox.classList.remove("show");
+    if(typeof loadSavedVendorMeta==="function") loadSavedVendorMeta();
+    if(typeof renderVendorAutoPaymentNumbers==="function") renderVendorAutoPaymentNumbers();
+    if(typeof syncOrderPhoneGuardState==="function") syncOrderPhoneGuardState();
+  }catch(e){}
+}
+
 function showPage() {
   var id = location.hash.replace("#", "") || (filterShopUid ? "customer" : "home");
   if (!document.getElementById(id)) id = "home";
@@ -2855,8 +2900,8 @@ function showPage() {
     if (savedTrack && !inp.value) inp.value = savedTrack;
     if (inp.value.trim()) window.SB.loadCustomerOrders(inp.value.trim());
   }
-  if (id === "cart" && typeof syncOrderPhoneGuardState === "function") {
-    syncOrderPhoneGuardState();
+  if (id === "cart") {
+    refreshCheckoutFresh();
   }
 }
 window.addEventListener("hashchange", showPage);
@@ -3161,6 +3206,8 @@ function createProductCardElement(p) {
   if (p.img && String(p.img).trim()) {
     var imgEl = document.createElement("img");
     imgEl.className = "p-img";
+    imgEl.loading = "lazy";
+    imgEl.decoding = "async";
     imgEl.src = String(p.img).trim();
     imgEl.alt = pTitle;
     imgEl.addEventListener("error", function () {
@@ -3426,6 +3473,10 @@ document.getElementById("clearShopFilter").addEventListener("click", function ()
   renderProducts();
 });
 
+var sbLastFiltered = [];
+var sbVisibleCount = 30;
+var sbRenderAppend = false;
+
 function renderProducts() {
   var grid = document.getElementById("productGrid");
   if (!grid) return;
@@ -3462,7 +3513,9 @@ function renderProducts() {
 
   document.getElementById("resultCount").textContent = fmtNum(list.length) + t("foundSuffix");
 
-  grid.innerHTML = "";
+  /* SB NO-HANG: একসাথে সব পণ্য না, ৩০টা করে + ভাগে ভাগে আঁকা — অনেক পণ্যেও আটকাবে না */
+  var isAppend = (typeof sbRenderAppend !== "undefined" && sbRenderAppend === true);
+  if (!isAppend) { sbVisibleCount = 30; sbLastFiltered = list; grid.innerHTML = ""; }
   if (list.length === 0) {
     var e = document.createElement("div");
     e.className = "empty";
@@ -3470,10 +3523,30 @@ function renderProducts() {
     grid.appendChild(e);
     return;
   }
-
-  list.forEach(function (p) {
-    grid.appendChild(createProductCardElement(p));
-  });
+  var oldMore = document.getElementById("sbLoadMoreBtn"); if (oldMore) oldMore.remove();
+  var startIdx = isAppend ? (sbVisibleCount - 30) : 0;
+  var endIdx = Math.min(sbVisibleCount, list.length);
+  var chunkItems = list.slice(startIdx, endIdx);
+  (function drawChunk(i){
+    var frag = document.createDocumentFragment();
+    var end = Math.min(i + 10, chunkItems.length);
+    for (var k = i; k < end; k++) { frag.appendChild(createProductCardElement(chunkItems[k])); }
+    grid.appendChild(frag);
+    if (end < chunkItems.length) {
+      requestAnimationFrame(function(){ drawChunk(end); });
+    } else if (endIdx < list.length) {
+      var more = document.createElement("button");
+      more.type = "button"; more.id = "sbLoadMoreBtn"; more.className = "ok-btn";
+      more.style.cssText = "display:block;margin:14px auto;padding:10px 22px";
+      more.textContent = (CURRENT_LANG === "en" ? "Show more (" : "আরো দেখুন (") + fmtNum(list.length - endIdx) + (CURRENT_LANG === "en" ? " more)" : "টি বাকি)");
+      more.addEventListener("click", function(){
+        sbVisibleCount += 30; sbRenderAppend = true;
+        renderProducts();
+        sbRenderAppend = false;
+      });
+      grid.appendChild(more);
+    }
+  })(0);
 }
 
 var activeGuardCode = "";
@@ -3830,9 +3903,11 @@ function setMode(mode) {
 
 document.getElementById("modeRetail").addEventListener("click", function () { setMode("retail"); });
 document.getElementById("modeWholesale").addEventListener("click", function () { setMode("wholesale"); });
+var sbSearchTimer = null;
 document.getElementById("productSearch").addEventListener("input", function (e) {
   state.query = e.target.value;
-  renderProducts();
+  clearTimeout(sbSearchTimer);
+  sbSearchTimer = setTimeout(function(){ renderProducts(); }, 150);
 });
 document.getElementById("sortSelect").addEventListener("change", function (e) {
   state.sort = e.target.value;
@@ -4518,7 +4593,7 @@ var renderDashboardOrders = null;
     if (rkVal) items.push(formatWalletNumber(rkVal, "রকেট"));
 
     if (items.length === 0) {
-      prevBox.innerHTML = '<span class="wallet-preview-pill">প্রিভিউ: অন্তত একটি ওয়ালেট নম্বর দিন (যেমন: 01741552288 (নগদ))</span>';
+      prevBox.innerHTML = '<span class="wallet-preview-pill">প্রিভিউ: অন্তত একটি ওয়ালেট নম্বর দিন (যেমন: 01307998875 (নগদ))</span>';
       return;
     }
 
@@ -4604,6 +4679,7 @@ var renderDashboardOrders = null;
     document.getElementById("adminCategoryBox").style.display = isAdmin ? "block" : "none";
     document.getElementById("adminSecurityBox").style.display = isAdmin ? "block" : "none";
     document.getElementById("adminTickerBox").style.display = isAdmin ? "block" : "none";
+    document.getElementById("adminVideoBox").style.display = isAdmin ? "block" : "none";
     document.getElementById("adminBox").style.display = isAdmin ? "block" : "none";
     document.getElementById("vendorWaBox").style.display = !isAdmin ? "block" : "none";
     document.getElementById("ordersBox").style.display = "block";
@@ -5352,14 +5428,14 @@ showPage();
     <div class="sb-policy-box">
       <button type="button" class="sb-policy-close" id="sbPolicyCloseBtn">✕ বন্ধ</button>
       <h2 id="sbPolicyTitle">Smart Bazar — প্রাইভেসি পলিসি ও শর্তাবলী</h2>
-      <p><small>সর্বশেষ আপডেট: ১ ডিসেম্বর ২০২৬ · এই পলিসি পুরো সাইটে একটাই জায়গায় আছে — ঘোষণার নিচে।</small></p>
+      <p><small>সর্বশেষ আপডেট: ১ ডিসেম্বর ২০২৬ · এই পলিসি ঘোষণার নিচে ও ফুটারে একইভাবে আছে।</small></p>
       <h3>১. আমরা কী তথ্য নিই</h3><p>নাম, মোবাইল নম্বর, ডেলিভারি ঠিকানা, অর্ডার/পেমেন্ট তথ্য (যেমন TrxID), ব্যবসায়ীর ক্ষেত্রে দোকানের নাম ও ইমেইল। লোকেশন শুধু আপনি অনুমতি দিলে, কাছের দোকান দেখাতে ব্যবহার হয়।</p>
       <h3>২. তথ্য কীভাবে ব্যবহার হয়</h3><p>শুধু অর্ডার প্রসেস, ডেলিভারি, পেমেন্ট যাচাই, দোকান অনুমোদন ও সাপোর্টের জন্য। আপনার তথ্য বিক্রি করা হয় না।</p>
       <h3>৩. তথ্য কার সাথে শেয়ার হয়</h3><p>শুধু সংশ্লিষ্ট দোকান/ডেলিভারি ও পেমেন্ট যাচাইয়ের জন্য প্রয়োজনীয় অংশটুকু। অন্য কোনো তৃতীয় পক্ষের সাথে মার্কেটিংয়ের জন্য শেয়ার করা হয় না।</p>
-      <h3>৪. তথ্য কতদিন থাকে</h3><p>অর্ডার/হিসাবের রেকর্ড প্রয়োজনীয় সময় পর্যন্ত থাকে। আপনি চাইলে WhatsApp সাপোর্টে জানিয়ে তথ্য মুছতে / সংশোধন করতে বলতে পারেন।</p>
+      <h3>৪. তথ্য কতদিন থাকে</h3><p>অর্ডার/হিসাবের রেকর্ড প্রয়োজনীয় সময় পর্যন্ত থাকে। আপনি চাইলে ইমেইল (roxyrakib26@gmail.com) বা WhatsApp সাপোর্টে (01307-998875) জানিয়ে তথ্য মুছতে / সংশোধন করতে বলতে পারেন।</p>
       <h3>৫. শর্তাবলী</h3><p>অশ্লীল / নিষিদ্ধ / ভুয়া পণ্য দেওয়া যাবে না। ভুল তথ্য দিয়ে অর্ডার/আবেদন করলে তা বাতিল হতে পারে। দোকানের অনুমোদন / Gate / Block করার অধিকার Main Admin-এর।</p>
       <h3>৬. রিটার্ন / রিফান্ড</h3><p>ভুল / ক্ষতিগ্রস্ত পণ্য পেলে ডেলিভারির ২৪ ঘণ্টার মধ্যে প্রমাণসহ WhatsApp সাপোর্টে জানান। যাচাই সাপেক্ষে রিটার্ন / রিফান্ড / পুনরায় পাঠানো হবে।</p>
-      <h3>৭. যোগাযোগ</h3><p>যেকোনো পলিসি / তথ্য সংক্রান্ত প্রশ্নে নিচের বাটনে Main Admin-কে WhatsApp করুন।</p><p><button type="button" class="sb-wa-btn sbPolicyWaBtn" style="border:none;cursor:pointer;background:#25D366;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700">💬 Main Admin-কে WhatsApp করুন</button></p>
+      <h3>৭. যোগাযোগ</h3><p>Smart Bazar, চান্দনা, গাজীপুর &nbsp;|&nbsp; মোবাইল: 01307-998875 &nbsp;|&nbsp; ইমেইল: roxyrakib26@gmail.com</p><p>যেকোনো পলিসি / তথ্য সংক্রান্ত প্রশ্নে নিচের বাটনে Main Admin-কে WhatsApp করুন।</p><p><button type="button" class="sb-wa-btn sbPolicyWaBtn" style="border:none;cursor:pointer;background:#25D366;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700">💬 Main Admin-কে WhatsApp করুন</button></p>
       <p><b>এই পলিসি পড়ে অর্ডার / লগইন / আবেদন করলে ধরে নেওয়া হবে আপনি সম্মত।</b></p>
     </div>
   </div>
@@ -5561,7 +5637,7 @@ showPage();
 })();
 </script>
 
-<!-- SINGLE POLICY: 20s auto popup -->
+<!-- SINGLE POLICY: 30s auto popup -->
 <script>
 (function(){
   var modal=document.getElementById('sbPolicyModal');
@@ -5572,8 +5648,8 @@ showPage();
   var closeBtn=document.getElementById('sbPolicyCloseBtn');
   if(closeBtn) closeBtn.addEventListener('click', closePolicy);
   if(modal) modal.addEventListener('click', function(e){ if(e.target===modal) closePolicy(); });
-  // সাইটে প্রবেশের 4 মিনিট পর একবার পপ-আপ
-  setTimeout(function(){ try{ if(!sessionStorage.getItem('sbPolicyPopupShown')){ sessionStorage.setItem('sbPolicyPopupShown','1'); openPolicy(); } }catch(e){ openPolicy(); } }, 240000);
+  // সাইটে প্রবেশের ৩০ সেকেন্ড পর একবার পপ-আপ
+  setTimeout(function(){ try{ if(!sessionStorage.getItem('sbPolicyPopupShown')){ sessionStorage.setItem('sbPolicyPopupShown','1'); openPolicy(); } }catch(e){ openPolicy(); } }, 30000);
 })();
 </script>
 
@@ -5734,7 +5810,74 @@ showPage();
   document.addEventListener('click',function(e){ if(e.target.classList&&e.target.classList.contains('sb-modal')) e.target.classList.remove('show') });
 })();
 </script>
-<script>document.addEventListener('DOMContentLoaded',function(){try{document.body.classList.add('modern-ui');}catch(e){}});</script></body>
+<script>document.addEventListener('DOMContentLoaded',function(){try{document.body.classList.add('modern-ui');}catch(e){}});</script>
+  <!-- DBID জন্য আলাদা ৬টি লিগ্যাল পেজ - একই ফাইলে, আলাদা পেজ লাগবে না, ক্লিক করলেই শুধু খুলবে -->
+  <div id="sbLegalModal" role="dialog" aria-modal="true" aria-labelledby="sbLegalTitle">
+    <div class="sb-policy-box">
+      <button type="button" class="sb-policy-close" id="sbLegalCloseBtn">✕ বন্ধ</button>
+      <h2 id="sbLegalTitle"></h2>
+      <div id="sbLegalBody"></div>
+      <p style="margin-top:14px"><button type="button" id="sbLegalCloseBtn2" style="border:none;cursor:pointer;background:#0f766e;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700">✕ বন্ধ করুন</button></p>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var DATA={
+      about:{t:'আমাদের সম্পর্কে — Smart Bazar',h:'<p>Smart Bazar একটি স্থানীয় অনলাইন মার্কেটপ্লেস। চান্দনা, গাজীপুর থেকে পরিচালিত এই প্ল্যাটফর্মে কাছের দোকানদাররা নিজেদের দোকান খুলে খুচরা ও পাইকারি পণ্য বিক্রি করেন, আর ক্রেতারা কাছের দোকান থেকে দ্রুত ডেলিভারিতে কেনাকাটা করেন।</p><p>আমরা নিজেরা সব পণ্যের বিক্রেতা নই — আমরা ক্রেতা ও অনুমোদিত দোকানদারদের সংযুক্ত করি। প্রতিটি দোকান Main Admin-এর অনুমোদনের পরেই চালু হয়।</p>'},
+      contact:{t:'যোগাযোগ — Smart Bazar',h:'<p><b>ঠিকানা:</b> Smart Bazar, চান্দনা, গাজীপুর, বাংলাদেশ</p><p><b>মোবাইল / WhatsApp:</b> 01307-998875</p><p><b>ইমেইল:</b> roxyrakib26@gmail.com</p><p><b>সাপোর্ট:</b> সাইটের যেকোনো পেজে “Main Admin-কে WhatsApp করুন” বাটনে চাপ দিন।</p><p>অর্ডার, রিটার্ন, রিফান্ড বা তথ্য মুছতে চাইলে এই নম্বরে WhatsApp করুন। সাধারণত একই দিনে উত্তর দেওয়া হয়।</p>'},
+      terms:{t:'শর্তাবলী (Terms & Conditions)',h:'<h3>১. সাধারণ</h3><p>এই সাইট ব্যবহার / অর্ডার / আবেদন করলে এই শর্তাবলীতে সম্মত বলে ধরা হবে।</p><h3>২. অর্ডার</h3><p>সঠিক নাম, ১১ ডিজিটের মোবাইল নম্বর ও ডেলিভারি ঠিকানা দিতে হবে। ভুল তথ্যে অর্ডার বাতিল হতে পারে।</p><h3>৩. দাম ও পেমেন্ট</h3><p>দাম দোকানদার নির্ধারণ করেন। পেমেন্ট: ক্যাশ অন ডেলিভারি, বিকাশ, নগদ। অগ্রিম পেমেন্টের ক্ষেত্রে TrxID সংরক্ষণ করুন।</p><h3>৪. নিষিদ্ধ পণ্য</h3><p>বাংলাদেশের আইনে নিষিদ্ধ, ভেজাল, নকল বা ক্ষতিকর কোনো পণ্য বিক্রি করা যাবে না।</p><h3>৫. দায়</h3><p>পণ্যের গুণগত মানের প্রাথমিক দায় সংশ্লিষ্ট দোকানের। সমস্যা হলে Smart Bazar মধ্যস্থতা করবে।</p><p>দোকানের অনুমোদন / Gate / Block করার অধিকার Main Admin-এর।</p>'},
+      return:{t:'রিটার্ন / রিফান্ড পলিসি',h:'<h3>১. কখন রিটার্ন হবে</h3><p>ভুল পণ্য, ক্ষতিগ্রস্ত / নষ্ট পণ্য, বা ছবির সাথে একদম না মিললে ডেলিভারির <b>২৪ ঘণ্টার মধ্যে</b> প্রমাণসহ (ছবি/ভিডিও) WhatsApp-এ জানাতে হবে।</p><h3>২. কীভাবে হবে</h3><p>যাচাই সাপেক্ষে রিটার্ন / রিপ্লেসমেন্ট / পুনরায় পাঠানো হবে। ডেলিভারি শুরু হওয়ার আগে বাতিল করলে পুরো টাকা ফেরত পাবেন।</p><h3>৩. রিফান্ড</h3><p>রিফান্ড একই মাধ্যমে (বিকাশ / নগদ / ক্যাশ) <b>১-৩ কর্মদিবসের</b> মধ্যে দেওয়া হবে।</p><h3>৪. রিটার্ন হবে না</h3><p>ক্রেতার ভুলে ভাঙা, ব্যবহার করা, বা ২৪ ঘণ্টা পার হয়ে যাওয়া অভিযোগে রিটার্ন প্রযোজ্য নাও হতে পারে।</p>'},
+      privacy:{t:'প্রাইভেসি পলিসি',h:'<h3>১. আমরা কী তথ্য নিই</h3><p>নাম, মোবাইল নম্বর, ডেলিভারি ঠিকানা, অর্ডার/পেমেন্ট তথ্য (যেমন TrxID), ব্যবসায়ীর ক্ষেত্রে দোকানের নাম ও ইমেইল। লোকেশন শুধু আপনি অনুমতি দিলে, কাছের দোকান দেখাতে ব্যবহার হয় — লোকেশন আপনার ফোনেই থাকে, সার্ভারে পাঠানো হয় না।</p><h3>২. তথ্য কীভাবে ব্যবহার হয়</h3><p>শুধু অর্ডার প্রসেস, ডেলিভারি, পেমেন্ট যাচাই, দোকান অনুমোদন ও সাপোর্টের জন্য। আপনার তথ্য বিক্রি করা হয় না।</p><h3>৩. তথ্য কার সাথে শেয়ার হয়</h3><p>শুধু সংশ্লিষ্ট দোকান / ডেলিভারি ও পেমেন্ট যাচাইয়ের জন্য প্রয়োজনীয় অংশটুকু। মার্কেটিংয়ের জন্য অন্য কারো সাথে শেয়ার করা হয় না।</p><h3>৪. তথ্য কতদিন থাকে</h3><p>অর্ডার/হিসাবের রেকর্ড প্রয়োজনীয় সময় পর্যন্ত থাকে।</p><h3>৫. তথ্য মুছতে চাইলে</h3><p>ইমেইল (roxyrakib26@gmail.com) বা WhatsApp সাপোর্টে (01307-998875) জানালে আপনার তথ্য সংশোধন / মুছে দেওয়ার ব্যবস্থা করা হবে।</p><p><b>এই পলিসি পড়ে অর্ডার / লগইন / আবেদন করলে ধরে নেওয়া হবে আপনি সম্মত।</b></p>'},
+      seller:{t:'বিক্রেতাদের জন্য নিয়ম',h:'<h3>১. কে বিক্রেতা হতে পারবে</h3><p>বৈধ দোকান / ব্যবসা আছে এমন যে কেউ আবেদন করতে পারবে। Main Admin-এর অনুমোদনের পরেই দোকান চালু হবে।</p><h3>২. পণ্যের নিয়ম</h3><p>সঠিক নাম, দাম, ছবি ও মজুদ দিতে হবে। ভেজাল, নকল, মেয়াদোত্তীর্ণ বা নিষিদ্ধ পণ্য দিলে দোকান সাথে সাথে বন্ধ হবে।</p><h3>৩. অর্ডার ও ডেলিভারি</h3><p>অর্ডার সময়মতো কনফার্ম ও ডেলিভারি করতে হবে। বারবার দেরি / বাতিল করলে দোকান সাময়িক বন্ধ হতে পারে।</p><h3>৪. অভিযোগ</h3><p>ক্রেতার অভিযোগ এলে বিক্রেতাকে জবাব দিতে হবে। সমাধান না হলে Main Admin চূড়ান্ত সিদ্ধান্ত নিবেন।</p>'}
+    };
+    function openLegal(k){var d=DATA[k];if(!d)return;document.getElementById('sbLegalTitle').textContent=d.t;document.getElementById('sbLegalBody').innerHTML=d.h;document.getElementById('sbLegalModal').classList.add('show');}
+    function closeLegal(){document.getElementById('sbLegalModal').classList.remove('show');}
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-legal]');if(b){e.preventDefault();e.stopPropagation();openLegal(b.getAttribute('data-legal'));}});
+    document.getElementById('sbLegalCloseBtn').onclick=closeLegal;
+    document.getElementById('sbLegalCloseBtn2').onclick=closeLegal;
+    document.getElementById('sbLegalModal').addEventListener('click',function(e){if(e.target===this)closeLegal();});
+  })();
+  </script>
+
+<!-- SB Help Video: Main Admin-এর বসানো YouTube লিংক থেকে ভিডিও দেখায় -->
+<script>
+(function(){
+  function getId(v){
+    if(!v) return "";
+    v=v.trim();
+    var m=v.match(/[?&]v=([A-Za-z0-9_-]{11})/); if(m) return m[1];
+    m=v.match(/youtu\.be\/([A-Za-z0-9_-]{11})/); if(m) return m[1];
+    m=v.match(/\/embed\/([A-Za-z0-9_-]{11})/); if(m) return m[1];
+    m=v.match(/\/shorts\/([A-Za-z0-9_-]{11})/); if(m) return m[1];
+    m=v.match(/^([A-Za-z0-9_-]{11})$/); if(m) return m[1];
+    return "";
+  }
+  function applyVideo(id){
+    var f=document.getElementById("sbHelpVideoFrame");
+    var l=document.getElementById("sbHelpVideoLink");
+    if(!id) return;
+    if(f) f.src="https://www.youtube.com/embed/"+id;
+    if(l) l.href="https://youtu.be/"+id;
+  }
+  try{
+    var saved=localStorage.getItem("sb_help_video_id")||"";
+    if(saved) applyVideo(saved);
+    var inp=document.getElementById("adminVideoInput");
+    if(inp && saved) inp.value="https://youtu.be/"+saved;
+  }catch(e){}
+  var btn=document.getElementById("saveAdminVideoBtn");
+  if(btn) btn.addEventListener("click",function(){
+    var inp=document.getElementById("adminVideoInput");
+    var msg=document.getElementById("adminVideoMsg");
+    var id=getId(inp?inp.value:"");
+    if(!id){ if(msg){msg.style.display="block";msg.textContent="❌ সঠিক YouTube লিংক / ID দিন।";} return; }
+    try{ localStorage.setItem("sb_help_video_id",id); }catch(e){}
+    applyVideo(id);
+    if(msg){msg.style.display="block";msg.textContent="✅ ভিডিও সেট হয়েছে! হোম পেজে এখন এই ভিডিও দেখাবে।";}
+  });
+})();
+</script>
+</body>
 
 </html>
 
