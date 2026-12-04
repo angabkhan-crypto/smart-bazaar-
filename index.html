@@ -1238,7 +1238,25 @@ table{border-radius:14px;overflow:hidden}
   .main-container{padding:12px}
   .home-hero-banner{padding:10px 12px 0}
 }
-</style></head>
+</style>
+<style>
+/* SB: একটাই ঝিকমিক অফার বাটন - আর কিছু বদলানো হয়নি */
+.sb-offer-btn-wrap{text-align:center;margin:14px 0}
+.sb-offer-btn{position:relative;overflow:hidden;border:none;cursor:pointer;padding:14px 22px;border-radius:999px;font-weight:800;font-size:1rem;color:#fff;background:linear-gradient(90deg,#0f766e,#16a34a,#eab308,#0f766e);background-size:200% auto;animation:sbShine 2.5s linear infinite;box-shadow:0 6px 18px rgba(15,118,110,.35)}
+@keyframes sbShine{to{background-position:200% center}}
+.sb-offer-btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:sbSweep 2s infinite}
+@keyframes sbSweep{0%{left:-80%}60%,100%{left:130%}}
+.sb-offer-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:none;align-items:center;justify-content:center;padding:16px}
+.sb-offer-modal.show{display:flex}
+.sb-offer-box{background:#fff;width:100%;max-width:480px;border-radius:18px;padding:20px;text-align:center}
+.sb-offer-box h2{margin:0 0 12px}
+.sb-offer-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-bottom:10px;text-align:left}
+.sb-offer-item b{font-size:1rem}
+.sb-offer-item p{margin:4px 0 0;color:#475569;font-size:.92rem;line-height:1.6}
+.sb-offer-item.hot{background:linear-gradient(135deg,#fef08a,#bbf7d0);border:2px solid #facc15}
+.sb-offer-close{border:none;cursor:pointer;background:#0f766e;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;margin-top:4px}
+</style>
+</head>
 <body>
   <!-- Single basket-only logo, home only -->
   <template id="sbLogoTemplate"></template>
@@ -1302,6 +1320,18 @@ table{border-radius:14px;overflow:hidden}
           </div>
         </div>
       </div>
+
+<!-- SB: অফার বাটন -->
+<div class="sb-offer-btn-wrap"><button type="button" class="sb-offer-btn" onclick="document.getElementById('sbOfferModal').classList.add('show')">🎉 ✨ অফার দেখুন ✨ 🎉</button></div>
+<div class="sb-offer-modal" id="sbOfferModal" onclick="if(event.target===this)this.classList.remove('show')">
+<div class="sb-offer-box">
+<h2>🎉 নতুন উদ্বোধন অফার</h2>
+<div class="sb-offer-item"><b>🚚 প্রথম অর্ডারে ডেলিভারি ফ্রি</b><p>প্রথমবার অর্ডার করলেই চান্দনার ভেতরে ডেলিভারি সম্পূর্ণ ফ্রি!</p></div>
+<div class="sb-offer-item"><b>🎁 ৫০০+ টাকার অর্ডারে সারপ্রাইজ গিফট</b><p>৫০০ টাকার বেশি অর্ডার করলেই থাকছে ছোট্ট একটা সারপ্রাইজ গিফট!</p></div>
+<div class="sb-offer-item hot"><b>⭐ শেয়ার করলেই পরের ডেলিভারি ফ্রি</b><p>শেয়ার করলে পরের বার ডেলিভারি ফ্রি এবং মেইন এডমিন টিমে যোগ দেওয়ার সুযোগ তাই কেউ মিস করবেন না ধন্যবাদ সবাইকে</p></div>
+<button type="button" class="sb-offer-close" onclick="document.getElementById('sbOfferModal').classList.remove('show')">✕ বন্ধ করুন</button>
+</div>
+</div>
     <!-- 🎥 সাহায্য ভিডিও - ঘোষণার ঠিক নিচে | লিংক Main Admin ড্যাশবোর্ড থেকে বসানো যায় -->
     <section id="sbHelpVideo" style="margin:0 0 14px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px">
       <h3 style="margin:0 0 6px;text-align:center;font-size:1rem;color:#065f46">🎥 Smart Bazar কিভাবে ব্যবহার করবেন — ভিডিও দেখুন</h3>
