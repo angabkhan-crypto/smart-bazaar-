@@ -1180,6 +1180,14 @@
     .sb-legal-footer .sb-legal-copy{color:#94a3b8;font-size:.8rem;margin:6px 0 0}
     #sbLegalModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10004;display:none;align-items:flex-end;justify-content:center}
     #sbLegalModal.show{display:flex}
+     /* FIX: নিচে শো হওয়া পলিসি — sbPolicyModal এর CSS ছিল না বলে সবসময় দেখা যেতো। এখন ফুটারের প্রাইভেসি পলিসি / ৩০ সেকেন্ড পপআপ ছাড়া লুকানো থাকবে */
+     #sbPolicyModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10004;display:none;align-items:flex-end;justify-content:center}
+     #sbPolicyModal.show{display:flex}
+     #sbPolicyModal .sb-policy-box{background:#fff;width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px;color:#0f172a}
+     #sbPolicyModal .sb-policy-box h2{margin:0 0 8px}
+     #sbPolicyModal .sb-policy-box h3{margin:16px 0 4px;font-size:.98rem}
+     #sbPolicyModal .sb-policy-box p,#sbPolicyModal .sb-policy-box li{font-size:.9rem;line-height:1.65;color:#334155}
+     #sbPolicyModal .sb-policy-close{float:right;border:none;background:#f1f5f9;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
     #sbLegalModal .sb-policy-box{background:#fff;width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px;color:#0f172a}
     #sbLegalModal .sb-policy-box h2{margin:0 0 8px}
     #sbLegalModal .sb-policy-box h3{margin:16px 0 4px;font-size:.98rem}
