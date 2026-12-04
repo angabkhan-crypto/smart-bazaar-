@@ -5647,29 +5647,10 @@ showPage();
   function showToast2(t){var el=document.getElementById('sbToastAdded');el.textContent=t;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},2500)}
   window.SB_ADDED={showToast:showToast2};
 
-  // --- Coupon UI inside cart page ---
-  function injectCoupon(){
-    var box=document.getElementById('billSummaryBox'); if(!box||document.getElementById('sbCouponWrap')) return;
-    var w=document.createElement('div'); w.id='sbCouponWrap';
-    w.innerHTML='<div style="font-weight:800;margin-top:10px">🎟️ কুপন কোড</div><div class="sb-coupon-box"><input id="sbCouponInput" placeholder="যেমন: SB10"><button id="sbCouponApply">Apply</button></div><div id="sbCouponMsg" class="sb-coupon-msg"></div><div id="sbCouponSaving" style="font-weight:700;color:#047857"></div><div style="font-size:.8rem;color:var(--muted)">চেষ্টা করুন: SB10 • WELCOME50 • FREEDEL</div>';
-    box.appendChild(w);
-    var c=getCoupon(); if(c) document.getElementById('sbCouponMsg').textContent='✅ লাগানো: '+c.code+' - '+c.msg;
-    document.getElementById('sbCouponApply').onclick=function(){
-      var code=(document.getElementById('sbCouponInput').value||'').trim().toUpperCase();
-      if(!COUPONS[code]){document.getElementById('sbCouponMsg').textContent='❌ ভুল কোড';return}
-      var d={code:code,msg:COUPONS[code].msg}; setCoupon(d);
-      document.getElementById('sbCouponMsg').textContent='✅ লাগানো: '+d.msg; showToast2('🎟️ কুপন লেগেছে: '+code); updateSaving();
-    };
-  }
-  function updateSaving(){
-    var el=document.getElementById('sbCouponSaving'); if(!el) return;
-    var c=getCoupon(); if(!c){el.textContent='';return}
-    var gt=document.getElementById('grandTotalText'); var total=parseFloat((gt?gt.textContent:'0').replace(/[^0-9.]/g,''))||0;
-    var def=COUPONS[c.code]; var save=0;
-    if(def.pct) save=Math.round(total*def.pct/100); else if(def.flat) save=def.flat;
-    el.textContent = total>= (def.min||0) ? ('💰 আপনি বাঁচাচ্ছেন: ৳'+save+' | পেমেন্টের সময় এই কোডটি বলুন / মেসেজে লিখুন') : ('⚠️ এই কুপনের জন্য ন্যূনতম ৳'+def.min+' লাগবে');
-  }
-  setInterval(function(){injectCoupon(); updateSaving();},1500);
+  // --- Coupon UI removed ---
+  function injectCoupon(){try{localStorage.removeItem('sb_coupon');}catch(e){} var old=document.getElementById('sbCouponWrap'); if(old) old.remove();}
+  function updateSaving(){}
+  injectCoupon();
 
   // --- Wishlist ---
   function getWish(){try{return JSON.parse(localStorage.getItem('sb_wishlist')||'[]')}catch(e){return[]}}
@@ -5728,7 +5709,7 @@ showPage();
     var cart=[]; try{cart=JSON.parse(localStorage.getItem('sb_cart')||'[]')}catch(e){}
     var rows=cart.map(function(it){return (it.name||it.title||'প্রোডাক্ট')+' x '+(it.qty||it.quantity||1)+' = ৳'+((it.price||0)*(it.qty||1))}).join('<br>')||'কার্ট খালি';
     var gt=document.getElementById('grandTotalText'); var total=gt?gt.textContent:'—';
-    document.getElementById('sbInvoiceBody').innerHTML='<b>Smart Bazar</b><br>তারিখ: '+new Date().toLocaleString('bn-BD')+'<br>ক্রেতা: '+name+'<hr>'+rows+'<hr><b>মোট: '+total+'</b><br>কুপন: '+(getCoupon()?getCoupon().code:'—')+'<br>ধন্যবাদ! আবার আসবেন।';
+    document.getElementById('sbInvoiceBody').innerHTML='<b>Smart Bazar</b><br>তারিখ: '+new Date().toLocaleString('bn-BD')+'<br>ক্রেতা: '+name+'<hr>'+rows+'<hr><b>মোট: '+total+'</b><br>ধন্যবাদ! আবার আসবেন।';
     document.getElementById('sbInvoiceModal').classList.add('show');
   };
   window.shareShop=function(){
