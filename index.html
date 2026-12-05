@@ -620,7 +620,7 @@
       position: fixed;
       left: 12px;
       right: 12px;
-      bottom: 12px;
+      bottom: 64px;
       z-index: 50;
       background: var(--primary-dark);
       color: #fff;
@@ -1119,6 +1119,19 @@
     #sbPrivacyAcceptBtn{background:#0f766e;color:#fff}
     #sbPrivacyReadBtn{background:#e2e8f0;color:#0f172a}
 
+    /* ---- Permanent Policy Bar (always visible, bottom of every page) ---- */
+    #sbPermanentPolicy{position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#0f172a;color:#fff;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:.82rem;line-height:1.5;box-shadow:0 -4px 18px rgba(0,0,0,.28)}
+    #sbPermanentPolicy a{color:#5eead4;font-weight:700;text-decoration:none;white-space:nowrap}
+    #sbPermanentPolicy .sb-wa-btn{background:#25D366!important;color:#fff}
+    #sbPermanentPolicy button{border:none;cursor:pointer;background:#0f766e;color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.82rem}
+    #sbPolicyModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10003;display:none;align-items:flex-end;justify-content:center}
+    #sbPolicyModal.show{display:flex}
+    #sbPolicyModal .sb-policy-box{background:#fff;width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px;color:#0f172a}
+    #sbPolicyModal .sb-policy-box h2{margin:0 0 8px}
+    #sbPolicyModal .sb-policy-box h3{margin:16px 0 4px;font-size:.98rem}
+    #sbPolicyModal .sb-policy-box p,#sbPolicyModal .sb-policy-box li{font-size:.9rem;line-height:1.65;color:#334155}
+    #sbPolicyModal .sb-policy-close{float:right;border:none;background:#f1f5f9;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
+    @media(max-width:520px){#sbPermanentPolicy{font-size:.76rem;gap:6px}}
 
     /* --- SB Banner Slider (শুধু ব্যানার, বাকি সব আগের মতো) --- */
     .sb-slider{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--border);box-shadow:0 4px 14px rgba(15,23,42,.15);background:#e2e8f0;aspect-ratio:1661/947;max-height:360px}
@@ -1171,28 +1184,6 @@
     @media print{body{padding:0}.sb-modal{position:static;display:block;background:#fff}.sb-modal-box{max-width:100%;box-shadow:none}}
     .sb-toast-added{position:fixed;left:50%;bottom:170px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;z-index:10000;display:none}
     .sb-toast-added.show{display:block}
-
-    /* ---- DBID / সরকারি অনুমতির জন্য লিগ্যাল ফুটার (শুধু যোগ করা, আগের কিছু বদলানো হয়নি) ---- */
-    .sb-legal-footer{position:static !important;display:block;background:#0f172a;color:#e2e8f0;text-align:center;padding:18px 12px 14px;margin:24px 0 0;font-size:.86rem;line-height:1.7}
-    .sb-legal-footer .sb-legal-links{display:flex;flex-wrap:wrap;gap:6px 4px;justify-content:center;margin-bottom:8px}
-    .sb-legal-footer .sb-legal-links button{border:none;background:transparent;color:#5eead4;font-weight:700;font-size:.86rem;cursor:pointer;padding:4px 6px;text-decoration:underline}
-    .sb-legal-footer .sb-legal-contact{color:#cbd5e1;font-size:.84rem}
-    .sb-legal-footer .sb-legal-copy{color:#94a3b8;font-size:.8rem;margin:6px 0 0}
-    #sbLegalModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10004;display:none;align-items:flex-end;justify-content:center}
-    #sbLegalModal.show{display:flex}
-     /* FIX: নিচে শো হওয়া পলিসি — sbPolicyModal এর CSS ছিল না বলে সবসময় দেখা যেতো। এখন ফুটারের প্রাইভেসি পলিসি / ৩০ সেকেন্ড পপআপ ছাড়া লুকানো থাকবে */
-     #sbPolicyModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10004;display:none;align-items:flex-end;justify-content:center}
-     #sbPolicyModal.show{display:flex}
-     #sbPolicyModal .sb-policy-box{background:#fff;width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px;color:#0f172a}
-     #sbPolicyModal .sb-policy-box h2{margin:0 0 8px}
-     #sbPolicyModal .sb-policy-box h3{margin:16px 0 4px;font-size:.98rem}
-     #sbPolicyModal .sb-policy-box p,#sbPolicyModal .sb-policy-box li{font-size:.9rem;line-height:1.65;color:#334155}
-     #sbPolicyModal .sb-policy-close{float:right;border:none;background:#f1f5f9;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
-    #sbLegalModal .sb-policy-box{background:#fff;width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px;color:#0f172a}
-    #sbLegalModal .sb-policy-box h2{margin:0 0 8px}
-    #sbLegalModal .sb-policy-box h3{margin:16px 0 4px;font-size:.98rem}
-    #sbLegalModal .sb-policy-box p,#sbLegalModal .sb-policy-box li{font-size:.9rem;line-height:1.65;color:#334155}
-    #sbLegalModal .sb-policy-close{float:right;border:none;background:#f1f5f9;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 /* ===== MODERN UI UPGRADE — original content, IDs, functions & data untouched ===== */
@@ -1238,8 +1229,39 @@ table{border-radius:14px;overflow:hidden}
   .main-container{padding:12px}
   .home-hero-banner{padding:10px 12px 0}
 }
+</style><style>
+#sbNotifBell{position:fixed;right:14px;bottom:96px;z-index:10002;width:52px;height:52px;border-radius:50%;border:none;background:#0f766e;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#sbNotifCount{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#e11d48;color:#fff;font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center}
+#sbNotifPanel{position:fixed;right:12px;bottom:158px;z-index:10002;width:min(360px,calc(100vw - 24px));max-height:60vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.25);display:none;padding:12px;color:#0f172a}
+#sbNotifPanel.show{display:block}
+.sb-notif-item{border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:8px;background:#f8fafc}
+.sb-notif-item.unread{background:#ecfdf5;border-color:#a7f3d0}
+.sb-notif-item b{font-size:.9rem}.sb-notif-item p{margin:4px 0 0;font-size:.85rem;color:#334155}.sb-notif-item small{color:#94a3b8;font-size:.75rem}
 </style>
+
 <style>
+/* ---- DBID / সরকারি অনুমতির জন্য লিগ্যাল ফুটার (শুধু যোগ করা, আগের কিছু বদলানো হয়নি) ---- */
+    .sb-legal-footer{position:static !important;display:block;background:#0f172a;color:#e2e8f0;text-align:center;padding:18px 12px 14px;margin:24px 0 0;font-size:.86rem;line-height:1.7}
+    .sb-legal-footer .sb-legal-links{display:flex;flex-wrap:wrap;gap:6px 4px;justify-content:center;margin-bottom:8px}
+    .sb-legal-footer .sb-legal-links button{border:none;background:transparent;color:#5eead4;font-weight:700;font-size:.86rem;cursor:pointer;padding:4px 6px;text-decoration:underline}
+    .sb-legal-footer .sb-legal-contact{color:#cbd5e1;font-size:.84rem}
+    .sb-legal-footer .sb-legal-copy{color:#94a3b8;font-size:.8rem;margin:6px 0 0}
+    #sbLegalModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10004;display:none;align-items:flex-end;justify-content:center}
+    #sbLegalModal.show{display:flex}
+     /* FIX: নিচে শো হওয়া পলিসি — sbPolicyModal এর CSS ছিল না বলে সবসময় দেখা যেতো। এখন ফুটারের প্রাইভেসি পলিসি / ৩০ সেকেন্ড পপআপ ছাড়া লুকানো থাকবে */
+     #sbPolicyModal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10004;display:none;align-items:flex-end;justify-content:center}
+     #sbPolicyModal.show{display:flex}
+     #sbPolicyModal .sb-policy-box{background:#fff;width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px;color:#0f172a}
+     #sbPolicyModal .sb-policy-box h2{margin:0 0 8px}
+     #sbPolicyModal .sb-policy-box h3{margin:16px 0 4px;font-size:.98rem}
+     #sbPolicyModal .sb-policy-box p,#sbPolicyModal .sb-policy-box li{font-size:.9rem;line-height:1.65;color:#334155}
+     #sbPolicyModal .sb-policy-close{float:right;border:none;background:#f1f5f9;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
+    #sbLegalModal .sb-policy-box{background:#fff;width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px;color:#0f172a}
+    #sbLegalModal .sb-policy-box h2{margin:0 0 8px}
+    #sbLegalModal .sb-policy-box h3{margin:16px 0 4px;font-size:.98rem}
+    #sbLegalModal .sb-policy-box p,#sbLegalModal .sb-policy-box li{font-size:.9rem;line-height:1.65;color:#334155}
+    #sbLegalModal .sb-policy-close{float:right;border:none;background:#f1f5f9;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
+
 /* SB: একটাই ঝিকমিক অফার বাটন - আর কিছু বদলানো হয়নি */
 .sb-offer-btn-wrap{text-align:center;margin:14px 0}
 .sb-offer-btn{position:relative;overflow:hidden;border:none;cursor:pointer;padding:14px 22px;border-radius:999px;font-weight:800;font-size:1rem;color:#fff;background:linear-gradient(90deg,#0f766e,#16a34a,#eab308,#0f766e);background-size:200% auto;animation:sbShine 2.5s linear infinite;box-shadow:0 6px 18px rgba(15,118,110,.35)}
@@ -1255,6 +1277,7 @@ table{border-radius:14px;overflow:hidden}
 .sb-offer-item p{margin:4px 0 0;color:#475569;font-size:.92rem;line-height:1.6}
 .sb-offer-item.hot{background:linear-gradient(135deg,#fef08a,#bbf7d0);border:2px solid #facc15}
 .sb-offer-close{border:none;cursor:pointer;background:#0f766e;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;margin-top:4px}
+
 </style>
 </head>
 <body>
@@ -1320,8 +1343,27 @@ table{border-radius:14px;overflow:hidden}
           </div>
         </div>
       </div>
+    <!-- একটাই প্রাইভেসি পলিসি লিংক - ঘোষণার ঠিক নিচে -->
+    <div id="sbSinglePolicy" style="display:flex;justify-content:center;margin:0 0 14px"><button type="button" id="sbSinglePolicyBtn" style="border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.9rem;cursor:pointer">🔒 প্রাইভেসি পলিসি পড়ুন</button></div>
 
-<!-- SB: অফার বাটন -->
+      <section class="fav-shops-box" id="homeFavShopsBox">
+        <div class="fav-shops-head">
+          <h3 class="fav-shops-title" id="homeFavTitle">❤️ আমার ফেভারিট দোকানসমূহ</h3>
+          <span class="badge" id="homeFavCountBadge">০টি দোকান</span>
+        </div>
+        <div class="fav-shops-list" id="homeFavShopsList"></div>
+      </section>
+
+      
+
+      <h3 class="sec-title" id="homeFeaturedTitle">✨ নির্বাচিত পণ্যসমূহ</h3>
+      <div id="homeFeaturedGrid" class="product-grid"></div>
+
+      <div class="support-wrap">
+        <a class="support-wa-btn" id="homeSupportBtn" href="#" data-support-wa="1">💬 কোনো সাহায্যের প্রয়োজন হলে Main Admin-কে WhatsApp করুন</a>
+      </div>
+    </main>
+    <!-- SB: অফার বাটন -->
 <div class="sb-offer-btn-wrap"><button type="button" class="sb-offer-btn" onclick="document.getElementById('sbOfferModal').classList.add('show')">🎉 ✨ অফার দেখুন ✨ 🎉</button></div>
 <div class="sb-offer-modal" id="sbOfferModal" onclick="if(event.target===this)this.classList.remove('show')">
 <div class="sb-offer-box">
@@ -1332,7 +1374,8 @@ table{border-radius:14px;overflow:hidden}
 <button type="button" class="sb-offer-close" onclick="document.getElementById('sbOfferModal').classList.remove('show')">✕ বন্ধ করুন</button>
 </div>
 </div>
-    <!-- 🎥 সাহায্য ভিডিও - ঘোষণার ঠিক নিচে | লিংক Main Admin ড্যাশবোর্ড থেকে বসানো যায় -->
+    
+<!-- 🎥 সাহায্য ভিডিও - ঘোষণার ঠিক নিচে | লিংক Main Admin ড্যাশবোর্ড থেকে বসানো যায় -->
     <section id="sbHelpVideo" style="margin:0 0 14px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px">
       <h3 style="margin:0 0 6px;text-align:center;font-size:1rem;color:#065f46">🎥 Smart Bazar কিভাবে ব্যবহার করবেন — ভিডিও দেখুন</h3>
       <p style="margin:0 0 10px;text-align:center;font-size:.85rem;color:#334155">কিভাবে কেনাকাটা করবেন • ব্যবসায়ীরা কিভাবে আবেদন করবেন • দোকান ও অর্ডার কিভাবে ম্যানেজ করবেন</p>
@@ -1359,7 +1402,9 @@ table{border-radius:14px;overflow:hidden}
         <a class="support-wa-btn" id="homeSupportBtn" href="#" data-support-wa="1">💬 কোনো সাহায্যের প্রয়োজন হলে Main Admin-কে WhatsApp করুন</a>
       </div>
     </main>
-    <footer class="sb-legal-footer"><nav class="sb-legal-links" aria-label="আইনি তথ্য"><button type="button" data-legal="about">আমাদের সম্পর্কে</button> • <button type="button" data-legal="contact">যোগাযোগ</button> • <button type="button" data-legal="terms">শর্তাবলী</button> • <button type="button" data-legal="return">রিটার্ন / রিফান্ড</button> • <button type="button" data-legal="privacy">প্রাইভেসি পলিসি</button> • <button type="button" data-legal="seller">বিক্রেতার নিয়ম</button></nav><div class="sb-legal-contact">Smart Bazar — চান্দনা, গাজীপুর<br>মোবাইল: 01307-998875<br>ইমেইল: roxyrakib26@gmail.com</div><p class="sb-legal-copy" id="homeFooterText">© 2026 Smart Bazar</p></footer>
+    
+<footer class="sb-legal-footer"><nav class="sb-legal-links" aria-label="আইনি তথ্য"><button type="button" data-legal="about">আমাদের সম্পর্কে</button> • <button type="button" data-legal="contact">যোগাযোগ</button> • <button type="button" data-legal="terms">শর্তাবলী</button> • <button type="button" data-legal="return">রিটার্ন / রিফান্ড</button> • <button type="button" data-legal="privacy">প্রাইভেসি পলিসি</button> • <button type="button" data-legal="seller">বিক্রেতার নিয়ম</button></nav><div class="sb-legal-contact">Smart Bazar — চান্দনা, গাজীপুর<br>মোবাইল: 01307-998875<br>ইমেইল: roxyrakib26@gmail.com</div><p class="sb-legal-copy" id="homeFooterText">© 2026 Smart Bazar</p></footer>
+<footer><p id="homeFooterText">© 2026 Smart Bazar</p></footer>
 
     <a class="floating-cart-bar" id="homeCartBar" href="#cart">
       <span id="homeCartBarCount">🛒 কার্ট (০টি পণ্য)</span>
@@ -1753,13 +1798,15 @@ table{border-radius:14px;overflow:hidden}
           <h4 id="vendorShopSettingsTitle">🏪 আমার নিজস্ব দোকান, ডেলিভারি চার্জ ও পেমেন্ট ওয়ালেট</h4>
           <div id="myShopLinkBox" style="font-size:.86rem;color:#334155;margin-bottom:8px;word-break:break-all"></div>
           <button type="button" class="copy-btn" id="copyMyShopLinkBtn">🔗 দোকানের লিঙ্ক কপি করুন</button>
-          <div id="myShopQrBox" style="margin-top:12px;padding:12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;text-align:center">
-            <div style="font-weight:700;font-size:.92rem;margin-bottom:8px">📷 আমার দোকানের QR Code</div>
-            <img id="myShopQrImg" alt="দোকানের QR Code" style="width:170px;height:170px;background:#fff;padding:8px;border:1px solid #e2e8f0;border-radius:8px;display:none" />
-            <div id="myShopQrHint" style="font-size:.82rem;color:#64748b">QR লোড হচ্ছে…</div>
+          <div id="myShopQrBox" style="margin-top:14px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:14px;text-align:center">
+            <div style="font-weight:800;font-size:.95rem">📷 আমার দোকানের QR Code</div>
+            <div style="font-size:.82rem;color:#64748b;margin:4px 0 10px">ক্রেতা এই QR স্ক্যান করলেই সরাসরি তোমার দোকানে ঢুকে যাবে — বিকাশ/নগদ QR না, এটা দোকানের নিজের QR</div>
+            <img id="myShopQrImg" alt="আমার দোকানের QR Code" style="width:180px;height:180px;background:#fff;border:8px solid #fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.12);display:none">
+            <div id="myShopQrEmpty" style="font-size:.85rem;color:#94a3b8;padding:20px 0">দোকানের লিঙ্ক তৈরি হলে এখানে QR আসবে</div>
             <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
-              <button type="button" class="copy-btn" id="downloadMyShopQrBtn">⬇️ QR ডাউনলোড করুন</button>
-              <button type="button" class="copy-btn" id="shareMyShopQrBtn">📤 QR শেয়ার করুন</button>
+              <button type="button" class="copy-btn" id="downloadMyShopQrBtn">⬇️ QR ডাউনলোড</button>
+              <button type="button" class="copy-btn" id="shareMyShopQrBtn">📤 QR শেয়ার</button>
+              <button type="button" class="copy-btn" id="printMyShopQrBtn">🖨️ QR প্রিন্ট</button>
             </div>
           </div>
 
@@ -1780,11 +1827,11 @@ table{border-radius:14px;overflow:hidden}
           <div class="wallet-grid3" style="margin-top:6px">
             <div>
               <label style="margin-top:0;font-size:.8rem;color:#be123c">📱 বিকাশ নম্বর</label>
-              <input type="tel" id="vendorBkashInput" placeholder="যেমন: 01XXXXXXXXX">
+              <input type="tel" id="vendorBkashInput" placeholder="যেমন: 0185446655">
             </div>
             <div>
               <label style="margin-top:0;font-size:.8rem;color:#c2410c">🟠 নগদ নম্বর</label>
-              <input type="tel" id="vendorNagadInput" placeholder="যেমন: 01307998875">
+              <input type="tel" id="vendorNagadInput" placeholder="যেমন: 01741552288">
             </div>
             <div>
               <label style="margin-top:0;font-size:.8rem;color:#6b21a8">🚀 রকেট নম্বর</label>
@@ -1942,11 +1989,11 @@ table{border-radius:14px;overflow:hidden}
           <div class="wallet-grid3">
             <div>
               <label style="margin-top:0;font-size:.8rem">বিকাশ</label>
-              <input type="tel" name="bkashNumber" id="bizBkashInput" placeholder="যেমন: 01XXXXXXXXX">
+              <input type="tel" name="bkashNumber" id="bizBkashInput" placeholder="যেমন: 0185446655">
             </div>
             <div>
               <label style="margin-top:0;font-size:.8rem">নগদ</label>
-              <input type="tel" name="nagadNumber" id="bizNagadInput" placeholder="যেমন: 01307998875">
+              <input type="tel" name="nagadNumber" id="bizNagadInput" placeholder="যেমন: 01741552288">
             </div>
             <div>
               <label style="margin-top:0;font-size:.8rem">রকেট</label>
@@ -2906,7 +2953,6 @@ function saveAndSyncCategories(nextMeta) {
   refreshAllCategoryViews();
 }
 
-
 /* SB FRESH CHECKOUT: প্রতিবার কেনাকাটায় অর্ডার ফরম খালি + বিক্রেতার নাম্বার নতুন করে লোড */
 function refreshCheckoutFresh(){
   try{
@@ -2934,9 +2980,10 @@ function showPage() {
     if (savedTrack && !inp.value) inp.value = savedTrack;
     if (inp.value.trim()) window.SB.loadCustomerOrders(inp.value.trim());
   }
-  if (id === "cart") {
-    refreshCheckoutFresh();
+  if (id === "cart" && typeof syncOrderPhoneGuardState === "function") {
+    syncOrderPhoneGuardState();
   }
+  if (id === "cart") { refreshCheckoutFresh(); }
 }
 window.addEventListener("hashchange", showPage);
 
@@ -3240,8 +3287,6 @@ function createProductCardElement(p) {
   if (p.img && String(p.img).trim()) {
     var imgEl = document.createElement("img");
     imgEl.className = "p-img";
-    imgEl.loading = "lazy";
-    imgEl.decoding = "async";
     imgEl.src = String(p.img).trim();
     imgEl.alt = pTitle;
     imgEl.addEventListener("error", function () {
@@ -3510,7 +3555,6 @@ document.getElementById("clearShopFilter").addEventListener("click", function ()
 var sbLastFiltered = [];
 var sbVisibleCount = 30;
 var sbRenderAppend = false;
-
 function renderProducts() {
   var grid = document.getElementById("productGrid");
   if (!grid) return;
@@ -3937,11 +3981,9 @@ function setMode(mode) {
 
 document.getElementById("modeRetail").addEventListener("click", function () { setMode("retail"); });
 document.getElementById("modeWholesale").addEventListener("click", function () { setMode("wholesale"); });
-var sbSearchTimer = null;
 document.getElementById("productSearch").addEventListener("input", function (e) {
   state.query = e.target.value;
-  clearTimeout(sbSearchTimer);
-  sbSearchTimer = setTimeout(function(){ renderProducts(); }, 150);
+  renderProducts();
 });
 document.getElementById("sortSelect").addEventListener("change", function (e) {
   state.sort = e.target.value;
@@ -4407,23 +4449,21 @@ var renderDashboardOrders = null;
     if (!box) return;
     var apps = [];
     try { apps = JSON.parse(localStorage.getItem("sb_demo_apps") || "[]"); } catch (e) {}
-    // FIX: আগে প্রতিবার render হলেই আবার fetch -> আবার render -> infinite loop হতো,
-    // তাই বাটন বারবার নতুন করে তৈরি হতো আর ক্লিক ধরতো না।
-    if (window.SB && window.SB.fetchVendorApplications && !window.__sbAppsSyncing && !window.__sbAppsLoaded) {
+    if (window.SB && window.SB.fetchVendorApplications && !window.__sbAppsSyncing) {
       window.__sbAppsSyncing = true;
       window.SB.fetchVendorApplications().then(function(remote){
         window.__sbAppsSyncing = false;
-        window.__sbAppsLoaded = true;
-        if (!remote || !remote.length) { renderAdminApplications(); return; }
-        var merged = [];
+        if (!remote || !remote.length) return;
+        var merged = apps.slice();
         remote.forEach(function(r){
-          merged.push(Object.assign({}, r, { id: r.firestoreId || r.id, firestoreId: r.firestoreId || r.id }));
+          var key = r.uid || r.firestoreId || r.email;
+          var found = merged.find(function(x){ return (x.uid && x.uid === r.uid) || (x.email && r.email && x.email === r.email) || (x.id && x.id === r.firestoreId); });
+          if (found) { Object.assign(found, r, { id: found.id || r.firestoreId, uid: found.uid || r.uid }); }
+          else { merged.unshift(Object.assign({}, r, { id: r.firestoreId || r.id })); }
         });
-        // local-এর শুধু pending demo app গুলো রাখো, duplicate নয়
-        apps.forEach(function(x){ if(!merged.find(function(m){return m.email===x.email;})) merged.push(x); });
         try { localStorage.setItem("sb_demo_apps", JSON.stringify(merged)); } catch(e) {}
         renderAdminApplications();
-      }).catch(function(err){ window.__sbAppsSyncing = false; window.__sbAppsLoaded = true; console.warn("fetch apps failed", err && err.code); });
+      }).catch(function(){ window.__sbAppsSyncing = false; });
     }
     box.innerHTML = "";
 
@@ -4456,30 +4496,18 @@ var renderDashboardOrders = null;
         "<div class='actions'>" +
         "<button type='button' class='ok-btn' data-app-id='" + esc(app.id) + "' data-app-act='approved'>✅ অনুমোদন দিন</button>" +
         "<button type='button' class='del-btn' data-app-id='" + esc(app.id) + "' data-app-act='rejected'>❌ বাতিল করুন</button>" +
+        (st !== "approved" ? "<button type='button' class='del-btn' data-app-del='" + esc(app.id) + "'>🗑️ ডিলিট করুন</button>" : "") +
         "</div>";
 
       card.querySelectorAll("[data-app-act]").forEach(function (b) {
         b.addEventListener("click", async function () {
           var targetId = b.getAttribute("data-app-id");
           var nextSt = b.getAttribute("data-app-act");
-          // ডাবল ক্লিক / রি-রেন্ডারে ক্লিক হারানো আটকাতে বাটন লক করো
-          if (b.disabled) return;
-          b.disabled = true;
-          var oldText = b.textContent;
-          b.textContent = "⏳ হচ্ছে...";
-          try {
-            if (window.SB && window.SB.updateVendorStatus) {
+          try { if (window.SB && window.SB.updateVendorStatus) {
               var _a = apps.find(function(x){ return String(x.id) === String(targetId) || String(x.firestoreId) === String(targetId); });
               if (_a) await window.SB.updateVendorStatus(_a.firestoreId || _a.id || _a.uid || _a.email || targetId, nextSt, _a);
               else await window.SB.updateVendorStatus(targetId, nextSt, {firestoreId: targetId});
-            }
-          } catch(e) {
-            console.warn("Firestore status sync failed", e);
-            b.disabled = false; b.textContent = oldText;
-            if (e && e.code === "permission-denied") alert("❌ Firebase Rules-এ অনুমতি নেই!\nFirestore > Rules-এ গিয়ে vendorApplications ও users-এ Admin-কে update allow করতে হবে।\n\nনিয়মটা নিচে দিলাম (আমাকে বললে আমি দিয়ে দিবো)।");
-            else alert("❌ অনুমোদন হয়নি: " + (e && e.message ? e.message : "আবার চেষ্টা করুন"));
-            return;
-          }
+            } } catch(e) { console.warn("Firestore status sync failed", e); }
           var nextApps = apps.map(function (item) {
             if (item.id === targetId) return Object.assign({}, item, { status: nextSt });
             return item;
@@ -4500,6 +4528,18 @@ var renderDashboardOrders = null;
         });
       });
 
+      card.querySelectorAll("[data-app-del]").forEach(function (b) {
+        b.addEventListener("click", async function () {
+          var targetId = b.getAttribute("data-app-del");
+          var targetApp = apps.find(function (x) { return x.id === targetId; });
+          if (!confirm("এই আবেদনটি ডিলিট করতে চান?\n" + (targetApp ? (targetApp.businessName || "") + " (" + (targetApp.ownerName || "") + ")" : ""))) return;
+          try { if (window.SB && window.SB.deleteVendorApplication) { await window.SB.deleteVendorApplication(targetApp ? (targetApp.firestoreId || targetApp.uid || targetApp.email || targetId) : targetId, targetApp); } } catch (e) { console.warn("Firestore delete failed", e); }
+          var rest = apps.filter(function (item) { return item.id !== targetId; });
+          localStorage.setItem("sb_demo_apps", JSON.stringify(rest));
+          renderAdminApplications();
+          renderAdminVendorPerformance();
+        });
+      });
       box.appendChild(card);
     });
   }
@@ -4646,7 +4686,7 @@ var renderDashboardOrders = null;
     if (rkVal) items.push(formatWalletNumber(rkVal, "রকেট"));
 
     if (items.length === 0) {
-      prevBox.innerHTML = '<span class="wallet-preview-pill">প্রিভিউ: অন্তত একটি ওয়ালেট নম্বর দিন (যেমন: 01307998875 (নগদ))</span>';
+      prevBox.innerHTML = '<span class="wallet-preview-pill">প্রিভিউ: অন্তত একটি ওয়ালেট নম্বর দিন (যেমন: 01741552288 (নগদ))</span>';
       return;
     }
 
@@ -4732,7 +4772,6 @@ var renderDashboardOrders = null;
     document.getElementById("adminCategoryBox").style.display = isAdmin ? "block" : "none";
     document.getElementById("adminSecurityBox").style.display = isAdmin ? "block" : "none";
     document.getElementById("adminTickerBox").style.display = isAdmin ? "block" : "none";
-    document.getElementById("adminVideoBox").style.display = isAdmin ? "block" : "none";
     document.getElementById("adminBox").style.display = isAdmin ? "block" : "none";
     document.getElementById("vendorWaBox").style.display = !isAdmin ? "block" : "none";
     document.getElementById("ordersBox").style.display = "block";
@@ -4754,14 +4793,283 @@ var renderDashboardOrders = null;
     var shopUrl = location.origin + location.pathname + "?shop=" + encodeURIComponent(session.uid || "demo") + "#customer";
     var linkBox = document.getElementById("myShopLinkBox");
     if (linkBox) linkBox.textContent = shopUrl;
-    var qrImg=document.getElementById("myShopQrImg"); var qrHint=document.getElementById("myShopQrHint"); if(qrImg){ qrImg.src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&q="+encodeURIComponent(shopUrl); qrImg.style.display="inline-block"; qrImg.onload=function(){ if(qrHint) qrHint.textContent="কাস্টমার স্ক্যান করলেই সরাসরি আপনার দোকানে চলে যাবে।"; }; qrImg.onerror=function(){ if(qrHint) qrHint.textContent="QR লোড হয়নি - ইন্টারনেট চেক করে রিফ্রেশ দিন।"; }; }
-    var qrDl=document.getElementById("downloadMyShopQrBtn"); if(qrDl){ qrDl.onclick=function(){ var a=document.createElement("a"); a.href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=10&q="+encodeURIComponent(shopUrl); a.download="amar-dokan-qr.png"; a.target="_blank"; document.body.appendChild(a); a.click(); a.remove(); }; }
-    var qrShare=document.getElementById("shareMyShopQrBtn"); if(qrShare){ qrShare.onclick=function(){ if(navigator.share){ navigator.share({title:"আমার দোকান",text:"আমার দোকান থেকে কেনাকাটা করুন!",url:shopUrl}).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(shopUrl); } }; }
 
     var copyShopBtn = document.getElementById("copyMyShopLinkBtn");
     if (copyShopBtn) {
       copyShopBtn.onclick = function () { copyTextWithFeedback(shopUrl, shopUrl); };
     }
+    // --- My Shop QR (shop link QR, NOT bKash/Nagad) ---
+    var qrImg = document.getElementById("myShopQrImg");
+    var qrEmpty = document.getElementById("myShopQrEmpty");
+    var qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&color=0f766e&q=" + encodeURIComponent(shopUrl);
+    if (qrImg) { qrImg.src = qrUrl; qrImg.style.display = "inline-block"; }
+    if (qrEmpty) qrEmpty.style.display = "none";
+    window.__myShopQrUrl = qrUrl; window.__myShopUrl = shopUrl;
+    var dlBtn = document.getElementById("downloadMyShopQrBtn");
+    if (dlBtn) dlBtn.onclick = function(){ fetch(qrUrl).then(function(r){ return r.blob(); }).then(function(blob){ var url=URL.createObjectURL(blob); var a=document.createElement("a"); a.href=url; a.download="amar-dokan-qr.png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); },2000); }).catch(function(){ window.open(qrUrl,"_blank"); }); };
+    var shBtn = document.getElementById("shareMyShopQrBtn");
+    if (shBtn) shBtn.onclick = function(){ var t="আমার দোকানে কেনাকাটা করুন! QR স্ক্যান করুন 👇 "+shopUrl; if(navigator.share){navigator.share({title:"আমার দোকান",text:t,url:shopUrl}).catch(function(){});} else if(navigator.clipboard){navigator.clipboard.writeText(t); showToast2("🔗 দোকানের লিঙ্ক কপি হয়েছে");} };
+    var prBtn = document.getElementById("printMyShopQrBtn");
+    if (prBtn) prBtn.onclick = function(){ var w=window.open("","_blank"); if(!w) return; w.document.write("<html><head><title>আমার দোকানের QR</title></head><body style='text-align:center;font-family:sans-serif'><h2>🏪 আমার দোকানের QR Code</h2><p>স্ক্যান করলেই দোকানে ঢুকে যাবেন</p><img src='"+qrUrl+"' style='width:300px;height:300px'><p style='word-break:break-all'>"+shopUrl+"</p><script>window.onload=function(){window.print()}<\/script><button type="button" id="sbNotifBell" aria-label="নোটিফিকেশন">🔔<span id="sbNotifCount">0</span></button>
+<div id="sbNotifPanel"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔔 আমার নোটিফিকেশন</b><button type="button" id="sbNotifMarkAll" style="border:none;background:#e2e8f0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer">সব পড়া</button></div><p style="font-size:.8rem;color:#64748b;margin:6px 0">স্যার / বন্ধু অনলাইন থাকুক বা না থাকুক — আপনার নোটিফিকেশন এখানেই জমা হবে।</p><button type="button" id="sbPushBtn" style="width:100%;border:none;background:#0f766e;color:#fff;border-radius:10px;padding:10px;font-weight:800;cursor:pointer;margin:6px 0">📲 মোবাইলে Push নোটিফিকেশন চালু করুন (VAPID / FCM)</button><div id="sbNotifList"></div></div>
+
+<script>
+/* ===== Smart Bazar: FCM (VAPID) + Site Notification - সবার জন্য ===== */
+(function(){
+  window.SB_VAPID_PUBLIC_KEY = "BEs_-a-zJqMuqVc04pv2vKyQXABevSijGo5-SEpkLj-8JPJyV10SYmDTON6359eiyTH21QWHG4y4UR09IjRGVaE";
+  function getLS(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
+  function setLS(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function myTargets(){ var t=['all']; try{ var s=null; try{s=JSON.parse(localStorage.getItem('sb_session')||'null')}catch(e){} if(s){ if(s.role==='admin') t.push('admin'); if(s.role==='vendor'){t.push('vendor'); t.push('vendor:'+(s.uid||''));} if(s.uid) t.push('user:'+s.uid); if(s.email) t.push('email:'+s.email); if(s.phone) t.push('phone:'+s.phone); } var ph=localStorage.getItem('sb_saved_phone')||localStorage.getItem('sb_customer_phone')||''; if(ph) t.push('phone:'+ph); }catch(e){} return t; }
+  window.SB = window.SB || {};
+  window.SB.pushNotif = function(n){ var all=getLS('sb_notifications',[]); n=n||{}; n.id=n.id||('n_'+Date.now()+'_'+Math.floor(Math.random()*9999)); n.time=n.time||Date.now(); n.read=n.read||false; if(all.some(function(x){return x.id===n.id})) return; all.unshift(n); setLS('sb_notifications', all.slice(0,100)); try{localStorage.setItem('sb_notif_ping', String(Date.now()))}catch(e){} renderNotifBell(); var mine=myTargets(); if((n.to||['all']).some(function(x){return mine.indexOf(x)>=0})){ if('Notification' in window && Notification.permission==='granted'){ try{ new Notification(n.title||'Smart Bazar',{body:n.body||''}) }catch(e){} } } };
+  function myNotifs(){ var mine=myTargets(); return getLS('sb_notifications',[]).filter(function(n){ return (n.to||['all']).some(function(x){return mine.indexOf(x)>=0}) }) }
+  function renderNotifBell(){ var list=document.getElementById('sbNotifList'), cnt=document.getElementById('sbNotifCount'); if(!list) return; var mine=myNotifs(), unread=mine.filter(function(n){return !n.read}).length; if(cnt){ cnt.textContent=unread>99?'99+':unread; cnt.style.display=unread?'flex':'none'; } list.innerHTML = mine.length ? '' : '<div style="font-size:.85rem;color:#64748b;padding:12px 0;text-align:center">এখনো কোনো নোটিফিকেশন নেই।</div>'; mine.slice(0,50).forEach(function(n){ var d=document.createElement('div'); d.className='sb-notif-item'+(n.read?'':' unread'); d.innerHTML='<b>'+String(n.title||'').replace(/</g,'&lt;')+'</b><p>'+String(n.body||'').replace(/</g,'&lt;')+'</p><small>'+new Date(n.time).toLocaleString('bn-BD')+'</small>'; d.onclick=function(){ var all=getLS('sb_notifications',[]); all.forEach(function(x){ if(x.id===n.id) x.read=true }); setLS('sb_notifications',all); renderNotifBell(); }; list.appendChild(d); }); }
+  window.SB.renderNotifBell = renderNotifBell;
+  document.addEventListener('click', function(e){ var bell=document.getElementById('sbNotifBell'), panel=document.getElementById('sbNotifPanel'); if(bell && bell.contains(e.target)){ panel.classList.toggle('show'); return; } if(panel && panel.classList.contains('show') && !panel.contains(e.target)) panel.classList.remove('show'); });
+  var markBtn=document.getElementById('sbNotifMarkAll'); if(markBtn) markBtn.onclick=function(){ var all=getLS('sb_notifications',[]), mine=myTargets(); all.forEach(function(n){ if((n.to||['all']).some(function(x){return mine.indexOf(x)>=0})) n.read=true }); setLS('sb_notifications',all); renderNotifBell(); };
+  window.addEventListener('storage', function(e){ if(e.key==='sb_notifications'||e.key==='sb_notif_ping'||e.key==='sb_demo_orders'||e.key==='sb_demo_apps') renderNotifBell(); });
+  function scanChanges(){ var orders=getLS('sb_demo_orders',[]), apps=getLS('sb_demo_apps',[]); var last=getLS('sb_notif_last_seen',{orders:{},apps:{}}); orders.forEach(function(o){ var key=o.orderCode||o.id||''; if(!key) return; var prev=last.orders[key], st=o.status||'new'; if(!prev){ window.SB.pushNotif({id:'order_new_'+key, to:['admin','vendor'], title:'🛒 নতুন অর্ডার: '+key, body:'ক্রেতা: '+(o.customerName||'')+' | মোট: ৳ '+(o.grandTotal!=null?o.grandTotal:o.subTotal||'')}); window.SB.pushNotif({id:'order_mine_'+key, to:['all'], title:'✅ আপনার অর্ডার পেয়েছি: '+key, body:'আপনার অর্ডারটি দোকানে পাঠানো হয়েছে। স্ট্যাটাস এখানেই জানতে পারবেন।'}); } else if(prev!==st){ window.SB.pushNotif({id:'order_'+key+'_'+st, to:['all','admin','vendor'], title:'📦 অর্ডার আপডেট: '+key, body:'অর্ডারের অবস্থা এখন: '+st}); } last.orders[key]=st; }); apps.forEach(function(a){ var key=a.id||a.uid||a.email||''; if(!key) return; var prev=last.apps[key], st=a.status||'pending'; if(!prev){ window.SB.pushNotif({id:'app_new_'+key, to:['admin'], title:'🏪 নতুন ব্যবসায়ী আবেদন', body:(a.businessName||'নতুন দোকান')+' ('+(a.ownerName||'')+') আবেদন করেছে।'}); } else if(prev!==st){ window.SB.pushNotif({id:'app_'+key+'_'+st, to:['admin','vendor','email:'+(a.email||''),'user:'+(a.uid||'')], title: st==='approved'?'✅ আপনার দোকান অনুমোদিত!':'❌ আবেদন বাতিল হয়েছে', body:(a.businessName||'আপনার দোকান')+' - স্ট্যাটাস: '+st}); } last.apps[key]=st; }); setLS('sb_notif_last_seen', last); }
+  renderNotifBell(); scanChanges(); setInterval(function(){ scanChanges(); renderNotifBell(); }, 5000);
+  window.SB_enablePush = async function(){
+    try{
+      if(!window.SB_VAPID_PUBLIC_KEY){ alert('VAPID Key পাওয়া যায়নি'); return null; }
+      if(typeof firebase==='undefined' || !firebase.messaging){ alert('Firebase Messaging লোড হয়নি।'); return null; }
+      var perm = await Notification.requestPermission(); if(perm!=='granted'){ alert('নোটিফিকেশন অনুমতি দাও'); return null; }
+      var messaging = firebase.messaging();
+      var token = await messaging.getToken({ vapidKey: window.SB_VAPID_PUBLIC_KEY });
+      if(token){
+        try{ localStorage.setItem('sb_fcm_token', token); }catch(e){}
+        try{
+          var fb = window.SB && window.SB._firebase; var uid='anon'; var role='customer';
+          try{ var s=JSON.parse(localStorage.getItem('sb_session')||'null'); if(s){ if(s.uid) uid=s.uid; if(s.role) role=s.role; } }catch(e){}
+          if(fb && fb.db){ await fb.db.collection('pushTokens').doc(uid+'_'+token.slice(-12)).set({ token: token, uid: uid, role: role, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, {merge:true}); }
+        }catch(e){ console.warn('pushTokens save failed', e); }
+        alert('✅ Push নোটিফিকেশন চালু! সাইট বন্ধ থাকলেও নোটিফিকেশন যাবে।');
+        return token;
+      }
+      return null;
+    }catch(e){ console.warn('FCM failed', e); alert('Push চালু হয়নি: '+(e && e.message)); return null; }
+  };
+  var pushBtn=document.getElementById('sbPushBtn'); if(pushBtn) pushBtn.onclick=function(){ window.SB_enablePush(); };
+  try{
+    if(typeof firebase!=='undefined' && firebase.messaging){
+      var messaging = firebase.messaging();
+      messaging.onMessage(function(payload){ var n = (payload && payload.notification) || {}; window.SB.pushNotif({ id:'fcm_'+Date.now(), to:['all'], title: n.title || 'Smart Bazar 🔔', body: n.body || 'নতুন আপডেট এসেছে' }); });
+    }
+  }catch(e){ console.warn('FCM onMessage failed', e); }
+})();
+</script>
+<!-- DBID জন্য আলাদা ৬টি লিগ্যাল পেজ - একই ফাইলে, আলাদা পেজ লাগবে না, ক্লিক করলেই শুধু খুলবে -->
+  <div id="sbLegalModal" role="dialog" aria-modal="true" aria-labelledby="sbLegalTitle">
+    <div class="sb-policy-box">
+      <button type="button" class="sb-policy-close" id="sbLegalCloseBtn">✕ বন্ধ</button>
+      <h2 id="sbLegalTitle"></h2>
+      <div id="sbLegalBody"></div>
+      <p style="margin-top:14px"><button type="button" id="sbLegalCloseBtn2" style="border:none;cursor:pointer;background:#0f766e;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700">✕ বন্ধ করুন</button></p>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var DATA={
+      about:{t:'আমাদের সম্পর্কে — Smart Bazar',h:'<p>Smart Bazar একটি স্থানীয় অনলাইন মার্কেটপ্লেস। চান্দনা, গাজীপুর থেকে পরিচালিত এই প্ল্যাটফর্মে কাছের দোকানদাররা নিজেদের দোকান খুলে খুচরা ও পাইকারি পণ্য বিক্রি করেন, আর ক্রেতারা কাছের দোকান থেকে দ্রুত ডেলিভারিতে কেনাকাটা করেন।</p><p>আমরা নিজেরা সব পণ্যের বিক্রেতা নই — আমরা ক্রেতা ও অনুমোদিত দোকানদারদের সংযুক্ত করি। প্রতিটি দোকান Main Admin-এর অনুমোদনের পরেই চালু হয়।</p>'},
+      contact:{t:'যোগাযোগ — Smart Bazar',h:'<p><b>ঠিকানা:</b> Smart Bazar, চান্দনা, গাজীপুর, বাংলাদেশ</p><p><b>মোবাইল / WhatsApp:</b> 01307-998875</p><p><b>ইমেইল:</b> roxyrakib26@gmail.com</p><p><b>সাপোর্ট:</b> সাইটের যেকোনো পেজে “Main Admin-কে WhatsApp করুন” বাটনে চাপ দিন।</p><p>অর্ডার, রিটার্ন, রিফান্ড বা তথ্য মুছতে চাইলে এই নম্বরে WhatsApp করুন। সাধারণত একই দিনে উত্তর দেওয়া হয়।</p>'},
+      terms:{t:'শর্তাবলী (Terms & Conditions)',h:'<h3>১. সাধারণ</h3><p>এই সাইট ব্যবহার / অর্ডার / আবেদন করলে এই শর্তাবলীতে সম্মত বলে ধরা হবে।</p><h3>২. অর্ডার</h3><p>সঠিক নাম, ১১ ডিজিটের মোবাইল নম্বর ও ডেলিভারি ঠিকানা দিতে হবে। ভুল তথ্যে অর্ডার বাতিল হতে পারে।</p><h3>৩. দাম ও পেমেন্ট</h3><p>দাম দোকানদার নির্ধারণ করেন। পেমেন্ট: ক্যাশ অন ডেলিভারি, বিকাশ, নগদ। অগ্রিম পেমেন্টের ক্ষেত্রে TrxID সংরক্ষণ করুন।</p><h3>৪. নিষিদ্ধ পণ্য</h3><p>বাংলাদেশের আইনে নিষিদ্ধ, ভেজাল, নকল বা ক্ষতিকর কোনো পণ্য বিক্রি করা যাবে না।</p><h3>৫. দায়</h3><p>পণ্যের গুণগত মানের প্রাথমিক দায় সংশ্লিষ্ট দোকানের। সমস্যা হলে Smart Bazar মধ্যস্থতা করবে।</p><p>দোকানের অনুমোদন / Gate / Block করার অধিকার Main Admin-এর।</p>'},
+      return:{t:'রিটার্ন / রিফান্ড পলিসি',h:'<h3>১. কখন রিটার্ন হবে</h3><p>ভুল পণ্য, ক্ষতিগ্রস্ত / নষ্ট পণ্য, বা ছবির সাথে একদম না মিললে ডেলিভারির <b>২৪ ঘণ্টার মধ্যে</b> প্রমাণসহ (ছবি/ভিডিও) WhatsApp-এ জানাতে হবে।</p><h3>২. কীভাবে হবে</h3><p>যাচাই সাপেক্ষে রিটার্ন / রিপ্লেসমেন্ট / পুনরায় পাঠানো হবে। ডেলিভারি শুরু হওয়ার আগে বাতিল করলে পুরো টাকা ফেরত পাবেন।</p><h3>৩. রিফান্ড</h3><p>রিফান্ড একই মাধ্যমে (বিকাশ / নগদ / ক্যাশ) <b>১-৩ কর্মদিবসের</b> মধ্যে দেওয়া হবে।</p><h3>৪. রিটার্ন হবে না</h3><p>ক্রেতার ভুলে ভাঙা, ব্যবহার করা, বা ২৪ ঘণ্টা পার হয়ে যাওয়া অভিযোগে রিটার্ন প্রযোজ্য নাও হতে পারে।</p>'},
+      seller:{t:'বিক্রেতাদের জন্য নিয়ম',h:'<h3>১. কে বিক্রেতা হতে পারবে</h3><p>বৈধ দোকান / ব্যবসা আছে এমন যে কেউ আবেদন করতে পারবে। Main Admin-এর অনুমোদনের পরেই দোকান চালু হবে।</p><h3>২. পণ্যের নিয়ম</h3><p>সঠিক নাম, দাম, ছবি ও মজুদ দিতে হবে। ভেজাল, নকল, মেয়াদোত্তীর্ণ বা নিষিদ্ধ পণ্য দিলে দোকান সাথে সাথে বন্ধ হবে।</p><h3>৩. অর্ডার ও ডেলিভারি</h3><p>অর্ডার সময়মতো কনফার্ম ও ডেলিভারি করতে হবে। বারবার দেরি / বাতিল করলে দোকান সাময়িক বন্ধ হতে পারে।</p><h3>৪. অভিযোগ</h3><p>ক্রেতার অভিযোগ এলে বিক্রেতাকে জবাব দিতে হবে। সমাধান না হলে Main Admin চূড়ান্ত সিদ্ধান্ত নিবেন।</p>'}
+    };
+    function openLegal(k){if(k==='privacy'){var m=document.getElementById('sbPolicyModal');if(m)m.classList.add('show');return;}var d=DATA[k];if(!d)return;document.getElementById('sbLegalTitle').textContent=d.t;document.getElementById('sbLegalBody').innerHTML=d.h;document.getElementById('sbLegalModal').classList.add('show');}
+    function closeLegal(){document.getElementById('sbLegalModal').classList.remove('show');}
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-legal]');if(b){e.preventDefault();e.stopPropagation();openLegal(b.getAttribute('data-legal'));}});
+    document.getElementById('sbLegalCloseBtn').onclick=closeLegal;
+    document.getElementById('sbLegalCloseBtn2').onclick=closeLegal;
+    document.getElementById('sbLegalModal').addEventListener('click',function(e){if(e.target===this)closeLegal();});
+  })();
+  </script>
+
+
+<!-- SB Help Video: Main Admin-এর বসানো YouTube লিংক থেকে ভিডিও দেখায় -->
+<script>
+(function(){
+  function getId(v){
+    if(!v) return "";
+    v=v.trim();
+    var m=v.match(/[?&]v=([A-Za-z0-9_-]{11})/); if(m) return m[1];
+    m=v.match(/youtu\.be\/([A-Za-z0-9_-]{11})/); if(m) return m[1];
+    m=v.match(/\/embed\/([A-Za-z0-9_-]{11})/); if(m) return m[1];
+    m=v.match(/\/shorts\/([A-Za-z0-9_-]{11})/); if(m) return m[1];
+    m=v.match(/^([A-Za-z0-9_-]{11})$/); if(m) return m[1];
+    return "";
+  }
+  function applyVideo(id){
+    var f=document.getElementById("sbHelpVideoFrame");
+    var l=document.getElementById("sbHelpVideoLink");
+    if(!id) return;
+    if(f) f.src="https://www.youtube.com/embed/"+id;
+    if(l) l.href="https://youtu.be/"+id;
+  }
+  try{
+    var saved=localStorage.getItem("sb_help_video_id")||"";
+    if(saved) applyVideo(saved);
+    var inp=document.getElementById("adminVideoInput");
+    if(inp && saved) inp.value="https://youtu.be/"+saved;
+  }catch(e){}
+  var btn=document.getElementById("saveAdminVideoBtn");
+  if(btn) btn.addEventListener("click",function(){
+    var inp=document.getElementById("adminVideoInput");
+    var msg=document.getElementById("adminVideoMsg");
+    var id=getId(inp?inp.value:"");
+    if(!id){ if(msg){msg.style.display="block";msg.textContent="❌ সঠিক YouTube লিংক / ID দিন।";} return; }
+    try{ localStorage.setItem("sb_help_video_id",id); }catch(e){}
+    applyVideo(id);
+    if(msg){msg.style.display="block";msg.textContent="✅ ভিডিও সেট হয়েছে! হোম পেজে এখন এই ভিডিও দেখাবে।";}
+  });
+})();
+</script>
+
+
+<!-- SB ORDER VOICE NOTES (Firebase Sync): প্রতি অর্ডারের পাশে ভয়েস নোট + ভোট + অগ্রগতি + লোকেশন — সব ফোনে একই নোট দেখাবে -->
+<style>
+.sb-order-notes{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;padding:12px;background:#f8fafc}
+.sb-order-notes h4{margin:0 0 6px;font-size:.95rem}
+.sb-order-notes .sb-note-progress{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:6px 0 10px}
+.sb-order-notes .sb-note-progress i{display:block;height:100%;background:#0f766e;width:0;transition:width .3s}
+.sb-note-item{border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:9px 10px;margin-bottom:8px}
+.sb-note-item.sb-note-top{border-color:#0f766e;box-shadow:0 0 0 1px #0f766e inset}
+.sb-note-meta{font-size:.78rem;color:#64748b}
+.sb-note-text{font-size:.92rem;line-height:1.6;margin:4px 0 6px;white-space:pre-wrap}
+.sb-note-vote{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sb-note-vote button{border:1px solid #e2e8f0;background:#f1f5f9;border-radius:999px;padding:5px 10px;font-size:.82rem;font-weight:700;cursor:pointer}
+.sb-note-vote button.sb-voted{background:#0f766e;color:#fff;border-color:#0f766e}
+.sb-note-vote button.sb-voted-no{background:#dc2626;color:#fff;border-color:#dc2626}
+.sb-note-input{width:100%;min-height:64px;border:1px solid #cbd5e1;border-radius:10px;padding:9px;font-family:inherit;font-size:.92rem}
+.sb-note-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sb-note-row select,.sb-note-row input{border:1px solid #cbd5e1;border-radius:999px;padding:7px 10px;font-size:.85rem}
+.sb-note-row button{border:none;border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer;font-size:.85rem}
+.sb-note-mic{background:#dc2626!important;color:#fff}
+.sb-note-mic.sb-listening{background:#16a34a!important}
+.sb-note-add{background:#0f766e;color:#fff}
+.sb-note-loc{background:#1d4ed8;color:#fff}
+.sb-note-hint{font-size:.78rem;color:#64748b;margin-top:6px}
+.sb-note-sync{font-size:.76rem;color:#059669;font-weight:700}
+.sb-note-sync.sb-offline{color:#dc2626}
+</style>
+<script>
+(function(){
+  var KEY='sb_order_notes_v1'; // শুধু অফলাইন ব্যাকআপ — মূল ডেটা Firebase-এ
+  var cache={}; var listeners={}; var fbErrorShown=false;
+  function getDb(){ try{ if(window.SB && SB._firebase && SB._firebase.db) return SB._firebase.db; if(window.firebase && firebase.firestore) return firebase.firestore(); }catch(e){} return null; }
+  function loadLocal(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+  function saveLocal(code, notes){ try{ var d=loadLocal(); d[code]=notes; localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
+  function voterId(){ var v=''; try{ v=localStorage.getItem('sb_note_voter')||''; if(!v){ v='v_'+Date.now()+'_'+Math.floor(Math.random()*99999); localStorage.setItem('sb_note_voter', v); } }catch(e){ v='v_guest'; } return v; }
+  function myRole(){ try{ if(window.currentSession && currentSession.role) return currentSession.role; }catch(e){} try{ var s=JSON.parse(localStorage.getItem('sb_session')||'null'); if(s&&s.role) return s.role; }catch(e){} return 'customer'; }
+  function roleLabel(r){ return {customer:'🛍️ ক্রেতা', vendor:'🏪 বিক্রেতা', admin:'🛡️ অ্যাডমিন', rider:'🛵 রাইডার'}[r]||'🛍️ ক্রেতা'; }
+  function myName(){ try{ if(window.currentSession && (currentSession.name||currentSession.shopName)) return currentSession.name||currentSession.shopName; }catch(e){} try{ return localStorage.getItem('sb_saved_name')||localStorage.getItem('sb_customer_name')||''; }catch(e){ return ''; } }
+  function esc(s){ var d=document.createElement('div'); d.textContent=String(s==null?'':s); return d.innerHTML; }
+  function progress(notes){ if(!notes.length) return 0; var c=notes.filter(function(n){ return (n.votesYes||0)>=1; }).length; return Math.round(c/notes.length*100); }
+  // Firebase থেকে লাইভ শোনা — একবার subscribe করলে অন্য ফোনে নোট/ভোট এলেই অটো আপডেট
+  function subscribe(code){
+    if(listeners[code]) return;
+    var db=getDb(); if(!db) return;
+    try{
+      listeners[code]=db.collection('orderNotes').where('orderCode','==',code).orderBy('time','asc').onSnapshot(function(snap){
+        var notes=[]; snap.forEach(function(d){ var o=d.data(); o.id=d.id; notes.push(o); });
+        cache[code]=notes; saveLocal(code, notes);
+        document.querySelectorAll('.sb-order-notes[data-order-code="'+CSS.escape(code)+'"]').forEach(function(b){ renderNotesBox(b, 'online'); });
+      }, function(err){ console.warn('orderNotes sync error', err&&err.code); showFbHint(); });
+    }catch(e){ console.warn(e); }
+  }
+  function showFbHint(){ if(fbErrorShown) return; fbErrorShown=true; document.querySelectorAll('.sb-order-notes').forEach(function(b){ var s=b.querySelector('.sb-note-sync'); if(s){ s.textContent='⚠️ Firebase Rules-এ orderNotes অনুমতি দিন (নিচে Rules দেওয়া আছে) — এখন এই ডিভাইসে দেখা যাচ্ছে'; s.classList.add('sb-offline'); } }); }
+  function getNotes(code){ return cache[code] || loadLocal()[code] || []; }
+  function renderNotesBox(box, syncState){
+    var code=box.getAttribute('data-order-code'); if(!code) return;
+    subscribe(code);
+    var notes=getNotes(code).slice().sort(function(a,b){ return ((b.votesYes||0)-(b.votesNo||0))-((a.votesYes||0)-(a.votesNo||0)) || ((b.time||0)-(a.time||0)); });
+    var prog=progress(notes);
+    var online = syncState==='online' || listeners[code];
+    var html='<h4>🎙️ অর্ডার নোট — ক্রেতা · বিক্রেতা · অ্যাডমিন · রাইডার</h4>'
+      +'<div class="sb-note-sync '+(online?'':'sb-offline')+'">'+(online?'🟢 লাইভ — সব ফোনে একই নোট দেখাবে':'🟡 লোড হচ্ছে… / অফলাইন ব্যাকআপ')+'</div>'
+      +'<div style="font-size:.82rem;color:#475569">বর্তমান পরিস্থিতি ভয়েসে বলুন, লেখা অটোমেটিক বসবে। সবাই ভোট দিলে সঠিক তথ্যটা উপরে উঠবে, সেখান থেকে কাজের অগ্রগতি এগোবে।</div>'
+      +'<div class="sb-note-progress"><i style="width:'+prog+'%"></i></div>'
+      +'<div style="font-size:.82rem;font-weight:700">📈 অগ্রগতি: '+prog+'% &nbsp;·&nbsp; মোট নোট: '+notes.length+' &nbsp;·&nbsp; ✅ নিশ্চিত: '+notes.filter(function(n){return (n.votesYes||0)>=1}).length+'</div>';
+    if(!notes.length) html+='<div style="font-size:.85rem;color:#64748b;margin:8px 0">এখনো কোনো নোট নেই। নিচে ভয়েসে বর্তমান পরিস্থিতি জানান — যেমন “পার্সেল চান্দনা থেকে রওনা দিয়েছে”।</div>';
+    notes.forEach(function(n, idx){
+      var me=voterId(); var myVote=(n.voters||{})[me]||'';
+      var mapLink=n.loc ? ' <a target="_blank" rel="noopener" href="https://www.google.com/maps?q='+encodeURIComponent(n.loc.lat+','+n.loc.lng)+'">📍 লোকেশন দেখুন</a>' : '';
+      html+='<div class="sb-note-item '+(idx===0 && (n.votesYes||0)>=1 ? 'sb-note-top':'')+'">'
+        +'<div class="sb-note-meta">'+roleLabel(n.role)+' <b>'+esc(n.who||'—')+'</b> · '+esc(n.timeText||'')+(idx===0 && (n.votesYes||0)>=1 ? ' · ⭐ সবচেয়ে নির্ভরযোগ্য (সবচেয়ে বেশি ভোট)' : '')+'</div>'
+        +'<div class="sb-note-text">'+esc(n.text)+'</div>'+mapLink
+        +'<div class="sb-note-vote"><button type="button" data-vote="yes" data-id="'+n.id+'" class="'+(myVote==='yes'?'sb-voted':'')+'">✅ ঠিক আছে ('+(n.votesYes||0)+')</button>'
+        +'<button type="button" data-vote="no" data-id="'+n.id+'" class="'+(myVote==='no'?'sb-voted-no':'')+'">❌ ভুল তথ্য ('+(n.votesNo||0)+')</button>'
+        +'<span style="font-size:.78rem;color:#64748b">ভোট দিন — সঠিক নোট উপরে উঠবে</span></div></div>';
+    });
+    var curRole=myRole(); if(curRole==='main_admin') curRole='admin';
+    html+='<div style="margin-top:10px"><label style="font-size:.82rem;font-weight:700">আপনি কে?</label> '
+      +'<select class="sb-note-role"><option value="customer" '+(curRole==='customer'?'selected':'')+'>🛍️ ক্রেতা</option><option value="vendor" '+(curRole==='vendor'?'selected':'')+'>🏪 বিক্রেতা</option><option value="admin" '+(curRole==='admin'?'selected':'')+'>🛡️ অ্যাডমিন</option><option value="rider" '+(curRole==='rider'?'selected':'')+'>🛵 রাইডার</option></select> '
+      +'<input class="sb-note-who" placeholder="আপনার নাম (ঐচ্ছিক)" value="'+esc(myName())+'" style="min-width:140px"></div>'
+      +'<textarea class="sb-note-input" placeholder="ভয়েসে বলুন বা এখানে লিখুন… যেমন: পার্সেল এখন গাজীপুর চৌরাস্তায় আছে, ৩০ মিনিটের মধ্যে পৌঁছাবে।"></textarea>'
+      +'<div class="sb-note-row"><button type="button" class="sb-note-mic">🎙️ ভয়েসে বলুন</button><button type="button" class="sb-note-loc">📍 আমার লোকেশন যোগ করুন</button><button type="button" class="sb-note-add">➕ নোট পাঠান</button></div>'
+      +'<div class="sb-note-hint">🎙️ চাপ দিলে মাইক চালু হবে — আপনি বললেই লেখা অটোমেটিক বসে যাবে। 📍 লোকেশন দিলে রাইডার/ক্রেতা বাস্তব লোকেশন ম্যাপে দেখতে পারবে।</div>';
+    box.innerHTML=html;
+    box.querySelectorAll('[data-vote]').forEach(function(btn){
+      btn.onclick=function(){
+        var db=getDb(); var id=btn.getAttribute('data-id'); var want=btn.getAttribute('data-vote'); var me2=voterId();
+        var note=getNotes(code).filter(function(x){ return String(x.id)===id; })[0]; if(!note) return;
+        var voters=Object.assign({}, note.voters||{}); var prev=voters[me2]||'';
+        var y=note.votesYes||0, nn=note.votesNo||0;
+        if(prev==='yes') y=Math.max(0,y-1); if(prev==='no') nn=Math.max(0,nn-1);
+        if(prev===want){ delete voters[me2]; } else { voters[me2]=want; if(want==='yes') y++; else nn++; }
+        if(db && !String(id).startsWith('local_')){
+          db.collection('orderNotes').doc(id).update({voters:voters, votesYes:y, votesNo:nn}).catch(function(e){ showFbHint(); });
+        } else { note.voters=voters; note.votesYes=y; note.votesNo=nn; saveLocal(code, getNotes(code)); renderNotesBox(box); }
+      };
+    });
+    var input=box.querySelector('.sb-note-input'); var micBtn=box.querySelector('.sb-note-mic');
+    var rec=null, recActive=false, locData=null;
+    micBtn.onclick=function(){
+      var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR){ alert('এই ব্রাউজারে ভয়েস টাইপিং সাপোর্ট করে না। Chrome ব্রাউজারে চেষ্টা করুন, অথবা নিচে লিখে পাঠান।'); return; }
+      if(recActive && rec){ try{ rec.stop(); }catch(e){} return; }
+      rec=new SR(); rec.lang='bn-BD'; rec.interimResults=true; rec.continuous=false;
+      var base=input.value;
+      rec.onstart=function(){ recActive=true; micBtn.classList.add('sb-listening'); micBtn.textContent='⏹️ থামান — শুনছি…'; };
+      rec.onresult=function(e){ var t=''; for(var i=0;i<e.results.length;i++){ t+=e.results[i][0].transcript; } input.value=(base? base+' ':'')+t; };
+      rec.onerror=function(){ recActive=false; micBtn.classList.remove('sb-listening'); micBtn.textContent='🎙️ ভয়েসে বলুন'; };
+      rec.onend=function(){ recActive=false; micBtn.classList.remove('sb-listening'); micBtn.textContent='🎙️ ভয়েসে বলুন'; };
+      try{ rec.start(); }catch(e){ alert('মাইক চালু হয়নি — ব্রাউজারকে মাইকের অনুমতি দিন।'); }
+    };
+    box.querySelector('.sb-note-loc').onclick=function(){
+      if(!navigator.geolocation){ alert('এই ডিভাইসে লোকেশন পাওয়া যাচ্ছে না।'); return; }
+      navigator.geolocation.getCurrentPosition(function(pos){
+        locData={lat:pos.coords.latitude, lng:pos.coords.longitude};
+        input.value=(input.value? input.value+' ':'')+'📍 আমার বর্তমান লোকেশন: https://www.google.com/maps?q='+locData.lat+','+locData.lng;
+      }, function(){ alert('লোকেশনের অনুমতি দিন — তাহলে বাস্তব লোকেশন নোটে যোগ হবে।'); });
+    };
+    box.querySelector('.sb-note-add').onclick=function(){
+      var text=input.value.trim(); if(!text){ alert('আগে ভয়েসে বলুন বা লিখুন।'); input.focus(); return; }
+      var db=getDb();
+      var data={orderCode:code, role:box.querySelector('.sb-note-role').value, who:box.querySelector('.sb-note-who').value.trim()||roleLabel(box.querySelector('.sb-note-role').value), text:text, time:Date.now(), timeText:new Date().toLocaleString('bn-BD'), votesYes:0, votesNo:0, voters:{}, loc:locData||null};
+      if(db){
+        db.collection('orderNotes').add(data).then(function(){ input.value=''; locData=null; }).catch(function(e){ showFbHint(); var l=getNotes(code); l.push(Object.assign({id:'local_'+Date.now()}, data)); cache[code]=l; saveLocal(code,l); renderNotesBox(box); });
+      } else { var l2=getNotes(code); l2.push(Object.assign({id:'local_'+Date.now()}, data)); cache[code]=l2; saveLocal(code,l2); renderNotesBox(box); input.value=''; }
+    };
+  }
+  function findCode(card){ var chip=card.querySelector('.order-id-chip'); if(chip && chip.textContent.trim()) return chip.textContent.trim(); var m=(card.textContent||'').match(/SB-\d+/); return m? m[0] : ''; }
+  function inject(){
+    document.querySelectorAll('.my-order-card, .order-card, [class*="order"]').forEach(function(card){
+      if(card.classList.contains('sb-order-notes') || card.closest('.sb-order-notes')) return;
+      if(card.querySelector(':scope > .sb-order-notes') || card.querySelector(':scope .sb-order-notes')) return;
+      var code=findCode(card); if(!code) return;
+      if(card.querySelector('.my-order-card, .order-card')) return;
+      var box=document.createElement('div'); box.className='sb-order-notes'; box.setAttribute('data-order-code', code);
+      card.appendChild(box); renderNotesBox(box);
+    });
+  }
+  var obs=new MutationObserver(function(){ inject(); });
+  obs.observe(document.body, {childList:true, subtree:true});
+  document.addEventListener('DOMContentLoaded', inject);
+  setInterval(inject, 2500);
+</script>
+</body></html>"); w.document.close(); };
 
     renderMyProductsList();
   }
@@ -4946,6 +5254,7 @@ showPage();
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script>
 (function(){
   var firebaseConfig = {
@@ -5008,13 +5317,13 @@ showPage();
       if(raw==="main_admin"||raw==="mainadmin"||raw==="super_admin"||raw==="superadmin"||raw==="owner"||raw==="administrator") raw = "admin";
       return raw || "vendor";
     }
-    // Main Admin চেনা হবে শুধু Firebase UID দিয়ে — ইমেইল দিয়ে নয়।
-    // এই UID-এর অ্যাকাউন্ট যে ইমেইল দিয়েই লগইন করুক, সেই Main Admin।
-    var ADMIN_UIDS = ["0qND5f4T9yUJiTWWTr7GbdKh0Gm2"];
+    var ADMIN_EMAILS = ["roxyrakib26@gmail.com"];
+var ADMIN_UIDS = ["0qND5f4T9yUJiTWWTr7GbdKh0Gm2"]; // Main Admin UID - ইমেইল বদলালেও Admin থাকবে
 
     window.SB.loginUser = async function(email, pass, intendedRole){
       var cred = await auth.signInWithEmailAndPassword(email, pass);
-      var isMainAdmin = ADMIN_UIDS.indexOf(cred.user.uid) !== -1;
+      var userEmail = String(cred.user.email || "").toLowerCase().trim();
+      var isMainAdmin = ADMIN_UIDS.indexOf(cred.user.uid) !== -1 || ADMIN_EMAILS.indexOf(userEmail) !== -1;
 
       var prof = { uid: cred.user.uid, email: cred.user.email };
       try { prof = await getUserProfile(cred.user.uid, cred.user.email); } catch(e) {
@@ -5058,28 +5367,17 @@ showPage();
       }
     };
     window.SB.updateVendorStatus = async function(uidOrEmail, status, appData){
-      // FIX: firestoreId-ই আসল document ID. uid আলাদা হতে পারে (email-already-in-use কেসে)
-      var docId = (appData && (appData.firestoreId || appData.id)) || uidOrEmail;
-      var lastErr = null;
-      var cols = ["vendorApplications", "users"];
+      var cols = ["users", "vendorApplications"];
       for (var i=0;i<cols.length;i++){
         try {
-          // 1) সরাসরি docId দিয়ে চেষ্টা
-          if (docId && String(docId).indexOf("@") === -1) {
-            try { await db.collection(cols[i]).doc(docId).update({status: status}); continue; } catch(e1){ lastErr = e1; }
-          }
-          // 2) uid দিয়ে চেষ্টা
-          if (appData && appData.uid && String(appData.uid).indexOf("@") === -1 && appData.uid !== docId) {
-            try { await db.collection(cols[i]).doc(appData.uid).update({status: status}); continue; } catch(e2){ lastErr = e2; }
-          }
-          // 3) email দিয়ে খুঁজে update
-          if (appData && appData.email) {
+          if (uidOrEmail && String(uidOrEmail).indexOf("@") === -1) {
+            await db.collection(cols[i]).doc(uidOrEmail).update({status: status});
+          } else if (appData && appData.email) {
             var q = await db.collection(cols[i]).where("email","==",appData.email).limit(1).get();
             if (!q.empty) { var d=null; q.forEach(function(x){ d=x; }); if (d) await db.collection(cols[i]).doc(d.id).update({status: status}); }
           }
-        } catch(e) { lastErr = e; console.warn("updateVendorStatus", cols[i], e && e.code); }
+        } catch(e) { console.warn("updateVendorStatus", cols[i], e && e.code); }
       }
-      if (lastErr && lastErr.code) throw lastErr;
     };
     window.SB.fetchVendorApplications = async function(){
       try {
@@ -5489,34 +5787,23 @@ showPage();
     }catch(e){}
   })();
   </script>
+
+  
   <!-- Permanent Policy Modal: full policy lives in THIS file, no external file needed -->
   <div id="sbPolicyModal" role="dialog" aria-modal="true" aria-labelledby="sbPolicyTitle">
     <div class="sb-policy-box">
       <button type="button" class="sb-policy-close" id="sbPolicyCloseBtn">✕ বন্ধ</button>
       <h2 id="sbPolicyTitle">Smart Bazar — প্রাইভেসি পলিসি ও শর্তাবলী</h2>
-      <p><small>সর্বশেষ আপডেট: ৫ ডিসেম্বর ২০২৬ · এই পলিসি ফুটারে দেওয়া আছে।</small></p>
-      <h3>১. প্ল্যাটফর্মের ভূমিকা ও দায়বদ্ধতা</h3>
-      <p>Smart Bazar একটি উন্মুক্ত অনলাইন মার্কেটপ্লেস প্ল্যাটফর্ম, যা ক্রেতা ও বিক্রেতার মধ্যে নিরাপদ ডিজিটাল সেতুবন্ধন হিসেবে কাজ করে। আমরা সরাসরি কোনো পণ্য উৎপাদন বা বিক্রি করি না; প্রতিটি পণ্যের গুণগত মান, মূল্য ও সঠিকতা নিশ্চিত করার দায়িত্ব সরাসরি সংশ্লিষ্ট নিবন্ধিত বিক্রেতার ওপর বর্তাবে।</p>
-      <h3>২. আমরা কী তথ্য নিই</h3>
-      <p>ক্রেতার ক্ষেত্রে নাম, মোবাইল নম্বর, ডেলিভারি ঠিকানা এবং অর্ডার/পেমেন্ট তথ্য (যেমন Transaction ID)। ব্যবসায়ীর ক্ষেত্রে দোকানের নাম, ঠিকানা, ট্রেড লাইসেন্স/পরিচয়পত্র ও ইমেইল। লোকেশন শুধু আপনি অনুমতি দিলে, কাছের দোকান দেখাতে ব্যবহার হয়।</p>
-      <h3>৩. তথ্য কীভাবে ও কার সাথে ব্যবহার হয়</h3>
-      <p>আপনার তথ্য শুধুমাত্র অর্ডার প্রসেস, ডেলিভারি, পেমেন্ট যাচাই, দোকান অনুমোদন এবং কাস্টমার সাপোর্টের জন্য ব্যবহৃত হয়। সংশ্লিষ্ট দোকানদার ও ডেলিভারি মাধ্যম ছাড়া অন্য কোনো তৃতীয় পক্ষের কাছে মার্কেটিংয়ের জন্য আপনার তথ্য বিক্রি বা শেয়ার করা হয় না।</p>
-      <h3>৪. ডেলিভারি সময়সীমা</h3>
-      <p>অর্ডার কনফার্ম হওয়ার পর একই জেলার ভেতরে (যেমন গাজীপুরের ভেতরে) সাধারণত ১ থেকে ২ কর্মদিবসের মধ্যে এবং দেশের অন্যান্য জেলায় ৩ থেকে ৫ কর্মদিবসের মধ্যে পণ্য ডেলিভারি করা হয়।</p>
-      <h3>৫. শর্তাবলী ও নিরাপত্তা</h3>
-      <p>বাংলাদেশের প্রচলিত আইনবিরোধী, অশ্লীল, নিষিদ্ধ বা ভুয়া পণ্য তালিকাভুক্ত করা সম্পূর্ণ নিষিদ্ধ। ভুল তথ্য দিয়ে অর্ডার বা আবেদন করলে তা বাতিল বলে গণ্য হবে। যেকোনো নীতিবিরোধী কার্যকলাপে দোকানের অনুমোদন বাতিল (Gate/Block) করার পূর্ণ অধিকার Main Admin সংরক্ষণ করে।</p>
-      <h3>৬. রিটার্ন, রিফান্ড ও বিক্রেতার জবাবদিহিতা</h3>
-      <p>ভুল, ত্রুটিপূর্ণ বা ক্ষতিগ্রস্ত পণ্য পেলে ডেলিভারি পাওয়ার ২৪ ঘণ্টার মধ্যে উপযুক্ত প্রমাণসহ (ছবি/ভিডিও) WhatsApp সাপোর্টে জানাতে হবে। অভিযোগটি সত্য প্রমাণিত হলে Main Admin টিম সংশ্লিষ্ট দোকানদারকে বিষয়টি অবহিত করবে এবং সর্বোচ্চ ৩ থেকে ৭ কর্মদিবসের মধ্যে পণ্য পরিবর্তন অথবা ক্রেতার অর্থ ফেরত (Refund) দেওয়ার নির্দেশ দেবে। কোনো বিক্রেতা এই নির্দেশ অমান্য করলে বা ক্রেতার অর্থ ফেরত দিতে অস্বীকৃতি জানালে, তার দোকান স্থায়ীভাবে <strong>Block</strong> করে দেওয়া হবে এবং প্রয়োজনে আইনানুগ ব্যবস্থা নিতে ক্রেতাকে সকল তথ্য দিয়ে সহযোগিতা করা হবে।</p>
-      <h3>৭. তথ্য সংরক্ষণ ও মুছে ফেলা</h3>
-      <p>অর্ডার ও হিসাবের রেকর্ড প্রয়োজনীয় সময় পর্যন্ত সুরক্ষিত থাকে। আপনি চাইলে ইমেইল বা WhatsApp সাপোর্টে যোগাযোগ করে আপনার ব্যক্তিগত তথ্য সংশোধন বা মুছে ফেলার অনুরোধ করতে পারেন।</p>
-      <h3>৮. যোগাযোগ ও অভিযোগ নিষ্পত্তি</h3>
-      <p><strong>প্রতিষ্ঠান:</strong> Smart Bazar — চান্দনা, গাজীপুর<br>
-      <strong>অভিযোগ নিষ্পত্তি কর্মকর্তা:</strong> Main Admin টিম<br>
-      <strong>মোবাইল ও WhatsApp:</strong> 01307-998875<br>
-      <strong>ইমেইল:</strong> roxyrakib26@gmail.com</p>
-      <p><button type="button" class="sb-wa-btn sbPolicyWaBtn" style="border:none;cursor:pointer;background:#25D366;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700">💬 Main Admin-কে WhatsApp করুন</button></p>
+      <p><small>সর্বশেষ আপডেট: ১ ডিসেম্বর ২০২৬ · এই পলিসি পুরো সাইটে একটাই জায়গায় আছে — ঘোষণার নিচে।</small></p>
+      <h3>১. আমরা কী তথ্য নিই</h3><p>নাম, মোবাইল নম্বর, ডেলিভারি ঠিকানা, অর্ডার/পেমেন্ট তথ্য (যেমন TrxID), ব্যবসায়ীর ক্ষেত্রে দোকানের নাম ও ইমেইল। লোকেশন শুধু আপনি অনুমতি দিলে, কাছের দোকান দেখাতে ব্যবহার হয়।</p>
+      <h3>২. তথ্য কীভাবে ব্যবহার হয়</h3><p>শুধু অর্ডার প্রসেস, ডেলিভারি, পেমেন্ট যাচাই, দোকান অনুমোদন ও সাপোর্টের জন্য। আপনার তথ্য বিক্রি করা হয় না।</p>
+      <h3>৩. তথ্য কার সাথে শেয়ার হয়</h3><p>শুধু সংশ্লিষ্ট দোকান/ডেলিভারি ও পেমেন্ট যাচাইয়ের জন্য প্রয়োজনীয় অংশটুকু। অন্য কোনো তৃতীয় পক্ষের সাথে মার্কেটিংয়ের জন্য শেয়ার করা হয় না।</p>
+      <h3>৪. তথ্য কতদিন থাকে</h3><p>অর্ডার/হিসাবের রেকর্ড প্রয়োজনীয় সময় পর্যন্ত থাকে। আপনি চাইলে WhatsApp সাপোর্টে জানিয়ে তথ্য মুছতে / সংশোধন করতে বলতে পারেন।</p>
+      <h3>৫. শর্তাবলী</h3><p>অশ্লীল / নিষিদ্ধ / ভুয়া পণ্য দেওয়া যাবে না। ভুল তথ্য দিয়ে অর্ডার/আবেদন করলে তা বাতিল হতে পারে। দোকানের অনুমোদন / Gate / Block করার অধিকার Main Admin-এর।</p>
+      <h3>৬. রিটার্ন / রিফান্ড</h3><p>ভুল / ক্ষতিগ্রস্ত পণ্য পেলে ডেলিভারির ২৪ ঘণ্টার মধ্যে প্রমাণসহ WhatsApp সাপোর্টে জানান। যাচাই সাপেক্ষে রিটার্ন / রিফান্ড / পুনরায় পাঠানো হবে।</p>
+      <h3>৭. যোগাযোগ</h3><p>যেকোনো পলিসি / তথ্য সংক্রান্ত প্রশ্নে নিচের বাটনে Main Admin-কে WhatsApp করুন।</p><p><button type="button" class="sb-wa-btn sbPolicyWaBtn" style="border:none;cursor:pointer;background:#25D366;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700">💬 Main Admin-কে WhatsApp করুন</button></p>
       <p><b>এই পলিসি পড়ে অর্ডার / লগইন / আবেদন করলে ধরে নেওয়া হবে আপনি সম্মত।</b></p>
-</div>
+    </div>
   </div>
   <script>
   (function(){
@@ -5541,6 +5828,82 @@ showPage();
     document.querySelectorAll('a[href^="privacy-policy.html"]').forEach(function(a){
       a.addEventListener('click',openPolicy);
     });
+  })();
+  </script>
+
+
+  <!-- SMART FIX v2: Policy bar LOCKED to bottom, never goes up. Cart/Ad stack above it, Policy collapses to pill -->
+  <style>
+    /* 1) Policy bar ALWAYS bottom:0 - never moves up */
+    #sbPermanentPolicy{ bottom:0 !important; top:auto !important; transform:none !important; }
+    /* 2) Compact mode: when Cart or Ad is showing, Policy becomes small pill - so it never eats space / goes up */
+    #sbPermanentPolicy.sb-compact{ padding:6px 10px !important; gap:6px !important; }
+    #sbPermanentPolicy.sb-compact span{ display:none !important; }
+    #sbPermanentPolicy.sb-compact .sb-wa-btn{ display:none !important; }
+    #sbPermanentPolicy.sb-compact #sbPolicyOpenBtn{ padding:7px 14px !important; font-size:.82rem !important; }
+    #sbPermanentPolicy.sb-compact::before{ content:"© Smart Bazar · পলিসি"; font-size:.78rem; font-weight:700; color:#fff; }
+    /* 3) Cart always just above Policy (compact or full) */
+    .floating-cart-bar{ bottom: var(--sb-policy-h, 64px) !important; }
+    /* 4) Privacy bar: centre popup, NOT bottom-stacked - so it can never push Policy up */
+    #sbPrivacyBar{ left:12px !important; right:12px !important; bottom:auto !important; top:50% !important; transform:translateY(-50%) !important; max-width:420px; margin:0 auto; }
+    /* 5) Any bottom Ad (if any) stays at very bottom, Policy sits above it ONLY by ad height - handled by JS var */
+    #sbPermanentPolicy{ bottom: var(--sb-ad-h, 0px) !important; }
+    .floating-cart-bar{ bottom: calc(var(--sb-ad-h, 0px) + var(--sb-policy-h, 64px)) !important; }
+  </style>
+  <script>
+  (function(){
+    function findAd(){
+      // Any visible fixed bottom ad/banner (Google ad, promo banner, etc.)
+      var cands=document.querySelectorAll('[class*="ad-"],[class*="ads"],[id*="ad-"],[id*="Ad"],.ad-banner,.adsbygoogle,.bottom-ad,.sticky-ad');
+      for(var i=0;i<cands.length;i++){
+        var el=cands[i];
+        if(el.id==='sbPermanentPolicy'||el.id==='sbPrivacyBar') continue;
+        var cs=getComputedStyle(el);
+        if(cs.display==='none'||cs.visibility==='hidden') continue;
+        var r=el.getBoundingClientRect();
+        if(r.height>10 && r.bottom>=window.innerHeight-2 && r.top>window.innerHeight-r.height-5){
+          return Math.ceil(r.height);
+        }
+      }
+      return 0;
+    }
+    function fixBars(){
+      try{
+        var policy=document.getElementById('sbPermanentPolicy');
+        var cart=document.querySelector('.floating-cart-bar');
+        if(!policy) return;
+        var adH=findAd();
+        document.documentElement.style.setProperty('--sb-ad-h',adH+'px');
+        var cartVisible=!!(cart && cart.classList.contains('show'));
+        // Policy collapses to pill ONLY when Cart or Ad is showing - so it stays low & small
+        if(cartVisible||adH>0){ policy.classList.add('sb-compact'); }
+        else{ policy.classList.remove('sb-compact'); }
+        // Measure AFTER compact toggle
+        var policyH=Math.ceil(policy.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--sb-policy-h',(policyH+12)+'px');
+        var cartH=cartVisible?(Math.ceil(cart.getBoundingClientRect().height)+12):0;
+        document.body.style.paddingBottom=(adH+policyH+cartH+24)+'px';
+      }catch(e){}
+    }
+    // FIX: fixBars নিজেই DOM বদলায় (class/style/padding) - তাই body-র সব
+    // Mutation observe করলে fixBars -> mutation -> fixBars ... ইনফিনিট লুপ হয়ে
+    // কার্টে ক্লিক করলেই ট্যাব হ্যাং হতো। এখন শুধু কার্ট বারের class দেখা হয়,
+    // আর rAF দিয়ে throttle + re-entry guard দেওয়া আছে।
+    var fixScheduled=false, fixRunning=false;
+    function scheduleFixBars(){
+      if(fixScheduled||fixRunning) return;
+      fixScheduled=true;
+      requestAnimationFrame(function(){
+        fixScheduled=false; fixRunning=true;
+        try{ fixBars(); }finally{ fixRunning=false; }
+      });
+    }
+    window.addEventListener('load',scheduleFixBars);
+    window.addEventListener('resize',scheduleFixBars);
+    var obs=new MutationObserver(scheduleFixBars);
+    var cartEl=document.querySelector('.floating-cart-bar');
+    if(cartEl) obs.observe(cartEl,{attributes:true,attributeFilter:['class']});
+    document.addEventListener('click',function(){ scheduleFixBars(); });
   })();
   </script>
 
@@ -5640,7 +6003,7 @@ showPage();
 })();
 </script>
 
-<!-- SINGLE POLICY: 30s auto popup -->
+<!-- SINGLE POLICY: 20s auto popup -->
 <script>
 (function(){
   var modal=document.getElementById('sbPolicyModal');
@@ -5651,8 +6014,8 @@ showPage();
   var closeBtn=document.getElementById('sbPolicyCloseBtn');
   if(closeBtn) closeBtn.addEventListener('click', closePolicy);
   if(modal) modal.addEventListener('click', function(e){ if(e.target===modal) closePolicy(); });
-  // সাইটে প্রবেশের ৩০ সেকেন্ড পর একবার পপ-আপ
-  setTimeout(function(){ try{ if(!sessionStorage.getItem('sbPolicyPopupShown')){ sessionStorage.setItem('sbPolicyPopupShown','1'); openPolicy(); } }catch(e){ openPolicy(); } }, 30000);
+  // সাইটে প্রবেশের 4 মিনিট পর একবার পপ-আপ
+  setTimeout(function(){ try{ if(!sessionStorage.getItem('sbPolicyPopupShown')){ sessionStorage.setItem('sbPolicyPopupShown','1'); openPolicy(); } }catch(e){ openPolicy(); } }, 240000);
 })();
 </script>
 
@@ -5813,218 +6176,7 @@ showPage();
   document.addEventListener('click',function(e){ if(e.target.classList&&e.target.classList.contains('sb-modal')) e.target.classList.remove('show') });
 })();
 </script>
-<script>document.addEventListener('DOMContentLoaded',function(){try{document.body.classList.add('modern-ui');}catch(e){}});</script>
-  <!-- DBID জন্য আলাদা ৬টি লিগ্যাল পেজ - একই ফাইলে, আলাদা পেজ লাগবে না, ক্লিক করলেই শুধু খুলবে -->
-  <div id="sbLegalModal" role="dialog" aria-modal="true" aria-labelledby="sbLegalTitle">
-    <div class="sb-policy-box">
-      <button type="button" class="sb-policy-close" id="sbLegalCloseBtn">✕ বন্ধ</button>
-      <h2 id="sbLegalTitle"></h2>
-      <div id="sbLegalBody"></div>
-      <p style="margin-top:14px"><button type="button" id="sbLegalCloseBtn2" style="border:none;cursor:pointer;background:#0f766e;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700">✕ বন্ধ করুন</button></p>
-    </div>
-  </div>
-  <script>
-  (function(){
-    var DATA={
-      about:{t:'আমাদের সম্পর্কে — Smart Bazar',h:'<p>Smart Bazar একটি স্থানীয় অনলাইন মার্কেটপ্লেস। চান্দনা, গাজীপুর থেকে পরিচালিত এই প্ল্যাটফর্মে কাছের দোকানদাররা নিজেদের দোকান খুলে খুচরা ও পাইকারি পণ্য বিক্রি করেন, আর ক্রেতারা কাছের দোকান থেকে দ্রুত ডেলিভারিতে কেনাকাটা করেন।</p><p>আমরা নিজেরা সব পণ্যের বিক্রেতা নই — আমরা ক্রেতা ও অনুমোদিত দোকানদারদের সংযুক্ত করি। প্রতিটি দোকান Main Admin-এর অনুমোদনের পরেই চালু হয়।</p>'},
-      contact:{t:'যোগাযোগ — Smart Bazar',h:'<p><b>ঠিকানা:</b> Smart Bazar, চান্দনা, গাজীপুর, বাংলাদেশ</p><p><b>মোবাইল / WhatsApp:</b> 01307-998875</p><p><b>ইমেইল:</b> roxyrakib26@gmail.com</p><p><b>সাপোর্ট:</b> সাইটের যেকোনো পেজে “Main Admin-কে WhatsApp করুন” বাটনে চাপ দিন।</p><p>অর্ডার, রিটার্ন, রিফান্ড বা তথ্য মুছতে চাইলে এই নম্বরে WhatsApp করুন। সাধারণত একই দিনে উত্তর দেওয়া হয়।</p>'},
-      terms:{t:'শর্তাবলী (Terms & Conditions)',h:'<h3>১. সাধারণ</h3><p>এই সাইট ব্যবহার / অর্ডার / আবেদন করলে এই শর্তাবলীতে সম্মত বলে ধরা হবে।</p><h3>২. অর্ডার</h3><p>সঠিক নাম, ১১ ডিজিটের মোবাইল নম্বর ও ডেলিভারি ঠিকানা দিতে হবে। ভুল তথ্যে অর্ডার বাতিল হতে পারে।</p><h3>৩. দাম ও পেমেন্ট</h3><p>দাম দোকানদার নির্ধারণ করেন। পেমেন্ট: ক্যাশ অন ডেলিভারি, বিকাশ, নগদ। অগ্রিম পেমেন্টের ক্ষেত্রে TrxID সংরক্ষণ করুন।</p><h3>৪. নিষিদ্ধ পণ্য</h3><p>বাংলাদেশের আইনে নিষিদ্ধ, ভেজাল, নকল বা ক্ষতিকর কোনো পণ্য বিক্রি করা যাবে না।</p><h3>৫. দায়</h3><p>পণ্যের গুণগত মানের প্রাথমিক দায় সংশ্লিষ্ট দোকানের। সমস্যা হলে Smart Bazar মধ্যস্থতা করবে।</p><p>দোকানের অনুমোদন / Gate / Block করার অধিকার Main Admin-এর।</p>'},
-      return:{t:'রিটার্ন / রিফান্ড পলিসি',h:'<h3>১. কখন রিটার্ন হবে</h3><p>ভুল পণ্য, ক্ষতিগ্রস্ত / নষ্ট পণ্য, বা ছবির সাথে একদম না মিললে ডেলিভারির <b>২৪ ঘণ্টার মধ্যে</b> প্রমাণসহ (ছবি/ভিডিও) WhatsApp-এ জানাতে হবে।</p><h3>২. কীভাবে হবে</h3><p>যাচাই সাপেক্ষে রিটার্ন / রিপ্লেসমেন্ট / পুনরায় পাঠানো হবে। ডেলিভারি শুরু হওয়ার আগে বাতিল করলে পুরো টাকা ফেরত পাবেন।</p><h3>৩. রিফান্ড</h3><p>রিফান্ড একই মাধ্যমে (বিকাশ / নগদ / ক্যাশ) <b>১-৩ কর্মদিবসের</b> মধ্যে দেওয়া হবে।</p><h3>৪. রিটার্ন হবে না</h3><p>ক্রেতার ভুলে ভাঙা, ব্যবহার করা, বা ২৪ ঘণ্টা পার হয়ে যাওয়া অভিযোগে রিটার্ন প্রযোজ্য নাও হতে পারে।</p>'},
-      seller:{t:'বিক্রেতাদের জন্য নিয়ম',h:'<h3>১. কে বিক্রেতা হতে পারবে</h3><p>বৈধ দোকান / ব্যবসা আছে এমন যে কেউ আবেদন করতে পারবে। Main Admin-এর অনুমোদনের পরেই দোকান চালু হবে।</p><h3>২. পণ্যের নিয়ম</h3><p>সঠিক নাম, দাম, ছবি ও মজুদ দিতে হবে। ভেজাল, নকল, মেয়াদোত্তীর্ণ বা নিষিদ্ধ পণ্য দিলে দোকান সাথে সাথে বন্ধ হবে।</p><h3>৩. অর্ডার ও ডেলিভারি</h3><p>অর্ডার সময়মতো কনফার্ম ও ডেলিভারি করতে হবে। বারবার দেরি / বাতিল করলে দোকান সাময়িক বন্ধ হতে পারে।</p><h3>৪. অভিযোগ</h3><p>ক্রেতার অভিযোগ এলে বিক্রেতাকে জবাব দিতে হবে। সমাধান না হলে Main Admin চূড়ান্ত সিদ্ধান্ত নিবেন।</p>'}
-    };
-    function openLegal(k){if(k==='privacy'){var m=document.getElementById('sbPolicyModal');if(m)m.classList.add('show');return;}var d=DATA[k];if(!d)return;document.getElementById('sbLegalTitle').textContent=d.t;document.getElementById('sbLegalBody').innerHTML=d.h;document.getElementById('sbLegalModal').classList.add('show');}
-    function closeLegal(){document.getElementById('sbLegalModal').classList.remove('show');}
-    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-legal]');if(b){e.preventDefault();e.stopPropagation();openLegal(b.getAttribute('data-legal'));}});
-    document.getElementById('sbLegalCloseBtn').onclick=closeLegal;
-    document.getElementById('sbLegalCloseBtn2').onclick=closeLegal;
-    document.getElementById('sbLegalModal').addEventListener('click',function(e){if(e.target===this)closeLegal();});
-  })();
-  </script>
-
-<!-- SB Help Video: Main Admin-এর বসানো YouTube লিংক থেকে ভিডিও দেখায় -->
-<script>
-(function(){
-  function getId(v){
-    if(!v) return "";
-    v=v.trim();
-    var m=v.match(/[?&]v=([A-Za-z0-9_-]{11})/); if(m) return m[1];
-    m=v.match(/youtu\.be\/([A-Za-z0-9_-]{11})/); if(m) return m[1];
-    m=v.match(/\/embed\/([A-Za-z0-9_-]{11})/); if(m) return m[1];
-    m=v.match(/\/shorts\/([A-Za-z0-9_-]{11})/); if(m) return m[1];
-    m=v.match(/^([A-Za-z0-9_-]{11})$/); if(m) return m[1];
-    return "";
-  }
-  function applyVideo(id){
-    var f=document.getElementById("sbHelpVideoFrame");
-    var l=document.getElementById("sbHelpVideoLink");
-    if(!id) return;
-    if(f) f.src="https://www.youtube.com/embed/"+id;
-    if(l) l.href="https://youtu.be/"+id;
-  }
-  try{
-    var saved=localStorage.getItem("sb_help_video_id")||"";
-    if(saved) applyVideo(saved);
-    var inp=document.getElementById("adminVideoInput");
-    if(inp && saved) inp.value="https://youtu.be/"+saved;
-  }catch(e){}
-  var btn=document.getElementById("saveAdminVideoBtn");
-  if(btn) btn.addEventListener("click",function(){
-    var inp=document.getElementById("adminVideoInput");
-    var msg=document.getElementById("adminVideoMsg");
-    var id=getId(inp?inp.value:"");
-    if(!id){ if(msg){msg.style.display="block";msg.textContent="❌ সঠিক YouTube লিংক / ID দিন।";} return; }
-    try{ localStorage.setItem("sb_help_video_id",id); }catch(e){}
-    applyVideo(id);
-    if(msg){msg.style.display="block";msg.textContent="✅ ভিডিও সেট হয়েছে! হোম পেজে এখন এই ভিডিও দেখাবে।";}
-  });
-})();
-</script>
-
-<!-- SB ORDER VOICE NOTES (Firebase Sync): প্রতি অর্ডারের পাশে ভয়েস নোট + ভোট + অগ্রগতি + লোকেশন — সব ফোনে একই নোট দেখাবে -->
-<style>
-.sb-order-notes{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;padding:12px;background:#f8fafc}
-.sb-order-notes h4{margin:0 0 6px;font-size:.95rem}
-.sb-order-notes .sb-note-progress{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:6px 0 10px}
-.sb-order-notes .sb-note-progress i{display:block;height:100%;background:#0f766e;width:0;transition:width .3s}
-.sb-note-item{border:1px solid #e2e8f0;background:#fff;border-radius:10px;padding:9px 10px;margin-bottom:8px}
-.sb-note-item.sb-note-top{border-color:#0f766e;box-shadow:0 0 0 1px #0f766e inset}
-.sb-note-meta{font-size:.78rem;color:#64748b}
-.sb-note-text{font-size:.92rem;line-height:1.6;margin:4px 0 6px;white-space:pre-wrap}
-.sb-note-vote{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.sb-note-vote button{border:1px solid #e2e8f0;background:#f1f5f9;border-radius:999px;padding:5px 10px;font-size:.82rem;font-weight:700;cursor:pointer}
-.sb-note-vote button.sb-voted{background:#0f766e;color:#fff;border-color:#0f766e}
-.sb-note-vote button.sb-voted-no{background:#dc2626;color:#fff;border-color:#dc2626}
-.sb-note-input{width:100%;min-height:64px;border:1px solid #cbd5e1;border-radius:10px;padding:9px;font-family:inherit;font-size:.92rem}
-.sb-note-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.sb-note-row select,.sb-note-row input{border:1px solid #cbd5e1;border-radius:999px;padding:7px 10px;font-size:.85rem}
-.sb-note-row button{border:none;border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer;font-size:.85rem}
-.sb-note-mic{background:#dc2626!important;color:#fff}
-.sb-note-mic.sb-listening{background:#16a34a!important}
-.sb-note-add{background:#0f766e;color:#fff}
-.sb-note-loc{background:#1d4ed8;color:#fff}
-.sb-note-hint{font-size:.78rem;color:#64748b;margin-top:6px}
-.sb-note-sync{font-size:.76rem;color:#059669;font-weight:700}
-.sb-note-sync.sb-offline{color:#dc2626}
-</style>
-<script>
-(function(){
-  var KEY='sb_order_notes_v1'; // শুধু অফলাইন ব্যাকআপ — মূল ডেটা Firebase-এ
-  var cache={}; var listeners={}; var fbErrorShown=false;
-  function getDb(){ try{ if(window.SB && SB._firebase && SB._firebase.db) return SB._firebase.db; if(window.firebase && firebase.firestore) return firebase.firestore(); }catch(e){} return null; }
-  function loadLocal(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
-  function saveLocal(code, notes){ try{ var d=loadLocal(); d[code]=notes; localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
-  function voterId(){ var v=''; try{ v=localStorage.getItem('sb_note_voter')||''; if(!v){ v='v_'+Date.now()+'_'+Math.floor(Math.random()*99999); localStorage.setItem('sb_note_voter', v); } }catch(e){ v='v_guest'; } return v; }
-  function myRole(){ try{ if(window.currentSession && currentSession.role) return currentSession.role; }catch(e){} try{ var s=JSON.parse(localStorage.getItem('sb_session')||'null'); if(s&&s.role) return s.role; }catch(e){} return 'customer'; }
-  function roleLabel(r){ return {customer:'🛍️ ক্রেতা', vendor:'🏪 বিক্রেতা', admin:'🛡️ অ্যাডমিন', rider:'🛵 রাইডার'}[r]||'🛍️ ক্রেতা'; }
-  function myName(){ try{ if(window.currentSession && (currentSession.name||currentSession.shopName)) return currentSession.name||currentSession.shopName; }catch(e){} try{ return localStorage.getItem('sb_saved_name')||localStorage.getItem('sb_customer_name')||''; }catch(e){ return ''; } }
-  function esc(s){ var d=document.createElement('div'); d.textContent=String(s==null?'':s); return d.innerHTML; }
-  function progress(notes){ if(!notes.length) return 0; var c=notes.filter(function(n){ return (n.votesYes||0)>=1; }).length; return Math.round(c/notes.length*100); }
-  // Firebase থেকে লাইভ শোনা — একবার subscribe করলে অন্য ফোনে নোট/ভোট এলেই অটো আপডেট
-  function subscribe(code){
-    if(listeners[code]) return;
-    var db=getDb(); if(!db) return;
-    try{
-      listeners[code]=db.collection('orderNotes').where('orderCode','==',code).orderBy('time','asc').onSnapshot(function(snap){
-        var notes=[]; snap.forEach(function(d){ var o=d.data(); o.id=d.id; notes.push(o); });
-        cache[code]=notes; saveLocal(code, notes);
-        document.querySelectorAll('.sb-order-notes[data-order-code="'+CSS.escape(code)+'"]').forEach(function(b){ renderNotesBox(b, 'online'); });
-      }, function(err){ console.warn('orderNotes sync error', err&&err.code); showFbHint(); });
-    }catch(e){ console.warn(e); }
-  }
-  function showFbHint(){ if(fbErrorShown) return; fbErrorShown=true; document.querySelectorAll('.sb-order-notes').forEach(function(b){ var s=b.querySelector('.sb-note-sync'); if(s){ s.textContent='⚠️ Firebase Rules-এ orderNotes অনুমতি দিন (নিচে Rules দেওয়া আছে) — এখন এই ডিভাইসে দেখা যাচ্ছে'; s.classList.add('sb-offline'); } }); }
-  function getNotes(code){ return cache[code] || loadLocal()[code] || []; }
-  function renderNotesBox(box, syncState){
-    var code=box.getAttribute('data-order-code'); if(!code) return;
-    subscribe(code);
-    var notes=getNotes(code).slice().sort(function(a,b){ return ((b.votesYes||0)-(b.votesNo||0))-((a.votesYes||0)-(a.votesNo||0)) || ((b.time||0)-(a.time||0)); });
-    var prog=progress(notes);
-    var online = syncState==='online' || listeners[code];
-    var html='<h4>🎙️ অর্ডার নোট — ক্রেতা · বিক্রেতা · অ্যাডমিন · রাইডার</h4>'
-      +'<div class="sb-note-sync '+(online?'':'sb-offline')+'">'+(online?'🟢 লাইভ — সব ফোনে একই নোট দেখাবে':'🟡 লোড হচ্ছে… / অফলাইন ব্যাকআপ')+'</div>'
-      +'<div style="font-size:.82rem;color:#475569">বর্তমান পরিস্থিতি ভয়েসে বলুন, লেখা অটোমেটিক বসবে। সবাই ভোট দিলে সঠিক তথ্যটা উপরে উঠবে, সেখান থেকে কাজের অগ্রগতি এগোবে।</div>'
-      +'<div class="sb-note-progress"><i style="width:'+prog+'%"></i></div>'
-      +'<div style="font-size:.82rem;font-weight:700">📈 অগ্রগতি: '+prog+'% &nbsp;·&nbsp; মোট নোট: '+notes.length+' &nbsp;·&nbsp; ✅ নিশ্চিত: '+notes.filter(function(n){return (n.votesYes||0)>=1}).length+'</div>';
-    if(!notes.length) html+='<div style="font-size:.85rem;color:#64748b;margin:8px 0">এখনো কোনো নোট নেই। নিচে ভয়েসে বর্তমান পরিস্থিতি জানান — যেমন “পার্সেল চান্দনা থেকে রওনা দিয়েছে”।</div>';
-    notes.forEach(function(n, idx){
-      var me=voterId(); var myVote=(n.voters||{})[me]||'';
-      var mapLink=n.loc ? ' <a target="_blank" rel="noopener" href="https://www.google.com/maps?q='+encodeURIComponent(n.loc.lat+','+n.loc.lng)+'">📍 লোকেশন দেখুন</a>' : '';
-      html+='<div class="sb-note-item '+(idx===0 && (n.votesYes||0)>=1 ? 'sb-note-top':'')+'">'
-        +'<div class="sb-note-meta">'+roleLabel(n.role)+' <b>'+esc(n.who||'—')+'</b> · '+esc(n.timeText||'')+(idx===0 && (n.votesYes||0)>=1 ? ' · ⭐ সবচেয়ে নির্ভরযোগ্য (সবচেয়ে বেশি ভোট)' : '')+'</div>'
-        +'<div class="sb-note-text">'+esc(n.text)+'</div>'+mapLink
-        +'<div class="sb-note-vote"><button type="button" data-vote="yes" data-id="'+n.id+'" class="'+(myVote==='yes'?'sb-voted':'')+'">✅ ঠিক আছে ('+(n.votesYes||0)+')</button>'
-        +'<button type="button" data-vote="no" data-id="'+n.id+'" class="'+(myVote==='no'?'sb-voted-no':'')+'">❌ ভুল তথ্য ('+(n.votesNo||0)+')</button>'
-        +'<span style="font-size:.78rem;color:#64748b">ভোট দিন — সঠিক নোট উপরে উঠবে</span></div></div>';
-    });
-    var curRole=myRole(); if(curRole==='main_admin') curRole='admin';
-    html+='<div style="margin-top:10px"><label style="font-size:.82rem;font-weight:700">আপনি কে?</label> '
-      +'<select class="sb-note-role"><option value="customer" '+(curRole==='customer'?'selected':'')+'>🛍️ ক্রেতা</option><option value="vendor" '+(curRole==='vendor'?'selected':'')+'>🏪 বিক্রেতা</option><option value="admin" '+(curRole==='admin'?'selected':'')+'>🛡️ অ্যাডমিন</option><option value="rider" '+(curRole==='rider'?'selected':'')+'>🛵 রাইডার</option></select> '
-      +'<input class="sb-note-who" placeholder="আপনার নাম (ঐচ্ছিক)" value="'+esc(myName())+'" style="min-width:140px"></div>'
-      +'<textarea class="sb-note-input" placeholder="ভয়েসে বলুন বা এখানে লিখুন… যেমন: পার্সেল এখন গাজীপুর চৌরাস্তায় আছে, ৩০ মিনিটের মধ্যে পৌঁছাবে।"></textarea>'
-      +'<div class="sb-note-row"><button type="button" class="sb-note-mic">🎙️ ভয়েসে বলুন</button><button type="button" class="sb-note-loc">📍 আমার লোকেশন যোগ করুন</button><button type="button" class="sb-note-add">➕ নোট পাঠান</button></div>'
-      +'<div class="sb-note-hint">🎙️ চাপ দিলে মাইক চালু হবে — আপনি বললেই লেখা অটোমেটিক বসে যাবে। 📍 লোকেশন দিলে রাইডার/ক্রেতা বাস্তব লোকেশন ম্যাপে দেখতে পারবে।</div>';
-    box.innerHTML=html;
-    box.querySelectorAll('[data-vote]').forEach(function(btn){
-      btn.onclick=function(){
-        var db=getDb(); var id=btn.getAttribute('data-id'); var want=btn.getAttribute('data-vote'); var me2=voterId();
-        var note=getNotes(code).filter(function(x){ return String(x.id)===id; })[0]; if(!note) return;
-        var voters=Object.assign({}, note.voters||{}); var prev=voters[me2]||'';
-        var y=note.votesYes||0, nn=note.votesNo||0;
-        if(prev==='yes') y=Math.max(0,y-1); if(prev==='no') nn=Math.max(0,nn-1);
-        if(prev===want){ delete voters[me2]; } else { voters[me2]=want; if(want==='yes') y++; else nn++; }
-        if(db && !String(id).startsWith('local_')){
-          db.collection('orderNotes').doc(id).update({voters:voters, votesYes:y, votesNo:nn}).catch(function(e){ showFbHint(); });
-        } else { note.voters=voters; note.votesYes=y; note.votesNo=nn; saveLocal(code, getNotes(code)); renderNotesBox(box); }
-      };
-    });
-    var input=box.querySelector('.sb-note-input'); var micBtn=box.querySelector('.sb-note-mic');
-    var rec=null, recActive=false, locData=null;
-    micBtn.onclick=function(){
-      var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-      if(!SR){ alert('এই ব্রাউজারে ভয়েস টাইপিং সাপোর্ট করে না। Chrome ব্রাউজারে চেষ্টা করুন, অথবা নিচে লিখে পাঠান।'); return; }
-      if(recActive && rec){ try{ rec.stop(); }catch(e){} return; }
-      rec=new SR(); rec.lang='bn-BD'; rec.interimResults=true; rec.continuous=false;
-      var base=input.value;
-      rec.onstart=function(){ recActive=true; micBtn.classList.add('sb-listening'); micBtn.textContent='⏹️ থামান — শুনছি…'; };
-      rec.onresult=function(e){ var t=''; for(var i=0;i<e.results.length;i++){ t+=e.results[i][0].transcript; } input.value=(base? base+' ':'')+t; };
-      rec.onerror=function(){ recActive=false; micBtn.classList.remove('sb-listening'); micBtn.textContent='🎙️ ভয়েসে বলুন'; };
-      rec.onend=function(){ recActive=false; micBtn.classList.remove('sb-listening'); micBtn.textContent='🎙️ ভয়েসে বলুন'; };
-      try{ rec.start(); }catch(e){ alert('মাইক চালু হয়নি — ব্রাউজারকে মাইকের অনুমতি দিন।'); }
-    };
-    box.querySelector('.sb-note-loc').onclick=function(){
-      if(!navigator.geolocation){ alert('এই ডিভাইসে লোকেশন পাওয়া যাচ্ছে না।'); return; }
-      navigator.geolocation.getCurrentPosition(function(pos){
-        locData={lat:pos.coords.latitude, lng:pos.coords.longitude};
-        input.value=(input.value? input.value+' ':'')+'📍 আমার বর্তমান লোকেশন: https://www.google.com/maps?q='+locData.lat+','+locData.lng;
-      }, function(){ alert('লোকেশনের অনুমতি দিন — তাহলে বাস্তব লোকেশন নোটে যোগ হবে।'); });
-    };
-    box.querySelector('.sb-note-add').onclick=function(){
-      var text=input.value.trim(); if(!text){ alert('আগে ভয়েসে বলুন বা লিখুন।'); input.focus(); return; }
-      var db=getDb();
-      var data={orderCode:code, role:box.querySelector('.sb-note-role').value, who:box.querySelector('.sb-note-who').value.trim()||roleLabel(box.querySelector('.sb-note-role').value), text:text, time:Date.now(), timeText:new Date().toLocaleString('bn-BD'), votesYes:0, votesNo:0, voters:{}, loc:locData||null};
-      if(db){
-        db.collection('orderNotes').add(data).then(function(){ input.value=''; locData=null; }).catch(function(e){ showFbHint(); var l=getNotes(code); l.push(Object.assign({id:'local_'+Date.now()}, data)); cache[code]=l; saveLocal(code,l); renderNotesBox(box); });
-      } else { var l2=getNotes(code); l2.push(Object.assign({id:'local_'+Date.now()}, data)); cache[code]=l2; saveLocal(code,l2); renderNotesBox(box); input.value=''; }
-    };
-  }
-  function findCode(card){ var chip=card.querySelector('.order-id-chip'); if(chip && chip.textContent.trim()) return chip.textContent.trim(); var m=(card.textContent||'').match(/SB-\d+/); return m? m[0] : ''; }
-  function inject(){
-    document.querySelectorAll('.my-order-card, .order-card, [class*="order"]').forEach(function(card){
-      if(card.classList.contains('sb-order-notes') || card.closest('.sb-order-notes')) return;
-      if(card.querySelector(':scope > .sb-order-notes') || card.querySelector(':scope .sb-order-notes')) return;
-      var code=findCode(card); if(!code) return;
-      if(card.querySelector('.my-order-card, .order-card')) return;
-      var box=document.createElement('div'); box.className='sb-order-notes'; box.setAttribute('data-order-code', code);
-      card.appendChild(box); renderNotesBox(box);
-    });
-  }
-  var obs=new MutationObserver(function(){ inject(); });
-  obs.observe(document.body, {childList:true, subtree:true});
-  document.addEventListener('DOMContentLoaded', inject);
-  setInterval(inject, 2500);
-})();
-</script>
-
-</body>
+<script>document.addEventListener('DOMContentLoaded',function(){try{document.body.classList.add('modern-ui');}catch(e){}});</script></body>
 
 </html>
 
