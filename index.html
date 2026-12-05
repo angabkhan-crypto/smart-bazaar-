@@ -1703,7 +1703,7 @@ table{border-radius:14px;overflow:hidden}
 
         <section class="form-card" id="adminCategoryBox" style="display:none;border-color:#99f6e4">
           <h3 style="margin:0 0 6px;color:var(--primary-dark)" id="adminCatTitle">🗂️ Main Admin ক্যাটাগরি কন্ট্রোল (তৈরি, সংশোধন ও ডিলিট)</h3>
-          <p class="description" id="adminCatDesc">ব্যবসায়ীদের চাহিদা অনুযায়ী যেকোনো সময় নতুন ক্যাটাগরি যোগ করুন, ভুল হলে সংশোধন করুন বা অপ্রয়োজনীয় ক্যাটাগরি ডিলিট করুন। এটি শুধুমাত্র Main Admin-এর নিয়ন্ত্রণে থাকবে।</p>
+          <p class="description" id="adminCatDesc">বাংলাদেশের সব ধরনের দোকানের ক্যাটাগরি ফিক্সড করে বসানো আছে। এখান থেকে যোগ / বদল / ডিলিট করা যাবে না।</p>
 
           <form id="adminAddCatForm">
             <div class="row3">
@@ -2156,7 +2156,7 @@ var I18N = {
     adminMasterTitle: "🛡️ Main Admin Control Center (সম্পূর্ণ নিয়ন্ত্রণ)",
     adminMasterDesc: "আপনি Main Admin হিসেবে লগইন করেছেন। নিচ থেকে ব্যবসায়ী অনুমোদন, ক্যাটাগরি তৈরি/সংশোধন/ডিলিট, ঘোষণা আপডেট, পারফরম্যান্স ও সকল অর্ডার নিয়ন্ত্রণ করুন।",
     adminCatTitle: "🗂️ Main Admin ক্যাটাগরি কন্ট্রোল (তৈরি, সংশোধন ও ডিলিট)",
-    adminCatDesc: "ব্যবসায়ীদের চাহিদা অনুযায়ী যেকোনো সময় নতুন ক্যাটাগরি যোগ করুন, ভুল হলে সংশোধন করুন বা অপ্রয়োজনীয় ক্যাটাগরি ডিলিট করুন। এটি শুধুমাত্র Main Admin-এর নিয়ন্ত্রণে থাকবে।",
+    adminCatDesc: "বাংলাদেশের সব ধরনের দোকানের ক্যাটাগরি ফিক্সড করে বসানো আছে। এখান থেকে যোগ / বদল / ডিলিট করা যাবে না।",
     newCatBnLabel: "নতুন ক্যাটাগরির নাম (বাংলা) *",
     newCatBnPh: "যেমন: কসমেটিকস বা ফার্নিচার",
     newCatEnLabel: "ইংরেজি নাম (ঐচ্ছিক)",
@@ -2286,7 +2286,7 @@ var I18N = {
     adminMasterTitle: "🛡️ Main Admin Control Center (Full Access)",
     adminMasterDesc: "Logged in as Main Admin. Approve vendors, manage categories, update ticker, view performance, and oversee all orders.",
     adminCatTitle: "🗂️ Main Admin Category Control (Create, Edit & Delete)",
-    adminCatDesc: "Add categories for merchant needs, fix mistakes, or delete unused categories anytime. Controlled solely by Main Admin.",
+    adminCatDesc: "Categories are fixed for all shop types in Bangladesh. Cannot be added / edited / deleted.",
     newCatBnLabel: "New Category Name (Bangla) *",
     newCatBnPh: "e.g. কসমেটিকস বা ফার্নিচার",
     newCatEnLabel: "English Name (Optional)",
@@ -2376,17 +2376,37 @@ function checkPolicyViolation(rawText) {
 
 var DEFAULT_CATEGORIES_META = [
   { id: "cat_all", bn: "সব", en: "All", emoji: "🏷️", locked: true },
-  { id: "cat_1", bn: "গ্যাজেট ও ইলেকট্রনিক্স", en: "Gadgets & Electronics", emoji: "🔌" },
-  { id: "cat_2", bn: "ফার্মেসি", en: "Pharmacy", emoji: "🩺" },
-  { id: "cat_3", bn: "খাবারের হোটেল", en: "Food & Hotel", emoji: "🍛" },
-  { id: "cat_4", bn: "খেলনা", en: "Toys", emoji: "🧸" },
-  { id: "cat_5", bn: "কাপড়ের দোকান", en: "Clothing", emoji: "👔" },
-  { id: "cat_6", bn: "ভ্যারাইটিস শপ", en: "Variety Shop", emoji: "🎁" },
-  { id: "cat_7", bn: "চাল ও ডাল", en: "Rice & Lentils", emoji: "🍚" },
-  { id: "cat_8", bn: "তেল ও মসলা", en: "Oil & Spices", emoji: "🌼" },
-  { id: "cat_9", bn: "শাকসবজি", en: "Vegetables", emoji: "🥬" },
-  { id: "cat_10", bn: "ফলমূল", en: "Fruits", emoji: "🥭" },
-  { id: "cat_11", bn: "অন্যান্য", en: "Others", emoji: "📦" }
+  { id: "cat_mudi", bn: "মুদি দোকান", en: "Grocery Store", emoji: "🛒", locked: true },
+  { id: "cat_kacha", bn: "কাঁচা বাজার", en: "Fresh Market", emoji: "🥬", locked: true },
+  { id: "cat_fish", bn: "মাছের দোকান", en: "Fish Shop", emoji: "🐟", locked: true },
+  { id: "cat_meat", bn: "মাংসের দোকান", en: "Meat Shop", emoji: "🥩", locked: true },
+  { id: "cat_fruit", bn: "ফলের দোকান", en: "Fruit Shop", emoji: "🥭", locked: true },
+  { id: "cat_misti", bn: "মিষ্টির দোকান", en: "Sweet Shop", emoji: "🍬", locked: true },
+  { id: "cat_bakery", bn: "বেকারি", en: "Bakery", emoji: "🍞", locked: true },
+  { id: "cat_restaurant", bn: "রেস্টুরেন্ট / খাবারের হোটেল", en: "Restaurant / Food Hotel", emoji: "🍛", locked: true },
+  { id: "cat_fastfood", bn: "ফাস্ট ফুড", en: "Fast Food", emoji: "🍔", locked: true },
+  { id: "cat_tea", bn: "চায়ের দোকান", en: "Tea Stall", emoji: "🍵", locked: true },
+  { id: "cat_pharmacy", bn: "ফার্মেসি", en: "Pharmacy", emoji: "🩺", locked: true },
+  { id: "cat_clothing", bn: "কাপড়ের দোকান", en: "Clothing", emoji: "👔", locked: true },
+  { id: "cat_shoes", bn: "জুতার দোকান", en: "Shoe Store", emoji: "👟", locked: true },
+  { id: "cat_cosmetics", bn: "কসমেটিকস", en: "Cosmetics", emoji: "💄", locked: true },
+  { id: "cat_electronics", bn: "ইলেকট্রনিক্স", en: "Electronics", emoji: "🔌", locked: true },
+  { id: "cat_mobile", bn: "মোবাইল / গ্যাজেট", en: "Mobile / Gadgets", emoji: "📱", locked: true },
+  { id: "cat_hardware", bn: "হার্ডওয়্যার", en: "Hardware", emoji: "🔧", locked: true },
+  { id: "cat_stationary", bn: "স্টেশনারি / বই", en: "Stationery / Books", emoji: "📚", locked: true },
+  { id: "cat_toys", bn: "খেলনা", en: "Toys", emoji: "🧸", locked: true },
+  { id: "cat_flower", bn: "ফুলের দোকান", en: "Flower Shop", emoji: "🌸", locked: true },
+  { id: "cat_pet", bn: "পেট শপ", en: "Pet Shop", emoji: "🐾", locked: true },
+  { id: "cat_agri", bn: "সার / বীজ / কৃষি", en: "Fertilizer / Seeds / Agri", emoji: "🌾", locked: true },
+  { id: "cat_furniture", bn: "ফার্নিচার", en: "Furniture", emoji: "🪑", locked: true },
+  { id: "cat_jewellery", bn: "জুয়েলারি / স্বর্ণ", en: "Jewellery / Gold", emoji: "💍", locked: true },
+  { id: "cat_watch", bn: "ঘড়ি / চশমা", en: "Watch / Eyeglasses", emoji: "⌚", locked: true },
+  { id: "cat_bike", bn: "বাইক / সাইকেল পার্টস", en: "Bike / Cycle Parts", emoji: "🏍️", locked: true },
+  { id: "cat_auto", bn: "অটো পার্টস", en: "Auto Parts", emoji: "🚗", locked: true },
+  { id: "cat_home", bn: "গৃহস্থালি / ক্রোকারিজ", en: "Household / Crockery", emoji: "🏠", locked: true },
+  { id: "cat_supershop", bn: "সুপার শপ", en: "Super Shop", emoji: "🏪", locked: true },
+  { id: "cat_variety", bn: "ভ্যারাইটিস শপ", en: "Variety Shop", emoji: "🎁", locked: true },
+  { id: "cat_others", bn: "অন্যান্য", en: "Others", emoji: "📦", locked: true }
 ];
 
 function loadCategoriesMeta() {
@@ -3395,104 +3415,21 @@ function renderAdminCategoryManager() {
   var listBox = document.getElementById("adminCategoryList");
   if (!listBox) return;
   listBox.innerHTML = "";
-
-  var editableCats = CATEGORIES_META.filter(function (c) { return !c.locked && c.bn !== "সব"; });
-  if (editableCats.length === 0) {
-    listBox.innerHTML = '<div class="empty">' + (CURRENT_LANG === "en" ? "No categories yet. Add one above." : "কোনো ক্যাটাগরি নেই। উপরে নতুন ক্যাটাগরি যোগ করুন।") + "</div>";
-    return;
-  }
-
-  editableCats.forEach(function (c) {
+  var note = document.createElement("div");
+  note.className = "empty";
+  note.textContent = "✅ ক্যাটাগরি ফিক্সড — বাংলাদেশের সব ধরনের দোকানের ক্যাটাগরি আগে থেকেই বসানো আছে। এখান থেকে যোগ / বদল / ডিলিট করা যাবে না।";
+  listBox.appendChild(note);
+  CATEGORIES_META.forEach(function(c){
+    if (c.bn === "সব") return;
     var row = document.createElement("div");
     row.className = "cat-mgr-row";
-
-    var enPart = c.en ? (" · EN: " + c.en) : "";
-    var emojiPart = c.emoji ? (c.emoji + " ") : "📦 ";
-    row.innerHTML =
-      '<div class="cat-mgr-meta">' +
-      "<div><strong>" + esc(emojiPart + c.bn) + "</strong></div>" +
-      "<small>" + esc((CURRENT_LANG === "en" ? "Bangla: " : "বাংলা: ") + c.bn + enPart) + "</small>" +
-      "</div>" +
-      '<div class="btns" style="margin-top:0">' +
-      '<button type="button" class="edit-btn" data-edit-cat="' + esc(c.id) + '">' + (CURRENT_LANG === "en" ? "✏️ Edit" : "✏️ সংশোধন") + "</button>" +
-      '<button type="button" class="del-btn" data-del-cat="' + esc(c.id) + '">' + (CURRENT_LANG === "en" ? "🗑️ Delete" : "🗑️ ডিলিট") + "</button>" +
-      "</div>" +
-      '<div class="cat-edit-panel" id="editPanel_' + esc(c.id) + '" style="width:100%">' +
-      '<div class="row3">' +
-      '<div><label style="margin-top:0">' + (CURRENT_LANG === "en" ? "Bangla Name *" : "বাংলা নাম *") + '</label><input type="text" class="edit-cat-bn" value="' + esc(c.bn) + '" required></div>' +
-      '<div><label style="margin-top:0">' + (CURRENT_LANG === "en" ? "English Name" : "ইংরেজি নাম") + '</label><input type="text" class="edit-cat-en" value="' + esc(c.en || "") + '"></div>' +
-      '<div><label style="margin-top:0">' + (CURRENT_LANG === "en" ? "Emoji" : "ইমোজি") + '</label><input type="text" class="edit-cat-emoji" value="' + esc(c.emoji || "") + '" maxlength="4"></div>' +
-      "</div>" +
-      '<div class="btns">' +
-      '<button type="button" class="ok-btn" data-save-cat="' + esc(c.id) + '">' + (CURRENT_LANG === "en" ? "💾 Save Changes" : "💾 সংরক্ষণ করুন") + "</button>" +
-      '<button type="button" class="btn secondary" style="padding:7px 11px;font-size:.84rem" data-cancel-cat="' + esc(c.id) + '">' + (CURRENT_LANG === "en" ? "Cancel" : "বাতিল") + "</button>" +
-      "</div>" +
-      "</div>";
-
+    row.innerHTML = '<div class="cat-mgr-meta"><div><strong>' + (c.emoji||"") + ' ' + c.bn + '</strong> · EN: ' + (c.en||"") + '</div></div><span style="font-size:.78rem;color:#059669;font-weight:700">🔒 ফিক্সড</span>';
     listBox.appendChild(row);
   });
-
-  listBox.querySelectorAll("[data-edit-cat]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var panel = document.getElementById("editPanel_" + btn.getAttribute("data-edit-cat"));
-      if (panel) panel.classList.toggle("show");
-    });
-  });
-
-  listBox.querySelectorAll("[data-cancel-cat]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var panel = document.getElementById("editPanel_" + btn.getAttribute("data-cancel-cat"));
-      if (panel) panel.classList.remove("show");
-    });
-  });
-
-  listBox.querySelectorAll("[data-save-cat]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-save-cat");
-      var panel = document.getElementById("editPanel_" + id);
-      if (!panel) return;
-      var newBn = (panel.querySelector(".edit-cat-bn").value || "").trim();
-      var newEn = (panel.querySelector(".edit-cat-en").value || "").trim();
-      var newEmoji = (panel.querySelector(".edit-cat-emoji").value || "").trim();
-      if (!newBn) {
-        alert(CURRENT_LANG === "en" ? "Bangla category name is required." : "ক্যাটাগরির বাংলা নাম খালি রাখা যাবে না।");
-        return;
-      }
-
-      var updated = CATEGORIES_META.map(function (item) {
-        if (item.id === id) {
-          var oldBn = item.bn;
-          if (state.cat === oldBn) state.cat = newBn;
-          PRODUCTS.forEach(function (p) { if (p.cat === oldBn) p.cat = newBn; });
-          REMOTE.forEach(function (p) { if (p.cat === oldBn) p.cat = newBn; });
-          return Object.assign({}, item, { bn: newBn, en: newEn, emoji: newEmoji || "📦" });
-        }
-        return item;
-      });
-
-      saveAndSyncCategories(updated);
-      showAdminCatFeedback(CURRENT_LANG === "en" ? "✅ Category updated!" : "✅ ক্যাটাগরি সফলভাবে সংশোধন করা হয়েছে!");
-    });
-  });
-
-  listBox.querySelectorAll("[data-del-cat]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-del-cat");
-      var target = CATEGORIES_META.find(function (x) { return x.id === id; });
-      if (!target) return;
-      var confirmMsg = CURRENT_LANG === "en"
-        ? 'Delete category "' + target.bn + '"?'
-        : 'আপনি কি "' + target.bn + '" ক্যাটাগরিটি ডিলিট করতে চান?';
-      if (!confirm(confirmMsg)) return;
-
-      if (state.cat === target.bn) state.cat = "সব";
-      saveAndSyncCategories(CATEGORIES_META.filter(function (x) { return x.id !== id; }));
-      showAdminCatFeedback(CURRENT_LANG === "en" ? "🗑️ Category deleted." : "🗑️ ক্যাটাগরি মুছে ফেলা হয়েছে।");
-    });
-  });
+  var form = document.getElementById("adminAddCatForm");
+  if (form) form.style.display = "none";
 }
-
-function showAdminCatFeedback(msg) {
+function showAdminCatFeedbackfunction showAdminCatFeedback(msg) {
   var el = document.getElementById("adminCatMsg");
   if (!el) return;
   el.textContent = msg;
@@ -5903,7 +5840,7 @@ showPage();
 })();
 </script>
 
-<!-- SB ORDER VOICE NOTES (Firebase Sync): প্রতি অর্ডারের পাশে ভয়েস নোট + ভোট + অগ্রগতি + লোকেশন — সব ফোনে একই নোট দেখাবে -->
+<!-- SB ORDER VOICE NOTES (Firebase Sync): প্রতি অর্ডারের পাশে ভয়েস নোট + লোকেশন — ভোট ছাড়া, ক্রেতা · বিক্রেতা · অ্যাডমিন · রাইডার নোট দিতে পারবে -->
 <style>
 .sb-order-notes{margin-top:12px;border:1px solid #e2e8f0;border-radius:12px;padding:12px;background:#f8fafc}
 .sb-order-notes h4{margin:0 0 6px;font-size:.95rem}
@@ -5913,10 +5850,6 @@ showPage();
 .sb-note-item.sb-note-top{border-color:#0f766e;box-shadow:0 0 0 1px #0f766e inset}
 .sb-note-meta{font-size:.78rem;color:#64748b}
 .sb-note-text{font-size:.92rem;line-height:1.6;margin:4px 0 6px;white-space:pre-wrap}
-.sb-note-vote{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.sb-note-vote button{border:1px solid #e2e8f0;background:#f1f5f9;border-radius:999px;padding:5px 10px;font-size:.82rem;font-weight:700;cursor:pointer}
-.sb-note-vote button.sb-voted{background:#0f766e;color:#fff;border-color:#0f766e}
-.sb-note-vote button.sb-voted-no{background:#dc2626;color:#fff;border-color:#dc2626}
 .sb-note-input{width:100%;min-height:64px;border:1px solid #cbd5e1;border-radius:10px;padding:9px;font-family:inherit;font-size:.92rem}
 .sb-note-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .sb-note-row select,.sb-note-row input{border:1px solid #cbd5e1;border-radius:999px;padding:7px 10px;font-size:.85rem}
@@ -5936,47 +5869,25 @@ showPage();
   function getDb(){ try{ if(window.SB && SB._firebase && SB._firebase.db) return SB._firebase.db; if(window.firebase && firebase.firestore) return firebase.firestore(); }catch(e){} return null; }
   function loadLocal(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
   function saveLocal(code, notes){ try{ var d=loadLocal(); d[code]=notes; localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
-  function voterId(){ var v=''; try{ v=localStorage.getItem('sb_note_voter')||''; if(!v){ v='v_'+Date.now()+'_'+Math.floor(Math.random()*99999); localStorage.setItem('sb_note_voter', v); } }catch(e){ v='v_guest'; } return v; }
-  function myRole(){ try{ if(window.currentSession && currentSession.role) return currentSession.role; }catch(e){} try{ var s=JSON.parse(localStorage.getItem('sb_session')||'null'); if(s&&s.role) return s.role; }catch(e){} return 'customer'; }
-  function roleLabel(r){ return {customer:'🛍️ ক্রেতা', vendor:'🏪 বিক্রেতা', admin:'🛡️ অ্যাডমিন', rider:'🛵 রাইডার'}[r]||'🛍️ ক্রেতা'; }
-  function myName(){ try{ if(window.currentSession && (currentSession.name||currentSession.shopName)) return currentSession.name||currentSession.shopName; }catch(e){} try{ return localStorage.getItem('sb_saved_name')||localStorage.getItem('sb_customer_name')||''; }catch(e){ return ''; } }
-  function esc(s){ var d=document.createElement('div'); d.textContent=String(s==null?'':s); return d.innerHTML; }
-  function progress(notes){ if(!notes.length) return 0; var c=notes.filter(function(n){ return (n.votesYes||0)>=1; }).length; return Math.round(c/notes.length*100); }
-  // Firebase থেকে লাইভ শোনা — একবার subscribe করলে অন্য ফোনে নোট/ভোট এলেই অটো আপডেট
-  function subscribe(code){
-    if(listeners[code]) return;
-    var db=getDb(); if(!db) return;
-    try{
-      listeners[code]=db.collection('orderNotes').where('orderCode','==',code).orderBy('time','asc').onSnapshot(function(snap){
-        var notes=[]; snap.forEach(function(d){ var o=d.data(); o.id=d.id; notes.push(o); });
-        cache[code]=notes; saveLocal(code, notes);
-        document.querySelectorAll('.sb-order-notes[data-order-code="'+CSS.escape(code)+'"]').forEach(function(b){ renderNotesBox(b, 'online'); });
-      }, function(err){ console.warn('orderNotes sync error', err&&err.code); showFbHint(); });
-    }catch(e){ console.warn(e); }
-  }
+  /* ভোট বাদ দেওয়া হয়েছে — voterId আর লাগবে না */
   function showFbHint(){ if(fbErrorShown) return; fbErrorShown=true; document.querySelectorAll('.sb-order-notes').forEach(function(b){ var s=b.querySelector('.sb-note-sync'); if(s){ s.textContent='⚠️ Firebase Rules-এ orderNotes অনুমতি দিন (নিচে Rules দেওয়া আছে) — এখন এই ডিভাইসে দেখা যাচ্ছে'; s.classList.add('sb-offline'); } }); }
   function getNotes(code){ return cache[code] || loadLocal()[code] || []; }
   function renderNotesBox(box, syncState){
     var code=box.getAttribute('data-order-code'); if(!code) return;
     subscribe(code);
-    var notes=getNotes(code).slice().sort(function(a,b){ return ((b.votesYes||0)-(b.votesNo||0))-((a.votesYes||0)-(a.votesNo||0)) || ((b.time||0)-(a.time||0)); });
-    var prog=progress(notes);
-    var online = syncState==='online' || listeners[code];
+    var notes=getNotes(code).slice().sort(function(a,b){ return ((a.time||0)-(b.time||0)); });
     var html='<h4>🎙️ অর্ডার নোট — ক্রেতা · বিক্রেতা · অ্যাডমিন · রাইডার</h4>'
       +'<div class="sb-note-sync '+(online?'':'sb-offline')+'">'+(online?'🟢 লাইভ — সব ফোনে একই নোট দেখাবে':'🟡 লোড হচ্ছে… / অফলাইন ব্যাকআপ')+'</div>'
-      +'<div style="font-size:.82rem;color:#475569">বর্তমান পরিস্থিতি ভয়েসে বলুন, লেখা অটোমেটিক বসবে। সবাই ভোট দিলে সঠিক তথ্যটা উপরে উঠবে, সেখান থেকে কাজের অগ্রগতি এগোবে।</div>'
-      +'<div class="sb-note-progress"><i style="width:'+prog+'%"></i></div>'
-      +'<div style="font-size:.82rem;font-weight:700">📈 অগ্রগতি: '+prog+'% &nbsp;·&nbsp; মোট নোট: '+notes.length+' &nbsp;·&nbsp; ✅ নিশ্চিত: '+notes.filter(function(n){return (n.votesYes||0)>=1}).length+'</div>';
+      +'<div style="font-size:.82rem;color:#475569">বর্তমান পরিস্থিতি ভয়েসে বলুন, লেখা অটোমেটিক বসবে। ক্রেতা, বিক্রেতা, অ্যাডমিন ও রাইডার সবাই নোট দিতে পারবে।</div>'
+      +'<div style="font-size:.82rem;font-weight:700">📝 মোট নোট: '+notes.length+'</div>';
+    if (false) { var _unused='';
     if(!notes.length) html+='<div style="font-size:.85rem;color:#64748b;margin:8px 0">এখনো কোনো নোট নেই। নিচে ভয়েসে বর্তমান পরিস্থিতি জানান — যেমন “পার্সেল চান্দনা থেকে রওনা দিয়েছে”।</div>';
     notes.forEach(function(n, idx){
-      var me=voterId(); var myVote=(n.voters||{})[me]||'';
       var mapLink=n.loc ? ' <a target="_blank" rel="noopener" href="https://www.google.com/maps?q='+encodeURIComponent(n.loc.lat+','+n.loc.lng)+'">📍 লোকেশন দেখুন</a>' : '';
-      html+='<div class="sb-note-item '+(idx===0 && (n.votesYes||0)>=1 ? 'sb-note-top':'')+'">'
-        +'<div class="sb-note-meta">'+roleLabel(n.role)+' <b>'+esc(n.who||'—')+'</b> · '+esc(n.timeText||'')+(idx===0 && (n.votesYes||0)>=1 ? ' · ⭐ সবচেয়ে নির্ভরযোগ্য (সবচেয়ে বেশি ভোট)' : '')+'</div>'
+      html+='<div class="sb-note-item">'
+        +'<div class="sb-note-meta">'+roleLabel(n.role)+' <b>'+esc(n.who||'—')+'</b> · '+esc(n.timeText||'')+'</div>'
         +'<div class="sb-note-text">'+esc(n.text)+'</div>'+mapLink
-        +'<div class="sb-note-vote"><button type="button" data-vote="yes" data-id="'+n.id+'" class="'+(myVote==='yes'?'sb-voted':'')+'">✅ ঠিক আছে ('+(n.votesYes||0)+')</button>'
-        +'<button type="button" data-vote="no" data-id="'+n.id+'" class="'+(myVote==='no'?'sb-voted-no':'')+'">❌ ভুল তথ্য ('+(n.votesNo||0)+')</button>'
-        +'<span style="font-size:.78rem;color:#64748b">ভোট দিন — সঠিক নোট উপরে উঠবে</span></div></div>';
+        +'</div>';
     });
     var curRole=myRole(); if(curRole==='main_admin') curRole='admin';
     html+='<div style="margin-top:10px"><label style="font-size:.82rem;font-weight:700">আপনি কে?</label> '
@@ -5986,19 +5897,7 @@ showPage();
       +'<div class="sb-note-row"><button type="button" class="sb-note-mic">🎙️ ভয়েসে বলুন</button><button type="button" class="sb-note-loc">📍 আমার লোকেশন যোগ করুন</button><button type="button" class="sb-note-add">➕ নোট পাঠান</button></div>'
       +'<div class="sb-note-hint">🎙️ চাপ দিলে মাইক চালু হবে — আপনি বললেই লেখা অটোমেটিক বসে যাবে। 📍 লোকেশন দিলে রাইডার/ক্রেতা বাস্তব লোকেশন ম্যাপে দেখতে পারবে।</div>';
     box.innerHTML=html;
-    box.querySelectorAll('[data-vote]').forEach(function(btn){
-      btn.onclick=function(){
-        var db=getDb(); var id=btn.getAttribute('data-id'); var want=btn.getAttribute('data-vote'); var me2=voterId();
-        var note=getNotes(code).filter(function(x){ return String(x.id)===id; })[0]; if(!note) return;
-        var voters=Object.assign({}, note.voters||{}); var prev=voters[me2]||'';
-        var y=note.votesYes||0, nn=note.votesNo||0;
-        if(prev==='yes') y=Math.max(0,y-1); if(prev==='no') nn=Math.max(0,nn-1);
-        if(prev===want){ delete voters[me2]; } else { voters[me2]=want; if(want==='yes') y++; else nn++; }
-        if(db && !String(id).startsWith('local_')){
-          db.collection('orderNotes').doc(id).update({voters:voters, votesYes:y, votesNo:nn}).catch(function(e){ showFbHint(); });
-        } else { note.voters=voters; note.votesYes=y; note.votesNo=nn; saveLocal(code, getNotes(code)); renderNotesBox(box); }
-      };
-    });
+    /* ভোট বাদ দেওয়া হয়েছে — ভোট বাটনের handler আর নেই */
     var input=box.querySelector('.sb-note-input'); var micBtn=box.querySelector('.sb-note-mic');
     var rec=null, recActive=false, locData=null;
     micBtn.onclick=function(){
@@ -6023,7 +5922,7 @@ showPage();
     box.querySelector('.sb-note-add').onclick=function(){
       var text=input.value.trim(); if(!text){ alert('আগে ভয়েসে বলুন বা লিখুন।'); input.focus(); return; }
       var db=getDb();
-      var data={orderCode:code, role:box.querySelector('.sb-note-role').value, who:box.querySelector('.sb-note-who').value.trim()||roleLabel(box.querySelector('.sb-note-role').value), text:text, time:Date.now(), timeText:new Date().toLocaleString('bn-BD'), votesYes:0, votesNo:0, voters:{}, loc:locData||null};
+      var data={orderCode:code, role:box.querySelector('.sb-note-role').value, who:box.querySelector('.sb-note-who').value.trim()||roleLabel(box.querySelector('.sb-note-role').value), text:text, time:Date.now(), timeText:new Date().toLocaleString('bn-BD'), loc:locData||null};
       if(db){
         db.collection('orderNotes').add(data).then(function(){ input.value=''; locData=null; }).catch(function(e){ showFbHint(); var l=getNotes(code); l.push(Object.assign({id:'local_'+Date.now()}, data)); cache[code]=l; saveLocal(code,l); renderNotesBox(box); });
       } else { var l2=getNotes(code); l2.push(Object.assign({id:'local_'+Date.now()}, data)); cache[code]=l2; saveLocal(code,l2); renderNotesBox(box); input.value=''; }
@@ -6070,8 +5969,10 @@ showPage();
     try{
       if(typeof firebase==='undefined' || !firebase.messaging){ alert('Firebase Messaging লোড হয়নি।'); return null; }
       var perm = await Notification.requestPermission(); if(perm!=='granted'){ alert('নোটিফিকেশন অনুমতি দাও'); return null; }
-      var messaging = firebase.messaging();
-      var token = await messaging.getToken({ vapidKey: window.SB_VAPID_PUBLIC_KEY });
+      var registration = await navigator.serviceWorker.register('/smart-bazaar-/firebase-messaging-sw.js');
+var messaging = firebase.messaging();
+messaging.useServiceWorker(registration);
+var token = await messaging.getToken({ vapidKey: window.SB_VAPID_PUBLIC_KEY });
       if(token){ try{ localStorage.setItem('sb_fcm_token', token); }catch(e){} try{ var fb = window.SB && window.SB._firebase; var uid='anon'; var role='customer'; try{ var s=JSON.parse(localStorage.getItem('sb_session')||'null'); if(s){ if(s.uid) uid=s.uid; if(s.role) role=s.role; } }catch(e){} if(fb && fb.db){ await fb.db.collection('pushTokens').doc(uid+'_'+token.slice(-12)).set({ token: token, uid: uid, role: role, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, {merge:true}); } }catch(e){ console.warn('pushTokens save failed', e); } alert('✅ Push নোটিফিকেশন চালু! সাইট বন্ধ থাকলেও নোটিফিকেশন যাবে।'); return token; }
       return null;
     }catch(e){ console.warn('FCM failed', e); alert('Push চালু হয়নি: '+(e && e.message)); return null; }
