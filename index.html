@@ -3429,7 +3429,7 @@ function renderAdminCategoryManager() {
   var form = document.getElementById("adminAddCatForm");
   if (form) form.style.display = "none";
 }
-function showAdminCatFeedbackfunction showAdminCatFeedback(msg) {
+function showAdminCatFeedback(msg) {
   var el = document.getElementById("adminCatMsg");
   if (!el) return;
   el.textContent = msg;
@@ -5876,11 +5876,11 @@ showPage();
     var code=box.getAttribute('data-order-code'); if(!code) return;
     subscribe(code);
     var notes=getNotes(code).slice().sort(function(a,b){ return ((a.time||0)-(b.time||0)); });
+    var online = syncState==='online' || listeners[code];
     var html='<h4>🎙️ অর্ডার নোট — ক্রেতা · বিক্রেতা · অ্যাডমিন · রাইডার</h4>'
       +'<div class="sb-note-sync '+(online?'':'sb-offline')+'">'+(online?'🟢 লাইভ — সব ফোনে একই নোট দেখাবে':'🟡 লোড হচ্ছে… / অফলাইন ব্যাকআপ')+'</div>'
       +'<div style="font-size:.82rem;color:#475569">বর্তমান পরিস্থিতি ভয়েসে বলুন, লেখা অটোমেটিক বসবে। ক্রেতা, বিক্রেতা, অ্যাডমিন ও রাইডার সবাই নোট দিতে পারবে।</div>'
       +'<div style="font-size:.82rem;font-weight:700">📝 মোট নোট: '+notes.length+'</div>';
-    if (false) { var _unused='';
     if(!notes.length) html+='<div style="font-size:.85rem;color:#64748b;margin:8px 0">এখনো কোনো নোট নেই। নিচে ভয়েসে বর্তমান পরিস্থিতি জানান — যেমন “পার্সেল চান্দনা থেকে রওনা দিয়েছে”।</div>';
     notes.forEach(function(n, idx){
       var mapLink=n.loc ? ' <a target="_blank" rel="noopener" href="https://www.google.com/maps?q='+encodeURIComponent(n.loc.lat+','+n.loc.lng)+'">📍 লোকেশন দেখুন</a>' : '';
