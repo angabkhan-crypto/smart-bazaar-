@@ -1753,6 +1753,15 @@ table{border-radius:14px;overflow:hidden}
           <h4 id="vendorShopSettingsTitle">🏪 আমার নিজস্ব দোকান, ডেলিভারি চার্জ ও পেমেন্ট ওয়ালেট</h4>
           <div id="myShopLinkBox" style="font-size:.86rem;color:#334155;margin-bottom:8px;word-break:break-all"></div>
           <button type="button" class="copy-btn" id="copyMyShopLinkBtn">🔗 দোকানের লিঙ্ক কপি করুন</button>
+          <div id="myShopQrBox" style="margin-top:12px;padding:12px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;text-align:center">
+            <div style="font-weight:700;font-size:.92rem;margin-bottom:8px">📷 আমার দোকানের QR Code</div>
+            <img id="myShopQrImg" alt="দোকানের QR Code" style="width:170px;height:170px;background:#fff;padding:8px;border:1px solid #e2e8f0;border-radius:8px;display:none" />
+            <div id="myShopQrHint" style="font-size:.82rem;color:#64748b">QR লোড হচ্ছে…</div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+              <button type="button" class="copy-btn" id="downloadMyShopQrBtn">⬇️ QR ডাউনলোড করুন</button>
+              <button type="button" class="copy-btn" id="shareMyShopQrBtn">📤 QR শেয়ার করুন</button>
+            </div>
+          </div>
 
           <label style="margin-top:12px;font-size:.9rem" id="vendorDelivLabel">🚚 আমার দোকানের ডেলিভারি চার্জ (৳ — ০ দিলে ফ্রি ডেলিভারি)</label>
           <div class="setting-row">
@@ -4745,6 +4754,9 @@ var renderDashboardOrders = null;
     var shopUrl = location.origin + location.pathname + "?shop=" + encodeURIComponent(session.uid || "demo") + "#customer";
     var linkBox = document.getElementById("myShopLinkBox");
     if (linkBox) linkBox.textContent = shopUrl;
+    var qrImg=document.getElementById("myShopQrImg"); var qrHint=document.getElementById("myShopQrHint"); if(qrImg){ qrImg.src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&q="+encodeURIComponent(shopUrl); qrImg.style.display="inline-block"; qrImg.onload=function(){ if(qrHint) qrHint.textContent="কাস্টমার স্ক্যান করলেই সরাসরি আপনার দোকানে চলে যাবে।"; }; qrImg.onerror=function(){ if(qrHint) qrHint.textContent="QR লোড হয়নি - ইন্টারনেট চেক করে রিফ্রেশ দিন।"; }; }
+    var qrDl=document.getElementById("downloadMyShopQrBtn"); if(qrDl){ qrDl.onclick=function(){ var a=document.createElement("a"); a.href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=10&q="+encodeURIComponent(shopUrl); a.download="amar-dokan-qr.png"; a.target="_blank"; document.body.appendChild(a); a.click(); a.remove(); }; }
+    var qrShare=document.getElementById("shareMyShopQrBtn"); if(qrShare){ qrShare.onclick=function(){ if(navigator.share){ navigator.share({title:"আমার দোকান",text:"আমার দোকান থেকে কেনাকাটা করুন!",url:shopUrl}).catch(function(){}); } else if(navigator.clipboard){ navigator.clipboard.writeText(shopUrl); } }; }
 
     var copyShopBtn = document.getElementById("copyMyShopLinkBtn");
     if (copyShopBtn) {
