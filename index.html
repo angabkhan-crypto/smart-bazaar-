@@ -4398,21 +4398,23 @@ var renderDashboardOrders = null;
     if (!box) return;
     var apps = [];
     try { apps = JSON.parse(localStorage.getItem("sb_demo_apps") || "[]"); } catch (e) {}
-    if (window.SB && window.SB.fetchVendorApplications && !window.__sbAppsSyncing) {
+    // FIX: আগে প্রতিবার render হলেই আবার fetch -> আবার render -> infinite loop হতো,
+    // তাই বাটন বারবার নতুন করে তৈরি হতো আর ক্লিক ধরতো না।
+    if (window.SB && window.SB.fetchVendorApplications && !window.__sbAppsSyncing && !window.__sbAppsLoaded) {
       window.__sbAppsSyncing = true;
       window.SB.fetchVendorApplications().then(function(remote){
         window.__sbAppsSyncing = false;
-        if (!remote || !remote.length) return;
-        var merged = apps.slice();
+        window.__sbAppsLoaded = true;
+        if (!remote || !remote.length) { renderAdminApplications(); return; }
+        var merged = [];
         remote.forEach(function(r){
-          var key = r.uid || r.firestoreId || r.email;
-          var found = merged.find(function(x){ return (x.uid && x.uid === r.uid) || (x.email && r.email && x.email === r.email) || (x.id && x.id === r.firestoreId); });
-          if (found) { Object.assign(found, r, { id: found.id || r.firestoreId, uid: found.uid || r.uid }); }
-          else { merged.unshift(Object.assign({}, r, { id: r.firestoreId || r.id })); }
+          merged.push(Object.assign({}, r, { id: r.firestoreId || r.id, firestoreId: r.firestoreId || r.id }));
         });
+        // local-এর শুধু pending demo app গুলো রাখো, duplicate নয়
+        apps.forEach(function(x){ if(!merged.find(function(m){return m.email===x.email;})) merged.push(x); });
         try { localStorage.setItem("sb_demo_apps", JSON.stringify(merged)); } catch(e) {}
         renderAdminApplications();
-      }).catch(function(){ window.__sbAppsSyncing = false; });
+      }).catch(function(err){ window.__sbAppsSyncing = false; window.__sbAppsLoaded = true; console.warn("fetch apps failed", err && err.code); });
     }
     box.innerHTML = "";
 
@@ -4451,7 +4453,24 @@ var renderDashboardOrders = null;
         b.addEventListener("click", async function () {
           var targetId = b.getAttribute("data-app-id");
           var nextSt = b.getAttribute("data-app-act");
-          try { if (window.SB && window.SB.updateVendorStatus) { var _a = apps.find(function(x){ return x.id === targetId; }); if (_a) await window.SB.updateVendorStatus(_a.uid || _a.email || targetId, nextSt, _a); } } catch(e) { console.warn("Firestore status sync failed", e); }
+          // ডাবল ক্লিক / রি-রেন্ডারে ক্লিক হারানো আটকাতে বাটন লক করো
+          if (b.disabled) return;
+          b.disabled = true;
+          var oldText = b.textContent;
+          b.textContent = "⏳ হচ্ছে...";
+          try {
+            if (window.SB && window.SB.updateVendorStatus) {
+              var _a = apps.find(function(x){ return String(x.id) === String(targetId) || String(x.firestoreId) === String(targetId); });
+              if (_a) await window.SB.updateVendorStatus(_a.firestoreId || _a.id || _a.uid || _a.email || targetId, nextSt, _a);
+              else await window.SB.updateVendorStatus(targetId, nextSt, {firestoreId: targetId});
+            }
+          } catch(e) {
+            console.warn("Firestore status sync failed", e);
+            b.disabled = false; b.textContent = oldText;
+            if (e && e.code === "permission-denied") alert("❌ Firebase Rules-এ অনুমতি নেই!\nFirestore > Rules-এ গিয়ে vendorApplications ও users-এ Admin-কে update allow করতে হবে।\n\nনিয়মটা নিচে দিলাম (আমাকে বললে আমি দিয়ে দিবো)।");
+            else alert("❌ অনুমোদন হয়নি: " + (e && e.message ? e.message : "আবার চেষ্টা করুন"));
+            return;
+          }
           var nextApps = apps.map(function (item) {
             if (item.id === targetId) return Object.assign({}, item, { status: nextSt });
             return item;
@@ -5027,17 +5046,28 @@ showPage();
       }
     };
     window.SB.updateVendorStatus = async function(uidOrEmail, status, appData){
-      var cols = ["users", "vendorApplications"];
+      // FIX: firestoreId-ই আসল document ID. uid আলাদা হতে পারে (email-already-in-use কেসে)
+      var docId = (appData && (appData.firestoreId || appData.id)) || uidOrEmail;
+      var lastErr = null;
+      var cols = ["vendorApplications", "users"];
       for (var i=0;i<cols.length;i++){
         try {
-          if (uidOrEmail && String(uidOrEmail).indexOf("@") === -1) {
-            await db.collection(cols[i]).doc(uidOrEmail).update({status: status});
-          } else if (appData && appData.email) {
+          // 1) সরাসরি docId দিয়ে চেষ্টা
+          if (docId && String(docId).indexOf("@") === -1) {
+            try { await db.collection(cols[i]).doc(docId).update({status: status}); continue; } catch(e1){ lastErr = e1; }
+          }
+          // 2) uid দিয়ে চেষ্টা
+          if (appData && appData.uid && String(appData.uid).indexOf("@") === -1 && appData.uid !== docId) {
+            try { await db.collection(cols[i]).doc(appData.uid).update({status: status}); continue; } catch(e2){ lastErr = e2; }
+          }
+          // 3) email দিয়ে খুঁজে update
+          if (appData && appData.email) {
             var q = await db.collection(cols[i]).where("email","==",appData.email).limit(1).get();
             if (!q.empty) { var d=null; q.forEach(function(x){ d=x; }); if (d) await db.collection(cols[i]).doc(d.id).update({status: status}); }
           }
-        } catch(e) { console.warn("updateVendorStatus", cols[i], e && e.code); }
+        } catch(e) { lastErr = e; console.warn("updateVendorStatus", cols[i], e && e.code); }
       }
+      if (lastErr && lastErr.code) throw lastErr;
     };
     window.SB.fetchVendorApplications = async function(){
       try {
