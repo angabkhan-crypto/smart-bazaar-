@@ -14,6 +14,7 @@
   <meta property="og:url" content="https://angabkhan-crypto.github.io/smart-bazaar-/" />
   <meta property="og:locale" content="bn_BD" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Smart Bazar","url":"https://angabkhan-crypto.github.io/smart-bazaar-/","inLanguage":"bn"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Smart Bazar","description":"বাংলাদেশের স্থানীয় দোকান থেকে পাইকারি ও খুচরা কেনাকাটা, ক্যাশ অন ডেলিভারি, বিকাশ ও নগদ পেমেন্ট।","address":{"@type":"PostalAddress","addressLocality":"চান্দনা, গাজীপুর","addressCountry":"BD"},"telephone":"+8801307998875","email":"roxyrakib26@gmail.com","currenciesAccepted":"BDT","paymentAccepted":"CashOnDelivery, bKash, Nagad, Rocket","inLanguage":"bn"}</script>
   <meta name="theme-color" content="#0f766e" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>" />
 
@@ -1193,7 +1194,12 @@
     #sbLegalModal .sb-policy-box h3{margin:16px 0 4px;font-size:.98rem}
     #sbLegalModal .sb-policy-box p,#sbLegalModal .sb-policy-box li{font-size:.9rem;line-height:1.65;color:#334155}
     #sbLegalModal .sb-policy-close{float:right;border:none;background:#f1f5f9;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
-</style>
+ .sb-auth-btn{ background:#fff !important; color:#0f172a !important; font-weight:800; }
+     .sb-remember-row{ display:flex; align-items:center; gap:8px; margin:10px 0 2px; font-size:.88rem; font-weight:600; cursor:pointer; }
+     .sb-remember-row input{ width:18px; height:18px; accent-color:var(--primary); margin:0; }
+     .sb-pass-hint{ font-size:.78rem; color:var(--muted); margin:4px 0 0; line-height:1.5; }
+     .sb-pass-rule{ font-size:.75rem; color:#94a3b8; margin:2px 0 0; }
+ </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 /* ===== MODERN UI UPGRADE — original content, IDs, functions & data untouched ===== */
 :root{
@@ -1272,6 +1278,7 @@ table{border-radius:14px;overflow:hidden}
 
   <template id="sbLangSwitchTemplate">
     <div class="lang-switch-bar" role="group" aria-label="Language Switcher">
+       <button type="button" class="lang-btn sb-auth-btn" data-sb-auth-btn="1" aria-label="Login">🔑 লগইন</button>
       <button type="button" class="lang-btn active" data-set-lang="bn">বাংলা</button>
       <button type="button" class="lang-btn" data-set-lang="en">EN</button>
     </div>
@@ -1655,6 +1662,10 @@ table{border-radius:14px;overflow:hidden}
           <div class="field-verify-row">
             <span id="passVerifyHint" class="verify-badge-neutral">চোখের আইকনে চেপে পাসওয়ার্ড দেখে নিতে পারেন</span>
           </div>
+           <p class="sb-pass-hint">Smart Bazar এ প্রবেশের জন্য নতুন পাসওয়ার্ড দিন, ধন্যবাদ।</p>
+           <p class="sb-pass-rule">পাসওয়ার্ড: কমপক্ষে ৬ অক্ষর, অক্ষর + সংখ্যা + চিহ্ন দিতে পারবেন।</p>
+           <label class="sb-remember-row"><input type="checkbox" id="sbRememberMe"> <span>মনে রাখুন</span></label>
+           <p class="sb-pass-rule" style="margin:0 0 6px;">টিক দিলে তথ্য আপনার ফোনেই সেভ থাকবে</p>
 
           <label class="sb-privacy-consent"><input type="checkbox" id="sbPrivacyLogin" required><span>আমি প্রাইভেসি পলিসি পড়েছি ও সম্মত।</span></label>
           <button type="submit" class="submit-btn" id="loginBtn">প্রবেশ করুন</button>
@@ -1831,7 +1842,7 @@ table{border-radius:14px;overflow:hidden}
               <input type="text" id="pName" placeholder="যেমন: স্মার্টওয়াচ / দেশি মুরগি / শার্ট" maxlength="80" required>
 
               <label id="pCatLabel">বিভাগ *</label>
-              <select id="pCat" required></select>
+              <select id="pCat" required><option value="মুদি দোকান" data-category-id="cat_mudi">মুদি দোকান</option><option value="কাঁচা বাজার" data-category-id="cat_kacha">কাঁচা বাজার</option><option value="মাছের দোকান" data-category-id="cat_fish">মাছের দোকান</option><option value="মাংসের দোকান" data-category-id="cat_meat">মাংসের দোকান</option><option value="ফলের দোকান" data-category-id="cat_fruit">ফলের দোকান</option><option value="মিষ্টির দোকান" data-category-id="cat_misti">মিষ্টির দোকান</option><option value="বেকারি" data-category-id="cat_bakery">বেকারি</option><option value="রেস্টুরেন্ট / খাবারের হোটেল" data-category-id="cat_restaurant">রেস্টুরেন্ট / খাবারের হোটেল</option><option value="ফাস্ট ফুড" data-category-id="cat_fastfood">ফাস্ট ফুড</option><option value="চায়ের দোকান" data-category-id="cat_tea">চায়ের দোকান</option><option value="ফার্মেসি" data-category-id="cat_pharmacy">ফার্মেসি</option><option value="কাপড়ের দোকান" data-category-id="cat_clothing">কাপড়ের দোকান</option><option value="জুতার দোকান" data-category-id="cat_shoes">জুতার দোকান</option><option value="কসমেটিকস" data-category-id="cat_cosmetics">কসমেটিকস</option><option value="ইলেকট্রনিক্স" data-category-id="cat_electronics">ইলেকট্রনিক্স</option><option value="মোবাইল / গ্যাজেট" data-category-id="cat_mobile">মোবাইল / গ্যাজেট</option><option value="হার্ডওয়্যার" data-category-id="cat_hardware">হার্ডওয়্যার</option><option value="স্টেশনারি / বই" data-category-id="cat_stationary">স্টেশনারি / বই</option><option value="খেলনা" data-category-id="cat_toys">খেলনা</option><option value="ফুলের দোকান" data-category-id="cat_flower">ফুলের দোকান</option><option value="পেট শপ" data-category-id="cat_pet">পেট শপ</option><option value="সার / বীজ / কৃষি" data-category-id="cat_agri">সার / বীজ / কৃষি</option><option value="ফার্নিচার" data-category-id="cat_furniture">ফার্নিচার</option><option value="জুয়েলারি / স্বর্ণ" data-category-id="cat_jewellery">জুয়েলারি / স্বর্ণ</option><option value="ঘড়ি / চশমা" data-category-id="cat_watch">ঘড়ি / চশমা</option><option value="বাইক / সাইকেল পার্টস" data-category-id="cat_bike">বাইক / সাইকেল পার্টস</option><option value="অটো পার্টস" data-category-id="cat_auto">অটো পার্টস</option><option value="গৃহস্থালি / ক্রোকারিজ" data-category-id="cat_home">গৃহস্থালি / ক্রোকারিজ</option><option value="সুপার শপ" data-category-id="cat_supershop">সুপার শপ</option><option value="ভ্যারাইটিস শপ" data-category-id="cat_variety">ভ্যারাইটিস শপ</option><option value="অন্যান্য" data-category-id="cat_others">অন্যান্য</option></select>
 
               <div class="row2">
                 <div>
@@ -1970,7 +1981,7 @@ table{border-radius:14px;overflow:hidden}
           <textarea name="address" id="bizAddrInput" placeholder="আপনার দোকানের সম্পূর্ণ ঠিকানা" required></textarea>
 
           <label id="bizTypeLabel">ব্যবসার ধরন *</label>
-          <select name="businessType" id="bizTypeSelect" required></select>
+          <select name="businessType" id="bizTypeSelect" required><option value="">নির্বাচন করুন</option><option value="মুদি দোকান" data-category-id="cat_mudi">মুদি দোকান</option><option value="কাঁচা বাজার" data-category-id="cat_kacha">কাঁচা বাজার</option><option value="মাছের দোকান" data-category-id="cat_fish">মাছের দোকান</option><option value="মাংসের দোকান" data-category-id="cat_meat">মাংসের দোকান</option><option value="ফলের দোকান" data-category-id="cat_fruit">ফলের দোকান</option><option value="মিষ্টির দোকান" data-category-id="cat_misti">মিষ্টির দোকান</option><option value="বেকারি" data-category-id="cat_bakery">বেকারি</option><option value="রেস্টুরেন্ট / খাবারের হোটেল" data-category-id="cat_restaurant">রেস্টুরেন্ট / খাবারের হোটেল</option><option value="ফাস্ট ফুড" data-category-id="cat_fastfood">ফাস্ট ফুড</option><option value="চায়ের দোকান" data-category-id="cat_tea">চায়ের দোকান</option><option value="ফার্মেসি" data-category-id="cat_pharmacy">ফার্মেসি</option><option value="কাপড়ের দোকান" data-category-id="cat_clothing">কাপড়ের দোকান</option><option value="জুতার দোকান" data-category-id="cat_shoes">জুতার দোকান</option><option value="কসমেটিকস" data-category-id="cat_cosmetics">কসমেটিকস</option><option value="ইলেকট্রনিক্স" data-category-id="cat_electronics">ইলেকট্রনিক্স</option><option value="মোবাইল / গ্যাজেট" data-category-id="cat_mobile">মোবাইল / গ্যাজেট</option><option value="হার্ডওয়্যার" data-category-id="cat_hardware">হার্ডওয়্যার</option><option value="স্টেশনারি / বই" data-category-id="cat_stationary">স্টেশনারি / বই</option><option value="খেলনা" data-category-id="cat_toys">খেলনা</option><option value="ফুলের দোকান" data-category-id="cat_flower">ফুলের দোকান</option><option value="পেট শপ" data-category-id="cat_pet">পেট শপ</option><option value="সার / বীজ / কৃষি" data-category-id="cat_agri">সার / বীজ / কৃষি</option><option value="ফার্নিচার" data-category-id="cat_furniture">ফার্নিচার</option><option value="জুয়েলারি / স্বর্ণ" data-category-id="cat_jewellery">জুয়েলারি / স্বর্ণ</option><option value="ঘড়ি / চশমা" data-category-id="cat_watch">ঘড়ি / চশমা</option><option value="বাইক / সাইকেল পার্টস" data-category-id="cat_bike">বাইক / সাইকেল পার্টস</option><option value="অটো পার্টস" data-category-id="cat_auto">অটো পার্টস</option><option value="গৃহস্থালি / ক্রোকারিজ" data-category-id="cat_home">গৃহস্থালি / ক্রোকারিজ</option><option value="সুপার শপ" data-category-id="cat_supershop">সুপার শপ</option><option value="ভ্যারাইটিস শপ" data-category-id="cat_variety">ভ্যারাইটিস শপ</option><option value="অন্যান্য" data-category-id="cat_others">অন্যান্য</option></select>
 
           <label id="bizDetailsLabel">ব্যবসার বিবরণ</label>
           <textarea name="details" id="bizDetailsInput" placeholder="আপনার ব্যবসা সম্পর্কে লিখুন"></textarea>
@@ -2437,7 +2448,7 @@ function rebuildCategoryLookups() {
   CATEGORY_EMOJI_MAP = {};
   CATEGORIES_META.forEach(function (c) {
     if (c.en) CATEGORY_EN_MAP[c.bn] = c.en;
-    if (c.emoji && !c.locked) CATEGORY_EMOJI_MAP[c.bn] = c.emoji;
+    if (c.emoji) CATEGORY_EMOJI_MAP[c.bn] = c.emoji;
   });
   if (window.SB) window.SB.CATEGORIES = CATEGORIES;
 }
@@ -3362,7 +3373,8 @@ function renderCategories() {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "chip" + (state.cat === c.bn ? " active" : "");
-    var iconPart = (c.emoji && !c.locked) ? (c.emoji + " ") : "";
+     b.setAttribute("data-category-id", c.id || "");
+    var iconPart = c.emoji ? (c.emoji + " ") : "";
     b.textContent = iconPart + labelCat(c.bn);
     b.addEventListener("click", function () {
       state.cat = c.bn;
@@ -3378,9 +3390,10 @@ function populateCategorySelect() {
   if (pCatSelect) {
     var prevCat = pCatSelect.value;
     pCatSelect.innerHTML = "";
-    CATEGORIES_META.filter(function (c) { return !c.locked && c.bn !== "সব"; }).forEach(function (c) {
+    CATEGORIES_META.filter(function (c) { return c.bn !== "সব"; }).forEach(function (c) {
       var opt = document.createElement("option");
       opt.value = c.bn;
+       opt.setAttribute("data-category-id", c.id || "");
       opt.textContent = (c.emoji ? c.emoji + " " : "") + labelCat(c.bn);
       pCatSelect.appendChild(opt);
     });
@@ -3398,9 +3411,10 @@ function populateCategorySelect() {
     phOpt.textContent = CURRENT_LANG === "en" ? "Select business type" : "নির্বাচন করুন";
     bizTypeSelect.appendChild(phOpt);
 
-    CATEGORIES_META.filter(function (c) { return !c.locked && c.bn !== "সব"; }).forEach(function (c) {
+    CATEGORIES_META.filter(function (c) { return c.bn !== "সব"; }).forEach(function (c) {
       var bOpt = document.createElement("option");
       bOpt.value = c.bn;
+       bOpt.setAttribute("data-category-id", c.id || "");
       bOpt.textContent = labelCat(c.bn);
       bizTypeSelect.appendChild(bOpt);
     });
@@ -4200,6 +4214,9 @@ document.getElementById("businessForm").addEventListener("submit", async functio
   var deliveryFee = Math.max(0, parseInt(f.elements["deliveryFee"].value || "0", 10) || 0);
   var address = (f.elements["address"].value || "").trim();
   var businessType = (f.elements["businessType"].value || "").trim();
+  var _bizSel = document.getElementById("bizTypeSelect");
+  var businessTypeId = (_bizSel && _bizSel.selectedOptions && _bizSel.selectedOptions[0]) ? (_bizSel.selectedOptions[0].getAttribute("data-category-id") || "") : "";
+  if (!businessType) { msgBox.style.display = "block"; msgBox.style.background = "#fef2f2"; msgBox.style.color = "#b91c1c"; msgBox.textContent = isEn ? "❌ Please select business type." : "❌ অনুগ্রহ করে ব্যবসার ধরন বেছে নিন।"; return; }
   var details = (f.elements["details"].value || "").trim();
   var email = (f.elements["email"].value || "").trim();
   var password = f.elements["password"].value || "";
@@ -4247,6 +4264,8 @@ document.getElementById("businessForm").addEventListener("submit", async functio
       deliveryFee: deliveryFee,
       address: address,
       businessType: businessType,
+      businessTypeId: businessTypeId,
+      categoryId: businessTypeId,
       details: details,
       email: email,
       status: "pending",
@@ -4340,11 +4359,17 @@ var renderDashboardOrders = null;
   }
 
   if (forgotLink) {
-    forgotLink.addEventListener("click", function (e) {
+    forgotLink.addEventListener("click", async function (e) {
       e.preventDefault();
-      alert(CURRENT_LANG === "en"
-        ? "Please contact Main Admin via WhatsApp to reset your account credentials."
-        : "পাসওয়ার্ড রিসেট বা অ্যাকাউন্ট সহায়তার জন্য নিচের WhatsApp বাটন থেকে Main Admin-এর সাথে যোগাযোগ করুন।");
+      var em = (document.getElementById("loginEmail") && document.getElementById("loginEmail").value || "").trim();
+      if (!em) { alert(CURRENT_LANG === "en" ? "Please enter your email first." : "আগে ইমেইল লিখুন।"); return; }
+      try {
+        var fb = window.SB && window.SB._firebase;
+        if (fb && fb.auth && fb.auth.sendPasswordResetEmail) { await fb.auth.sendPasswordResetEmail(em); }
+        else if (typeof firebase !== "undefined" && firebase.auth) { await firebase.auth().sendPasswordResetEmail(em); }
+        else throw new Error("Firebase Auth not ready");
+        alert(CURRENT_LANG === "en" ? "Password reset link sent to your email. Check inbox / spam." : "ইমেইলে পাসওয়ার্ড বদলানোর লিংক পাঠানো হয়েছে, ইনবক্স / স্প্যাম দেখুন।");
+      } catch (err) { alert((CURRENT_LANG === "en" ? "Reset failed: " : "রিসেট হয়নি: ") + (err && err.message ? err.message : "")); }
     });
   }
 
@@ -4973,6 +4998,8 @@ showPage();
     var ADMIN_UIDS = ["0qND5f4T9yUJiTWWTr7GbdKh0Gm2"];
 
     window.SB.loginUser = async function(email, pass, intendedRole){
+       var _rm = document.getElementById("sbRememberMe");
+       try { await auth.setPersistence(_rm && _rm.checked ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION); } catch (e) {}
       var cred = await auth.signInWithEmailAndPassword(email, pass);
       var isMainAdmin = ADMIN_UIDS.indexOf(cred.user.uid) !== -1;
 
@@ -5453,30 +5480,34 @@ showPage();
   <div id="sbPolicyModal" role="dialog" aria-modal="true" aria-labelledby="sbPolicyTitle">
     <div class="sb-policy-box">
       <button type="button" class="sb-policy-close" id="sbPolicyCloseBtn">✕ বন্ধ</button>
-      <h2 id="sbPolicyTitle">Smart Bazar — প্রাইভেসি পলিসি ও শর্তাবলী</h2>
-      <p><small>সর্বশেষ আপডেট: ৫ ডিসেম্বর ২০২৬ · এই পলিসি ফুটারে দেওয়া আছে।</small></p>
-      <h3>১. প্ল্যাটফর্মের ভূমিকা ও দায়বদ্ধতা</h3>
-      <p>Smart Bazar একটি উন্মুক্ত অনলাইন মার্কেটপ্লেস প্ল্যাটফর্ম, যা ক্রেতা ও বিক্রেতার মধ্যে নিরাপদ ডিজিটাল সেতুবন্ধন হিসেবে কাজ করে। আমরা সরাসরি কোনো পণ্য উৎপাদন বা বিক্রি করি না; প্রতিটি পণ্যের গুণগত মান, মূল্য ও সঠিকতা নিশ্চিত করার দায়িত্ব সরাসরি সংশ্লিষ্ট নিবন্ধিত বিক্রেতার ওপর বর্তাবে।</p>
-      <h3>২. আমরা কী তথ্য নিই</h3>
-      <p>ক্রেতার ক্ষেত্রে নাম, মোবাইল নম্বর, ডেলিভারি ঠিকানা এবং অর্ডার/পেমেন্ট তথ্য (যেমন Transaction ID)। ব্যবসায়ীর ক্ষেত্রে দোকানের নাম, ঠিকানা, ট্রেড লাইসেন্স/পরিচয়পত্র ও ইমেইল। লোকেশন শুধু আপনি অনুমতি দিলে, কাছের দোকান দেখাতে ব্যবহার হয়।</p>
-      <h3>৩. তথ্য কীভাবে ও কার সাথে ব্যবহার হয়</h3>
-      <p>আপনার তথ্য শুধুমাত্র অর্ডার প্রসেস, ডেলিভারি, পেমেন্ট যাচাই, দোকান অনুমোদন এবং কাস্টমার সাপোর্টের জন্য ব্যবহৃত হয়। সংশ্লিষ্ট দোকানদার ও ডেলিভারি মাধ্যম ছাড়া অন্য কোনো তৃতীয় পক্ষের কাছে মার্কেটিংয়ের জন্য আপনার তথ্য বিক্রি বা শেয়ার করা হয় না।</p>
-      <h3>৪. ডেলিভারি সময়সীমা</h3>
-      <p>অর্ডার কনফার্ম হওয়ার পর একই জেলার ভেতরে (যেমন গাজীপুরের ভেতরে) সাধারণত ১ থেকে ২ কর্মদিবসের মধ্যে এবং দেশের অন্যান্য জেলায় ৩ থেকে ৫ কর্মদিবসের মধ্যে পণ্য ডেলিভারি করা হয়।</p>
-      <h3>৫. শর্তাবলী ও নিরাপত্তা</h3>
-      <p>বাংলাদেশের প্রচলিত আইনবিরোধী, অশ্লীল, নিষিদ্ধ বা ভুয়া পণ্য তালিকাভুক্ত করা সম্পূর্ণ নিষিদ্ধ। ভুল তথ্য দিয়ে অর্ডার বা আবেদন করলে তা বাতিল বলে গণ্য হবে। যেকোনো নীতিবিরোধী কার্যকলাপে দোকানের অনুমোদন বাতিল (Gate/Block) করার পূর্ণ অধিকার Main Admin সংরক্ষণ করে।</p>
-      <h3>৬. রিটার্ন, রিফান্ড ও বিক্রেতার জবাবদিহিতা</h3>
-      <p>ভুল, ত্রুটিপূর্ণ বা ক্ষতিগ্রস্ত পণ্য পেলে ডেলিভারি পাওয়ার ২৪ ঘণ্টার মধ্যে উপযুক্ত প্রমাণসহ (ছবি/ভিডিও) WhatsApp সাপোর্টে জানাতে হবে। অভিযোগটি সত্য প্রমাণিত হলে Main Admin টিম সংশ্লিষ্ট দোকানদারকে বিষয়টি অবহিত করবে এবং সর্বোচ্চ ৩ থেকে ৭ কর্মদিবসের মধ্যে পণ্য পরিবর্তন অথবা ক্রেতার অর্থ ফেরত (Refund) দেওয়ার নির্দেশ দেবে। কোনো বিক্রেতা এই নির্দেশ অমান্য করলে বা ক্রেতার অর্থ ফেরত দিতে অস্বীকৃতি জানালে, তার দোকান স্থায়ীভাবে <strong>Block</strong> করে দেওয়া হবে এবং প্রয়োজনে আইনানুগ ব্যবস্থা নিতে ক্রেতাকে সকল তথ্য দিয়ে সহযোগিতা করা হবে।</p>
-      <h3>৭. তথ্য সংরক্ষণ ও মুছে ফেলা</h3>
-      <p>অর্ডার ও হিসাবের রেকর্ড প্রয়োজনীয় সময় পর্যন্ত সুরক্ষিত থাকে। আপনি চাইলে ইমেইল বা WhatsApp সাপোর্টে যোগাযোগ করে আপনার ব্যক্তিগত তথ্য সংশোধন বা মুছে ফেলার অনুরোধ করতে পারেন।</p>
-      <h3>৮. যোগাযোগ ও অভিযোগ নিষ্পত্তি</h3>
-      <p><strong>প্রতিষ্ঠান:</strong> Smart Bazar — চান্দনা, গাজীপুর<br>
-      <strong>অভিযোগ নিষ্পত্তি কর্মকর্তা:</strong> Main Admin টিম<br>
-      <strong>মোবাইল ও WhatsApp:</strong> 01307-998875<br>
-      <strong>ইমেইল:</strong> roxyrakib26@gmail.com</p>
+      <h2 id="sbPolicyTitle">Smart Bazar — সম্পূর্ণ নীতিমালা (প্রাইভেসি পলিসি ও শর্তাবলী)</h2>
+      <p><small>সর্বশেষ আপডেট: ৬ ডিসেম্বর ২০২৬ · কার্যকর: প্রকাশের দিন থেকে · এই নীতিমালাই ফুটারের প্রাইভেসি পলিসি, শর্তাবলী, রিটার্ন/রিফান্ড ও বিক্রেতার নিয়ম — সব কিছুর মূল দলিল। কোথাও অমিল থাকলে এই নীতিমালাই চূড়ান্ত বলে ধরা হবে।</small></p>
+      <h3>১. Smart Bazar কী, কার দায়িত্ব কী</h3>
+      <p>Smart Bazar (চান্দনা, গাজীপুর) একটি স্থানীয় অনলাইন মার্কেটপ্লেস। আমরা নিজেরা সব পণ্যের বিক্রেতা নই — আমরা ক্রেতা ও Main Admin-এর অনুমোদিত দোকানদারদের সংযুক্ত করি। পণ্যের গুণগত মান, সঠিক দাম, ছবি, মেয়াদ ও মজুদের প্রাথমিক দায় সংশ্লিষ্ট দোকানের। অর্ডার, ডেলিভারি ও বিরোধে Smart Bazar মধ্যস্থতা করে।</p>
+      <h3>২. এই নীতিমালা কখন মানা হলো বলে ধরা হবে</h3>
+      <p>সাইট ব্যবহার, অর্ডার, লগইন বা ব্যবসায়ী আবেদন করলেই এই নীতিমালায় সম্মত বলে ধরা হবে। নীতিমালা বদলালে নতুন সংস্করণ প্রকাশের দিন থেকে কার্যকর হবে, পুরোনো অর্ডারে পুরোনো নীতিমালাই প্রযোজ্য হবে।</p>
+      <h3>৩. ক্রেতার নিয়ম</h3>
+      <p>সঠিক নাম, ১১ ডিজিটের মোবাইল নম্বর (০১৩–০১৯) ও সঠিক ডেলিভারি ঠিকানা দিতে হবে। ভুল / ভুয়া তথ্যে অর্ডার বাতিল হতে পারে। একজন ক্রেতা একই অর্ডার বারবার চাপলে ৩০ সেকেন্ডের মধ্যে ডুপ্লিকেট অর্ডার আটকে যাবে। অর্ডারের পর দেওয়া Order ID (যেমন SB-12345) সংরক্ষণ করুন — ওটা দিয়েই অর্ডার ট্র্যাক করবেন।</p>
+      <h3>৪. দাম, পেমেন্ট ও ডেলিভারি চার্জ</h3>
+      <p>দাম দোকানদার নির্ধারণ করেন। পেমেন্ট: ক্যাশ অন ডেলিভারি, বিকাশ, নগদ, রকেট। অগ্রিম পেমেন্ট করলে Transaction ID (TrxID) অবশ্যই সংরক্ষণ করুন — TrxID ছাড়া অগ্রিম পেমেন্টের অভিযোগ যাচাই করা যাবে না। ডেলিভারি চার্জ প্রতিটি দোকানের আবেদনে দেওয়া চার্জ অনুযায়ী, অর্ডারের সময় বিলে দেখানো চার্জই চূড়ান্ত।</p>
+      <h3>৫. ডেলিভারি সময়</h3>
+      <p>অর্ডার কনফার্ম হওয়ার পর একই জেলার ভেতরে সাধারণত ১–২ কর্মদিবসে, দেশের অন্যান্য জেলায় ৩–৫ কর্মদিবসে ডেলিভারি হয়। আবহাওয়া, হরতাল বা কুরিয়ার সমস্যায় দেরি হলে দোকান / Main Admin জানাবে।</p>
+      <h3>৬. অর্ডার বাতিল</h3>
+      <p>ডেলিভারি শুরু হওয়ার আগে বাতিল করলে পুরো টাকা ফেরত পাবেন। ডেলিভারি শুরু হয়ে গেলে বাতিল করলে ডেলিভারি চার্জ কাটা যেতে পারে। বাতিল করতে Order ID সহ WhatsApp সাপোর্টে জানাতে হবে।</p>
+      <h3>৭. রিটার্ন / রিফান্ড (সব জায়গায় একই নিয়ম)</h3>
+      <p>ভুল পণ্য, ক্ষতিগ্রস্ত / নষ্ট পণ্য, বা ছবির সাথে একদম না মিললে ডেলিভারি পাওয়ার <b>২৪ ঘণ্টার মধ্যে</b> প্রমাণসহ (ছবি/ভিডিও) WhatsApp সাপোর্টে জানাতে হবে। যাচাই সাপেক্ষে রিপ্লেসমেন্ট / পুনরায় পাঠানো হবে, অথবা অনুমোদনের পর <b>১–৩ কর্মদিবসের মধ্যে একই মাধ্যমে (বিকাশ / নগদ / ক্যাশ) রিফান্ড</b> দেওয়া হবে। ক্রেতার ভুলে ভাঙা, ব্যবহার করা, বা ২৪ ঘণ্টা পার হয়ে যাওয়া অভিযোগে রিটার্ন প্রযোজ্য নাও হতে পারে। রিফান্ড না দিলে বিক্রেতার দোকান স্থায়ীভাবে Block করা হবে।</p>
+      <h3>৮. বিক্রেতার নিয়ম (সংক্ষেপ — বিস্তারিত ফুটারের “বিক্রেতার নিয়ম”-এ)</h3>
+      <p>আবেদনে সত্য তথ্য দিতে হবে: দোকানের নাম, মালিকের নাম, মোবাইল, WhatsApp, পেমেন্ট নম্বর, ঠিকানা ও ব্যবসার ধরন (৩১টি ক্যাটাগরি থেকে)। আবেদন জমা দিলে Firebase-এ অ্যাকাউন্ট তৈরি হয়, তবে দোকান চালু হবে <b>Main Admin-এর অনুমোদনের পরেই</b>। অনুমোদনের আগে লগইন করে পণ্য যোগ করা যাবে না। সঠিক নাম, দাম, ছবি ও মজুদ দিতে হবে। ভেজাল, নকল, মেয়াদোত্তীর্ণ বা আইনে নিষিদ্ধ পণ্য দিলে দোকান সাথে সাথে বন্ধ হবে। অর্ডার সময়মতো কনফার্ম ও ডেলিভারি করতে হবে; বারবার দেরি / বাতিল করলে দোকান সাময়িক বন্ধ (Gate) হতে পারে।</p>
+      <h3>৯. নিষিদ্ধ পণ্য ও আচরণ — সরাসরি Block</h3>
+      <p>বাংলাদেশের আইনে নিষিদ্ধ, অশ্লীল, ভুয়া, চোরাই বা ক্ষতিকর কোনো পণ্য / ছবি / বার্তা সম্পূর্ণ নিষিদ্ধ। এমন চেষ্টা স্বয়ংক্রিয়ভাবে Main Admin-এর কাছে রিপোর্ট হয় এবং দোকান স্থায়ীভাবে Block হতে পারে। ভুয়া রিভিউ, ভুয়া অর্ডার, দামে কারসাজি বা ক্রেতাকে হয়রানিও একই শাস্তির আওতায়।</p>
+      <h3>১০. আমরা কী তথ্য নিই, কেন নিই, কাকে দিই</h3>
+      <p>ক্রেতার: নাম, মোবাইল, ডেলিভারি ঠিকানা, অর্ডার/পেমেন্ট তথ্য (TrxID)। বিক্রেতার: দোকানের নাম, ঠিকানা, মোবাইল, WhatsApp, পেমেন্ট নম্বর, ইমেইল, ব্যবসার ধরন। লোকেশন শুধু আপনি অনুমতি দিলে, কাছের দোকান দেখাতে ব্যবহার হয় — লোকেশন সার্ভারে পাঠানো হয় না। তথ্য শুধু অর্ডার প্রসেস, ডেলিভারি, পেমেন্ট যাচাই, দোকান অনুমোদন ও সাপোর্টের জন্য ব্যবহৃত হয়। সংশ্লিষ্ট দোকানদার ও ডেলিভারি মাধ্যম ছাড়া মার্কেটিংয়ের জন্য কারো কাছে তথ্য বিক্রি / শেয়ার করা হয় না।</p>
+      <h3>১১. পাসওয়ার্ড, লগইন ও তথ্য সুরক্ষা</h3>
+      <p>লগইন Firebase Auth (ইমেইল + পাসওয়ার্ড) দিয়ে। পাসওয়ার্ড কমপক্ষে ৬ অক্ষর হতে হবে। পাসওয়ার্ড ভুলে গেলে “পাসওয়ার্ড ভুলে গেছেন?” লিংকে ইমেইল দিলে রিসেট লিংক যাবে। “মনে রাখুন”-এ টিক দিলে লগইন তথ্য আপনার ফোনেই সেভ থাকবে, টিক না দিলে ট্যাব বন্ধ করলে লগআউট হয়ে যাবে। আপনার পাসওয়ার্ড কেউ দেখতে পারে না — Main Admin-ও না। তথ্য সংশোধন / মুছে ফেলতে ইমেইল বা WhatsApp-এ জানান।</p>
+      <h3>১২. অভিযোগ, মধ্যস্থতা ও যোগাযোগ</h3>
+      <p>অভিযোগ এলে Main Admin উভয় পক্ষের বক্তব্য শুনে চূড়ান্ত সিদ্ধান্ত নেবেন — এই সিদ্ধান্তই চূড়ান্ত। দোকানের অনুমোদন / Gate (সাময়িক বন্ধ) / Block (স্থায়ী বন্ধ) করার অধিকার শুধু Main Admin-এর।<br><strong>প্রতিষ্ঠান:</strong> Smart Bazar — চান্দনা, গাজীপুর<br><strong>অভিযোগ নিষ্পত্তি কর্মকর্তা:</strong> Main Admin টিম<br><strong>মোবাইল ও WhatsApp:</strong> 01307-998875<br><strong>ইমেইল:</strong> roxyrakib26@gmail.com</p>
       <p><button type="button" class="sb-wa-btn sbPolicyWaBtn" style="border:none;cursor:pointer;background:#25D366;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700">💬 Main Admin-কে WhatsApp করুন</button></p>
-      <p><b>এই পলিসি পড়ে অর্ডার / লগইন / আবেদন করলে ধরে নেওয়া হবে আপনি সম্মত।</b></p>
-</div>
+      <p><b>এই নীতিমালা পড়ে অর্ডার / লগইন / আবেদন করলে ধরে নেওয়া হবে আপনি সম্মত।</b></p></div>
   </div>
   <script>
   (function(){
@@ -5788,9 +5819,10 @@ showPage();
     var DATA={
       about:{t:'আমাদের সম্পর্কে — Smart Bazar',h:'<p>Smart Bazar একটি স্থানীয় অনলাইন মার্কেটপ্লেস। চান্দনা, গাজীপুর থেকে পরিচালিত এই প্ল্যাটফর্মে কাছের দোকানদাররা নিজেদের দোকান খুলে খুচরা ও পাইকারি পণ্য বিক্রি করেন, আর ক্রেতারা কাছের দোকান থেকে দ্রুত ডেলিভারিতে কেনাকাটা করেন।</p><p>আমরা নিজেরা সব পণ্যের বিক্রেতা নই — আমরা ক্রেতা ও অনুমোদিত দোকানদারদের সংযুক্ত করি। প্রতিটি দোকান Main Admin-এর অনুমোদনের পরেই চালু হয়।</p>'},
       contact:{t:'যোগাযোগ — Smart Bazar',h:'<p><b>ঠিকানা:</b> Smart Bazar, চান্দনা, গাজীপুর, বাংলাদেশ</p><p><b>মোবাইল / WhatsApp:</b> 01307-998875</p><p><b>ইমেইল:</b> roxyrakib26@gmail.com</p><p><b>সাপোর্ট:</b> সাইটের যেকোনো পেজে “Main Admin-কে WhatsApp করুন” বাটনে চাপ দিন।</p><p>অর্ডার, রিটার্ন, রিফান্ড বা তথ্য মুছতে চাইলে এই নম্বরে WhatsApp করুন। সাধারণত একই দিনে উত্তর দেওয়া হয়।</p>'},
-      terms:{t:'শর্তাবলী (Terms & Conditions)',h:'<h3>১. সাধারণ</h3><p>এই সাইট ব্যবহার / অর্ডার / আবেদন করলে এই শর্তাবলীতে সম্মত বলে ধরা হবে।</p><h3>২. অর্ডার</h3><p>সঠিক নাম, ১১ ডিজিটের মোবাইল নম্বর ও ডেলিভারি ঠিকানা দিতে হবে। ভুল তথ্যে অর্ডার বাতিল হতে পারে।</p><h3>৩. দাম ও পেমেন্ট</h3><p>দাম দোকানদার নির্ধারণ করেন। পেমেন্ট: ক্যাশ অন ডেলিভারি, বিকাশ, নগদ। অগ্রিম পেমেন্টের ক্ষেত্রে TrxID সংরক্ষণ করুন।</p><h3>৪. নিষিদ্ধ পণ্য</h3><p>বাংলাদেশের আইনে নিষিদ্ধ, ভেজাল, নকল বা ক্ষতিকর কোনো পণ্য বিক্রি করা যাবে না।</p><h3>৫. দায়</h3><p>পণ্যের গুণগত মানের প্রাথমিক দায় সংশ্লিষ্ট দোকানের। সমস্যা হলে Smart Bazar মধ্যস্থতা করবে।</p><p>দোকানের অনুমোদন / Gate / Block করার অধিকার Main Admin-এর।</p>'},
-      return:{t:'রিটার্ন / রিফান্ড পলিসি',h:'<h3>১. কখন রিটার্ন হবে</h3><p>ভুল পণ্য, ক্ষতিগ্রস্ত / নষ্ট পণ্য, বা ছবির সাথে একদম না মিললে ডেলিভারির <b>২৪ ঘণ্টার মধ্যে</b> প্রমাণসহ (ছবি/ভিডিও) WhatsApp-এ জানাতে হবে।</p><h3>২. কীভাবে হবে</h3><p>যাচাই সাপেক্ষে রিটার্ন / রিপ্লেসমেন্ট / পুনরায় পাঠানো হবে। ডেলিভারি শুরু হওয়ার আগে বাতিল করলে পুরো টাকা ফেরত পাবেন।</p><h3>৩. রিফান্ড</h3><p>রিফান্ড একই মাধ্যমে (বিকাশ / নগদ / ক্যাশ) <b>১-৩ কর্মদিবসের</b> মধ্যে দেওয়া হবে।</p><h3>৪. রিটার্ন হবে না</h3><p>ক্রেতার ভুলে ভাঙা, ব্যবহার করা, বা ২৪ ঘণ্টা পার হয়ে যাওয়া অভিযোগে রিটার্ন প্রযোজ্য নাও হতে পারে।</p>'},
-      seller:{t:'বিক্রেতাদের জন্য নিয়ম',h:'<h3>১. কে বিক্রেতা হতে পারবে</h3><p>বৈধ দোকান / ব্যবসা আছে এমন যে কেউ আবেদন করতে পারবে। Main Admin-এর অনুমোদনের পরেই দোকান চালু হবে।</p><h3>২. পণ্যের নিয়ম</h3><p>সঠিক নাম, দাম, ছবি ও মজুদ দিতে হবে। ভেজাল, নকল, মেয়াদোত্তীর্ণ বা নিষিদ্ধ পণ্য দিলে দোকান সাথে সাথে বন্ধ হবে।</p><h3>৩. অর্ডার ও ডেলিভারি</h3><p>অর্ডার সময়মতো কনফার্ম ও ডেলিভারি করতে হবে। বারবার দেরি / বাতিল করলে দোকান সাময়িক বন্ধ হতে পারে।</p><h3>৪. অভিযোগ</h3><p>ক্রেতার অভিযোগ এলে বিক্রেতাকে জবাব দিতে হবে। সমাধান না হলে Main Admin চূড়ান্ত সিদ্ধান্ত নিবেন।</p>'}
+      terms:{t:'শর্তাবলী (Terms & Conditions) — সম্পূর্ণ নীতিমালার সংক্ষেপ',h:'<h3>১. সাধারণ</h3><p>সাইট ব্যবহার / অর্ডার / লগইন / আবেদন করলে সম্পূর্ণ নীতিমালায় (প্রাইভেসি পলিসি পপআপে) সম্মত বলে ধরা হবে। কোথাও অমিল থাকলে সম্পূর্ণ নীতিমালাই চূড়ান্ত।</p><h3>২. ক্রেতা</h3><p>সঠিক নাম, ১১ ডিজিটের মোবাইল (০১৩–০১৯) ও ঠিকানা দিতে হবে। ভুল তথ্যে অর্ডার বাতিল হতে পারে। Order ID সংরক্ষণ করুন।</p><h3>৩. দাম ও পেমেন্ট</h3><p>দাম দোকানদার নির্ধারণ করেন। পেমেন্ট: ক্যাশ অন ডেলিভারি, বিকাশ, নগদ, রকেট। অগ্রিম পেমেন্টে TrxID সংরক্ষণ করুন।</p><h3>৪. ডেলিভারি</h3><p>একই জেলায় ১–২ কর্মদিবস, অন্য জেলায় ৩–৫ কর্মদিবস। বিলে দেখানো ডেলিভারি চার্জই চূড়ান্ত।</p><h3>৫. নিষিদ্ধ পণ্য</h3><p>আইনে নিষিদ্ধ, ভেজাল, নকল, মেয়াদোত্তীর্ণ, অশ্লীল বা ক্ষতিকর পণ্য সম্পূর্ণ নিষিদ্ধ — সরাসরি Block।</p><h3>৬. দায় ও মধ্যস্থতা</h3><p>পণ্যের প্রাথমিক দায় দোকানের। বিরোধে Main Admin-এর সিদ্ধান্তই চূড়ান্ত। দোকানের অনুমোদন / Gate / Block করার অধিকার শুধু Main Admin-এর।</p>'},
+      return:{t:'রিটার্ন / রিফান্ড পলিসি — সব জায়গায় একই নিয়ম',h:'<h3>১. কখন রিটার্ন হবে</h3><p>ভুল পণ্য, ক্ষতিগ্রস্ত / নষ্ট পণ্য, বা ছবির সাথে একদম না মিললে ডেলিভারির <b>২৪ ঘণ্টার মধ্যে</b> প্রমাণসহ (ছবি/ভিডিও) WhatsApp-এ জানাতে হবে।</p><h3>২. কীভাবে হবে</h3><p>যাচাই সাপেক্ষে রিপ্লেসমেন্ট / পুনরায় পাঠানো হবে, অথবা অনুমোদনের পর <b>১–৩ কর্মদিবসের মধ্যে একই মাধ্যমে (বিকাশ / নগদ / ক্যাশ) রিফান্ড</b> দেওয়া হবে।</p><h3>৩. অর্ডার বাতিল</h3><p>ডেলিভারি শুরু হওয়ার আগে বাতিল করলে পুরো টাকা ফেরত। শুরু হয়ে গেলে ডেলিভারি চার্জ কাটা যেতে পারে।</p><h3>৪. রিটার্ন হবে না</h3><p>ক্রেতার ভুলে ভাঙা, ব্যবহার করা, বা ২৪ ঘণ্টা পার হয়ে যাওয়া অভিযোগে রিটার্ন প্রযোজ্য নাও হতে পারে।</p><h3>৫. রিফান্ড না দিলে</h3><p>বিক্রেতা রিফান্ড দিতে অস্বীকৃতি জানালে তার দোকান স্থায়ীভাবে Block করা হবে।</p>'},
+      seller:{t:'বিক্রেতাদের জন্য নিয়ম — সম্পূর্ণ',h:'<h3>১. কে বিক্রেতা হতে পারবে</h3><p>বৈধ দোকান / ব্যবসা আছে এমন যে কেউ আবেদন করতে পারবে। আবেদনে সত্য তথ্য দিতে হবে: দোকানের নাম, মালিকের নাম, মোবাইল, WhatsApp, পেমেন্ট নম্বর, ঠিকানা ও ব্যবসার ধরন (৩১টি ক্যাটাগরি থেকে)।</p><h3>২. অনুমোদন</h3><p>আবেদন জমা দিলে Firebase-এ অ্যাকাউন্ট তৈরি হয়, তবে দোকান চালু হবে <b>Main Admin-এর অনুমোদনের পরেই</b>। অনুমোদনের আগে লগইন করে পণ্য যোগ করা যাবে না।</p><h3>৩. পণ্যের নিয়ম</h3><p>সঠিক নাম, দাম, ছবি ও মজুদ দিতে হবে। ভেজাল, নকল, মেয়াদোত্তীর্ণ বা নিষিদ্ধ পণ্য দিলে দোকান সাথে সাথে বন্ধ হবে।</p><h3>৪. অর্ডার ও ডেলিভারি</h3><p>অর্ডার সময়মতো কনফার্ম ও ডেলিভারি করতে হবে। বারবার দেরি / বাতিল করলে দোকান সাময়িক বন্ধ (Gate) হতে পারে।</p><h3>৫. পেমেন্ট ও রিফান্ড</h3><p>বিক্রেতা নিজের বিকাশ / নগদ / রকেট নম্বরে পেমেন্ট নেয়। রিটার্ন প্রমাণিত হলে ১–৩ কর্মদিবসে রিফান্ড দিতে হবে — না দিলে স্থায়ী Block।</p><h3>৬. অভিযোগ</h3><p>ক্রেতার অভিযোগ এলে বিক্রেতাকে জবাব দিতে হবে। সমাধান না হলে Main Admin চূড়ান্ত সিদ্ধান্ত নিবেন।</p>'}
+    
     };
     function openLegal(k){if(k==='privacy'){var m=document.getElementById('sbPolicyModal');if(m)m.classList.add('show');return;}var d=DATA[k];if(!d)return;document.getElementById('sbLegalTitle').textContent=d.t;document.getElementById('sbLegalBody').innerHTML=d.h;document.getElementById('sbLegalModal').classList.add('show');}
     function closeLegal(){document.getElementById('sbLegalModal').classList.remove('show');}
@@ -5981,6 +6013,39 @@ var token = await messaging.getToken({ vapidKey: window.SB_VAPID_PUBLIC_KEY });
   try{ if(typeof firebase!=='undefined' && firebase.messaging){ var messaging = firebase.messaging(); messaging.onMessage(function(payload){ var n = (payload && payload.notification) || {}; window.SB.pushNotif({ id:'fcm_'+Date.now(), to:['all'], title: n.title || 'Smart Bazar 🔔', body: n.body || 'নতুন আপডেট এসেছে' }); }); } }catch(e){ console.warn('FCM onMessage failed', e); }
 })();
 </script>
+
+  <!-- SB FIX PACK: auth button + all popups safety net (added, existing code untouched) -->
+  <script>
+  (function(){
+    function openLogin(){ try{ location.hash = "#dashboard"; }catch(e){} var el=document.getElementById("dashLock"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+    document.addEventListener("click", function(e){
+      var b = e.target.closest && e.target.closest("[data-sb-auth-btn]");
+      if(b){ e.preventDefault(); openLogin(); }
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key !== "Escape") return;
+      ["sbAdminModal","sbOfferModal","sbWishModal","sbInvoiceModal","sbLegalModal","sbPolicyModal"].forEach(function(id){
+        var m=document.getElementById(id); if(m) m.classList.remove("show");
+      });
+      var p=document.getElementById("sbNotifPanel"); if(p) p.classList.remove("show");
+    });
+    var pm=document.getElementById("sbPolicyModal");
+    if(pm) pm.addEventListener("click", function(e){ if(e.target===pm) pm.classList.remove("show"); });
+    function syncAuthLabel(){
+      var sess=null; try{ sess=JSON.parse(localStorage.getItem("sb_session")||"null"); }catch(e){}
+      document.querySelectorAll("[data-sb-auth-btn]").forEach(function(b){
+        if(sess && sess.email){ b.textContent="👤 "+String(sess.email).split("@")[0]+" | লগআউট"; }
+        else b.textContent="🔑 লগইন";
+      });
+    }
+    syncAuthLabel(); window.addEventListener("storage", syncAuthLabel); setInterval(syncAuthLabel, 5000);
+    function ensureSelects(){
+      var biz=document.getElementById("bizTypeSelect");
+      if(biz && biz.options.length<=1 && typeof populateCategorySelect==="function"){ try{ populateCategorySelect(); }catch(e){} }
+    }
+    document.addEventListener("DOMContentLoaded", function(){ ensureSelects(); setTimeout(ensureSelects, 800); });
+  })();
+  </script>
 </body>
 
 </html>
