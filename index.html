@@ -1683,7 +1683,7 @@ table{border-radius:14px;overflow:hidden}
 
         <div class="admin-master-bar" id="adminMasterBar">
           <h3 id="adminMasterTitle">🛡️ Main Admin Control Center (সম্পূর্ণ নিয়ন্ত্রণ)</h3>
-          <p id="adminMasterDesc">আপনি Main Admin হিসেবে লগইন করেছেন। নিচ থেকে ব্যবসায়ী অনুমোদন, ক্যাটাগরি তৈরি/সংশোধন/ডিলিট, ঘোষণা আপডেট, পারফরম্যান্স ও সকল অর্ডার নিয়ন্ত্রণ করুন।</p>
+          <p id="adminMasterDesc">আপনি Main Admin হিসেবে লগইন করেছেন। নিচ থেকে নিষিদ্ধ পণ্যের রিপোর্ট দেখুন, ক্যাটাগরি তৈরি/সংশোধন/ডিলিট, ঘোষণা আপডেট, পারফরম্যান্স ও সকল অর্ডার নিয়ন্ত্রণ করুন।</p>
         </div>
 
         <div id="dashStatus"></div>
@@ -1994,7 +1994,7 @@ table{border-radius:14px;overflow:hidden}
             <input type="password" name="password" id="bizPassInput" minlength="6" autocomplete="new-password" required>
             <button type="button" class="eye-toggle-btn" data-toggle-target="bizPassInput" title="পাসওয়ার্ড দেখুন / লুকান" aria-label="Toggle Password Visibility">👁️</button>
           </div>
-          <p class="hint" id="bizPassHint">অনুমোদনের পর এই ইমেইল ও পাসওয়ার্ড দিয়ে নিজের ড্যাশবোর্ডে ঢুকবেন।</p>
+          <p class="hint" id="bizPassHint">আবেদন জমা দিলেই এই ইমেইল ও পাসওয়ার্ড দিয়ে নিজের ড্যাশবোর্ডে ঢুকতে পারবেন।</p>
 
           <label class="sb-privacy-consent"><input type="checkbox" id="sbPrivacyBiz" required><span>আমি প্রাইভেসি পলিসি পড়েছি ও সম্মত। টিক না দিলে আবেদন জমা হবে না।</span></label>
           <button type="submit" class="submit-btn" id="businessBtn">আবেদন জমা দিন</button>
@@ -2004,7 +2004,7 @@ table{border-radius:14px;overflow:hidden}
 
         <div class="notice" id="bizNotice">
           <strong>গুরুত্বপূর্ণ নোটিশ :</strong>
-          আবেদন জমা দেওয়ার পর Main Admin-এর অনুমোদন প্রয়োজন হবে। অনুমোদনের পর আপনার নিজস্ব দোকান ও আলাদা অর্ডার প্যানেল চালু হবে।
+          আবেদন করতে আগে লগইন থাকতে হবে — লগইন করা যেকোনো ব্যবহারকারী আবেদন করতে পারবে। Main Admin সাধারণত <b>১২–২৪ ঘণ্টার</b> মধ্যে তথ্য যাচাই করে অনুমোদন দিবেন। অনুমোদন পেলে তবেই ড্যাশবোর্ড, পণ্য যোগ ও নিজের পণ্যের অর্ডার চালু হবে।
         </div>
       </section>
 
@@ -2165,7 +2165,7 @@ var I18N = {
     newVendorLink: "নতুন ব্যবসায়ী? আবেদন করুন",
     logoutBtn: "বের হোন",
     adminMasterTitle: "🛡️ Main Admin Control Center (সম্পূর্ণ নিয়ন্ত্রণ)",
-    adminMasterDesc: "আপনি Main Admin হিসেবে লগইন করেছেন। নিচ থেকে ব্যবসায়ী অনুমোদন, ক্যাটাগরি তৈরি/সংশোধন/ডিলিট, ঘোষণা আপডেট, পারফরম্যান্স ও সকল অর্ডার নিয়ন্ত্রণ করুন।",
+    adminMasterDesc: "আপনি Main Admin হিসেবে লগইন করেছেন। নিচ থেকে নিষিদ্ধ পণ্যের রিপোর্ট দেখুন, ক্যাটাগরি তৈরি/সংশোধন/ডিলিট, ঘোষণা আপডেট, পারফরম্যান্স ও সকল অর্ডার নিয়ন্ত্রণ করুন।",
     adminCatTitle: "🗂️ Main Admin ক্যাটাগরি কন্ট্রোল (তৈরি, সংশোধন ও ডিলিট)",
     adminCatDesc: "বাংলাদেশের সব ধরনের দোকানের ক্যাটাগরি ফিক্সড করে বসানো আছে। এখান থেকে যোগ / বদল / ডিলিট করা যাবে না।",
     newCatBnLabel: "নতুন ক্যাটাগরির নাম (বাংলা) *",
@@ -4005,8 +4005,19 @@ document.getElementById("orderForm").addEventListener("submit", async function (
       });
     });
 
+    // SB RULES FIX: অর্ডার কার — এই ৪টা ফিল্ড ছাড়া Firestore Rules অর্ডার দেখতে দিবে না
+    var _sbBuyerUid = "";
+    try {
+      if (window.SB && window.SB._currentFirebaseUser && window.SB._currentFirebaseUser.uid) _sbBuyerUid = window.SB._currentFirebaseUser.uid;
+      else { var _sbSess = JSON.parse(localStorage.getItem('sb_session') || 'null'); if (_sbSess && _sbSess.uid) _sbBuyerUid = _sbSess.uid; }
+    } catch (e) {}
+    var _sbVendorUids = Object.keys(groupedByVendor);
     var orderPayload = {
       orderCode: orderCode,
+      buyerUid: _sbBuyerUid,
+      sellerUid: _sbVendorUids.length ? _sbVendorUids[0] : "admin",
+      riderUid: null,
+      vendorUids: _sbVendorUids,
       customerName: customerName,
       customerPhone: cleanPhone,
       customerAddress: customerAddress,
@@ -4284,7 +4295,7 @@ document.getElementById("businessForm").addEventListener("submit", async functio
     msgBox.style.display = "block";
     msgBox.style.background = "#ecfdf5";
     msgBox.style.color = "#065f46";
-    msgBox.textContent = isEn ? "✅ Application submitted! You can login after Main Admin approval." : "✅ আপনার আবেদন সফলভাবে জমা হয়েছে! Main Admin অনুমোদন করলে আপনি লগইন করে পণ্য যোগ করতে পারবেন।";
+    msgBox.textContent = isEn ? "✅ Application submitted! You can login after Main Admin approval." : "✅ আপনার আবেদন সফলভাবে জমা হয়েছে! Main Admin সাধারণত ১২–২৪ ঘণ্টার মধ্যে তথ্য যাচাই করে অনুমোদন দিবেন। অনুমোদন পেলে তবেই ড্যাশবোর্ডে পণ্য যোগ করতে পারবেন।";
   } catch (err) {
     console.error("Business app error:", err);
     msgBox.style.display = "block";
@@ -4703,6 +4714,45 @@ var renderDashboardOrders = null;
     };
   }
 
+
+  // SB APPROVAL GATE: Main Admin ১২-২৪ ঘণ্টার মধ্যে যাচাই করে অনুমোদন দিলে তবেই ড্যাশবোর্ড চালু হবে।
+  // অনুমোদনের আগে: পণ্য যোগ + নিজের পণ্যের অর্ডার + দোকান সেটিংস — সব লক। ক্রেতা হিসেবে কেনাকাটা খোলা থাকবে।
+  function applyVendorApprovalGate(session){
+    window.SB._vendorApproved = false;
+    var notice = document.getElementById("sbVendorPendingNotice");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "sbVendorPendingNotice";
+      notice.style.cssText = "display:none;margin:10px 0;padding:12px;border:1px solid #f59e0b;background:#fffbeb;border-radius:10px;font-size:.92rem;line-height:1.6";
+      var ub = document.querySelector("#dashBody .userbar");
+      if (ub && ub.parentNode) ub.parentNode.insertBefore(notice, ub.nextSibling);
+    }
+    function lockVendor(msg){
+      window.SB._vendorApproved = false;
+      notice.style.display = "block";
+      notice.innerHTML = msg;
+      var pb = document.getElementById("productBox"); if (pb) pb.style.display = "none";
+      var ob = document.getElementById("ordersBox"); if (ob) ob.style.display = "none";
+      var wb = document.getElementById("vendorWaBox"); if (wb) wb.style.display = "none";
+    }
+    function unlockVendor(){
+      window.SB._vendorApproved = true;
+      notice.style.display = "none";
+      var pb = document.getElementById("productBox"); if (pb) pb.style.display = "block";
+      var ob = document.getElementById("ordersBox"); if (ob) ob.style.display = "block";
+      var wb = document.getElementById("vendorWaBox"); if (wb) wb.style.display = "block";
+    }
+    try{
+      var fb = window.SB && window.SB._firebase;
+      var dbRef = (fb && fb.db) ? fb.db : (typeof firebase !== "undefined" ? firebase.firestore() : null);
+      if (!dbRef || !session || !session.uid) { lockVendor("⏳ <b>আবেদন যাচাই চলছে।</b> Main Admin সাধারণত <b>১২–২৪ ঘণ্টার</b> মধ্যে তথ্য যাচাই করে অনুমোদন দিবেন। অনুমোদন পেলে তবেই ড্যাশবোর্ড, পণ্য যোগ ও নিজের পণ্যের অর্ডার চালু হবে।"); return; }
+      dbRef.collection("vendorApplications").doc(session.uid).get().then(function(doc){
+        if (doc && doc.exists && doc.data() && doc.data().status === "approved") { unlockVendor(); }
+        else if (doc && doc.exists) { lockVendor("⏳ <b>আপনার আবেদন যাচাই চলছে।</b> Main Admin সাধারণত <b>১২–২৪ ঘণ্টার</b> মধ্যে তথ্য যাচাই করে অনুমোদন দিবেন। অনুমোদন পেলে তবেই ড্যাশবোর্ডে পণ্য যোগ, নিজের পণ্যের অর্ডার দেখা ও প্রয়োজনীয় সবকিছু করতে পারবেন।"); }
+        else { lockVendor("📝 <b>আপনি এখনো ব্যবসায়ী আবেদন করেননি।</b> ব্যবসায়ী হতে চাইলে <a href='#business'><b>আবেদন ফরম</b></a> পূরণ করুন। Main Admin সাধারণত <b>১২–২৪ ঘণ্টার</b> মধ্যে যাচাই করে অনুমোদন দিবেন।"); }
+      }).catch(function(){ lockVendor("⏳ <b>আবেদন যাচাই চলছে।</b> Main Admin সাধারণত <b>১২–২৪ ঘণ্টার</b> মধ্যে তথ্য যাচাই করে অনুমোদন দিবেন।"); });
+    }catch(e){ lockVendor("⏳ <b>আবেদন যাচাই চলছে।</b> Main Admin সাধারণত <b>১২–২৪ ঘণ্টার</b> মধ্যে তথ্য যাচাই করে অনুমোদন দিবেন।"); }
+  }
   function enterDashboard(session) {
     currentSession = session;
     dashLock.style.display = "none";
@@ -4721,6 +4771,8 @@ var renderDashboardOrders = null;
     document.getElementById("vendorWaBox").style.display = !isAdmin ? "block" : "none";
     document.getElementById("ordersBox").style.display = "block";
     document.getElementById("productBox").style.display = "block";
+    // SB APPROVAL GATE: ব্যবসায়ীর ড্যাশবোর্ড শুধু অনুমোদনের পর খুলবে
+    if (!isAdmin) { applyVendorApprovalGate(session); }
 
     if (isAdmin) {
       renderAdminCategoryManager();
@@ -5032,8 +5084,15 @@ showPage();
       try{ await db.collection("securityAlerts").add(Object.assign({}, a, {createdAt: firebase.firestore.FieldValue.serverTimestamp()})); }catch(e){ console.warn(e); }
     };
     window.SB.submitVendorApplication = async function(appData, password){
-      // Create auth account + user doc (vendor pending). If email exists, just save application.
+      // SB APPROVAL FLOW: আবেদন শুধু লগইন করা ব্যবহারকারী করতে পারবে।
+      // লগইন থাকলে নতুন অ্যাকাউন্ট বানানো হবে না — নিজের UID-তেই আবেদন জমা হবে, status "pending"।
       try{
+        var _me = null; try{ _me = auth.currentUser; }catch(e){}
+        if (_me) {
+          await db.collection("vendorApplications").doc(_me.uid).set(Object.assign({}, appData, {uid:_me.uid, email:_me.email, status:"pending", createdAt: firebase.firestore.FieldValue.serverTimestamp()}));
+          try{ await db.collection("users").doc(_me.uid).set({role:"vendor", status:"pending", email:_me.email}, {merge:true}); }catch(e2){}
+          return;
+        }
         var cred = await auth.createUserWithEmailAndPassword(appData.email, password);
         await db.collection("users").doc(cred.user.uid).set(Object.assign({}, appData, {role:"vendor", status:"pending", createdAt: firebase.firestore.FieldValue.serverTimestamp()}));
         await db.collection("vendorApplications").doc(cred.user.uid).set(Object.assign({}, appData, {uid:cred.user.uid, status:"pending", createdAt: firebase.firestore.FieldValue.serverTimestamp()}));
@@ -5079,8 +5138,21 @@ showPage();
     window.SB.saveVendorOrders = async function(orderPayload){
       await db.collection("orders").add(Object.assign({}, orderPayload, {createdAt: firebase.firestore.FieldValue.serverTimestamp()}));
     };
+    // SB RULES FIX: খোলা কুয়েরি কঠিন রুলসে ফেল হয় — ক্রেতা শুধু নিজের অর্ডারই চাইবে।
+    // orderBy বাদ দিয়ে client-side sort, নাহলে Firestore composite index চাইবে।
+    window.SB.fetchVendorOrders = async function(){
+      try{
+        var vu = null; try{ vu = auth.currentUser; }catch(e){}
+        if(!vu) return [];
+        var snap = await db.collection("orders").where("vendorUids","array-contains",vu.uid).limit(50).get();
+        var list = []; snap.forEach(function(d){ var o=d.data(); o.id=d.id; list.push(o); });
+        return list;
+      }catch(e){ console.warn("fetchVendorOrders failed", e && e.code); return []; }
+    };
     window.SB.firestoreFetchOrders = async function(query, isPhone){
-      var snap = await db.collection("orders").orderBy("createdAt","desc").limit(20).get();
+      var _oq = db.collection("orders");
+      try{ var _u = auth.currentUser; if(_u) _oq = _oq.where("buyerUid","==",_u.uid); }catch(e){}
+      var snap = await _oq.limit(20).get();
       var list = [];
       snap.forEach(function(d){ var o=d.data(); o.id=d.id; list.push(o); });
       // Filter client-side by phone/code if needed - main script handles display via loadCustomerOrders override below
@@ -5090,7 +5162,9 @@ showPage();
       var q = String(rawQuery||"").trim();
       // Re-use existing UI: try firestore, then fallback to local
       try{
-        var snap = await db.collection("orders").orderBy("createdAt","desc").limit(50).get();
+        var _oq2 = db.collection("orders");
+        try{ var _u2 = auth.currentUser; if(_u2) _oq2 = _oq2.where("buyerUid","==",_u2.uid); }catch(e){}
+        var snap = await _oq2.limit(50).get();
         var all=[];
         snap.forEach(function(d){ var o=d.data(); o.id=d.id; all.push(o); });
         var box = document.getElementById("myOrdersList") || document.getElementById("orderTrackResult");
@@ -5483,7 +5557,7 @@ showPage();
       <h2 id="sbPolicyTitle">Smart Bazar — সম্পূর্ণ নীতিমালা (প্রাইভেসি পলিসি ও শর্তাবলী)</h2>
       <p><small>সর্বশেষ আপডেট: ৬ ডিসেম্বর ২০২৬ · কার্যকর: প্রকাশের দিন থেকে · এই নীতিমালাই ফুটারের প্রাইভেসি পলিসি, শর্তাবলী, রিটার্ন/রিফান্ড ও বিক্রেতার নিয়ম — সব কিছুর মূল দলিল। কোথাও অমিল থাকলে এই নীতিমালাই চূড়ান্ত বলে ধরা হবে।</small></p>
       <h3>১. Smart Bazar কী, কার দায়িত্ব কী</h3>
-      <p>Smart Bazar (চান্দনা, গাজীপুর) একটি স্থানীয় অনলাইন মার্কেটপ্লেস। আমরা নিজেরা সব পণ্যের বিক্রেতা নই — আমরা ক্রেতা ও Main Admin-এর অনুমোদিত দোকানদারদের সংযুক্ত করি। পণ্যের গুণগত মান, সঠিক দাম, ছবি, মেয়াদ ও মজুদের প্রাথমিক দায় সংশ্লিষ্ট দোকানের। অর্ডার, ডেলিভারি ও বিরোধে Smart Bazar মধ্যস্থতা করে।</p>
+      <p>Smart Bazar (চান্দনা, গাজীপুর) একটি স্থানীয় অনলাইন মার্কেটপ্লেস। আমরা নিজেরা সব পণ্যের বিক্রেতা নই — আমরা ক্রেতা ও নিবন্ধিত দোকানদারদের সংযুক্ত করি। পণ্যের গুণগত মান, সঠিক দাম, ছবি, মেয়াদ ও মজুদের প্রাথমিক দায় সংশ্লিষ্ট দোকানের। অর্ডার, ডেলিভারি ও বিরোধে Smart Bazar মধ্যস্থতা করে।</p>
       <h3>২. এই নীতিমালা কখন মানা হলো বলে ধরা হবে</h3>
       <p>সাইট ব্যবহার, অর্ডার, লগইন বা ব্যবসায়ী আবেদন করলেই এই নীতিমালায় সম্মত বলে ধরা হবে। নীতিমালা বদলালে নতুন সংস্করণ প্রকাশের দিন থেকে কার্যকর হবে, পুরোনো অর্ডারে পুরোনো নীতিমালাই প্রযোজ্য হবে।</p>
       <h3>৩. ক্রেতার নিয়ম</h3>
@@ -5497,7 +5571,7 @@ showPage();
       <h3>৭. রিটার্ন / রিফান্ড (সব জায়গায় একই নিয়ম)</h3>
       <p>ভুল পণ্য, ক্ষতিগ্রস্ত / নষ্ট পণ্য, বা ছবির সাথে একদম না মিললে ডেলিভারি পাওয়ার <b>২৪ ঘণ্টার মধ্যে</b> প্রমাণসহ (ছবি/ভিডিও) WhatsApp সাপোর্টে জানাতে হবে। যাচাই সাপেক্ষে রিপ্লেসমেন্ট / পুনরায় পাঠানো হবে, অথবা অনুমোদনের পর <b>১–৩ কর্মদিবসের মধ্যে একই মাধ্যমে (বিকাশ / নগদ / ক্যাশ) রিফান্ড</b> দেওয়া হবে। ক্রেতার ভুলে ভাঙা, ব্যবহার করা, বা ২৪ ঘণ্টা পার হয়ে যাওয়া অভিযোগে রিটার্ন প্রযোজ্য নাও হতে পারে। রিফান্ড না দিলে বিক্রেতার দোকান স্থায়ীভাবে Block করা হবে।</p>
       <h3>৮. বিক্রেতার নিয়ম (সংক্ষেপ — বিস্তারিত ফুটারের “বিক্রেতার নিয়ম”-এ)</h3>
-      <p>আবেদনে সত্য তথ্য দিতে হবে: দোকানের নাম, মালিকের নাম, মোবাইল, WhatsApp, পেমেন্ট নম্বর, ঠিকানা ও ব্যবসার ধরন (৩১টি ক্যাটাগরি থেকে)। আবেদন জমা দিলে Firebase-এ অ্যাকাউন্ট তৈরি হয়, তবে দোকান চালু হবে <b>Main Admin-এর অনুমোদনের পরেই</b>। অনুমোদনের আগে লগইন করে পণ্য যোগ করা যাবে না। সঠিক নাম, দাম, ছবি ও মজুদ দিতে হবে। ভেজাল, নকল, মেয়াদোত্তীর্ণ বা আইনে নিষিদ্ধ পণ্য দিলে দোকান সাথে সাথে বন্ধ হবে। অর্ডার সময়মতো কনফার্ম ও ডেলিভারি করতে হবে; বারবার দেরি / বাতিল করলে দোকান সাময়িক বন্ধ (Gate) হতে পারে।</p>
+      <p>আবেদনে সত্য তথ্য দিতে হবে: দোকানের নাম, মালিকের নাম, মোবাইল, WhatsApp, পেমেন্ট নম্বর, ঠিকানা ও ব্যবসার ধরন (৩১টি ক্যাটাগরি থেকে)। আবেদন শুধু লগইন করা ব্যবহারকারী করতে পারবে। Main Admin সাধারণত <b>১২–২৪ ঘণ্টার</b> মধ্যে তথ্য যাচাই করে অনুমোদন দিবেন — অনুমোদন পেলে তবেই ব্যবসায়ী তার ড্যাশবোর্ডে পণ্য যোগ, নিজের পণ্যের অর্ডার দেখা ও প্রয়োজনীয় সবকিছু করতে পারবে। সঠিক নাম, দাম, ছবি ও মজুদ দিতে হবে। ভেজাল, নকল, মেয়াদোত্তীর্ণ বা আইনে নিষিদ্ধ পণ্য দিলে দোকান সাথে সাথে বন্ধ হবে। অর্ডার সময়মতো কনফার্ম ও ডেলিভারি করতে হবে; বারবার দেরি / বাতিল করলে দোকান সাময়িক বন্ধ (Gate) হতে পারে।</p>
       <h3>৯. নিষিদ্ধ পণ্য ও আচরণ — সরাসরি Block</h3>
       <p>বাংলাদেশের আইনে নিষিদ্ধ, অশ্লীল, ভুয়া, চোরাই বা ক্ষতিকর কোনো পণ্য / ছবি / বার্তা সম্পূর্ণ নিষিদ্ধ। এমন চেষ্টা স্বয়ংক্রিয়ভাবে Main Admin-এর কাছে রিপোর্ট হয় এবং দোকান স্থায়ীভাবে Block হতে পারে। ভুয়া রিভিউ, ভুয়া অর্ডার, দামে কারসাজি বা ক্রেতাকে হয়রানিও একই শাস্তির আওতায়।</p>
       <h3>১০. আমরা কী তথ্য নিই, কেন নিই, কাকে দিই</h3>
@@ -5505,7 +5579,7 @@ showPage();
       <h3>১১. পাসওয়ার্ড, লগইন ও তথ্য সুরক্ষা</h3>
       <p>লগইন Firebase Auth (ইমেইল + পাসওয়ার্ড) দিয়ে। পাসওয়ার্ড কমপক্ষে ৬ অক্ষর হতে হবে। পাসওয়ার্ড ভুলে গেলে “পাসওয়ার্ড ভুলে গেছেন?” লিংকে ইমেইল দিলে রিসেট লিংক যাবে। “মনে রাখুন”-এ টিক দিলে লগইন তথ্য আপনার ফোনেই সেভ থাকবে, টিক না দিলে ট্যাব বন্ধ করলে লগআউট হয়ে যাবে। আপনার পাসওয়ার্ড কেউ দেখতে পারে না — Main Admin-ও না। তথ্য সংশোধন / মুছে ফেলতে ইমেইল বা WhatsApp-এ জানান।</p>
       <h3>১২. অভিযোগ, মধ্যস্থতা ও যোগাযোগ</h3>
-      <p>অভিযোগ এলে Main Admin উভয় পক্ষের বক্তব্য শুনে চূড়ান্ত সিদ্ধান্ত নেবেন — এই সিদ্ধান্তই চূড়ান্ত। দোকানের অনুমোদন / Gate (সাময়িক বন্ধ) / Block (স্থায়ী বন্ধ) করার অধিকার শুধু Main Admin-এর।<br><strong>প্রতিষ্ঠান:</strong> Smart Bazar — চান্দনা, গাজীপুর<br><strong>অভিযোগ নিষ্পত্তি কর্মকর্তা:</strong> Main Admin টিম<br><strong>মোবাইল ও WhatsApp:</strong> 01307-998875<br><strong>ইমেইল:</strong> roxyrakib26@gmail.com</p>
+      <p>ক্রেতা ও বিক্রেতা নিজেরাই কেনাবেচা সম্পূর্ণ করবেন — দাম, ডেলিভারি, রিটার্ন/রিফান্ড নিজেরাই মিটিয়ে নিবেন। বাংলাদেশে নিষিদ্ধ কোনো পণ্য কেনাবেচা করতে গেলে স্বয়ংক্রিয়ভাবে Main Admin-এর কাছে রিপোর্ট যাবে, তখনই শুধু Main Admin হস্তক্ষেপ করবেন — Gate (সাময়িক বন্ধ) / Block (স্থায়ী বন্ধ) করার অধিকার শুধু Main Admin-এর। <b>এক দোকানদার অন্য দোকানের অর্ডার দেখতে পারবে না</b> — প্রতিটি দোকানদার শুধু নিজের দোকানের অর্ডার দেখবে, ক্রেতা শুধু নিজের অর্ডার দেখবে।<br><strong>প্রতিষ্ঠান:</strong> Smart Bazar — চান্দনা, গাজীপুর<br><strong>অভিযোগ নিষ্পত্তি কর্মকর্তা:</strong> Main Admin টিম<br><strong>মোবাইল ও WhatsApp:</strong> 01307-998875<br><strong>ইমেইল:</strong> roxyrakib26@gmail.com</p>
       <p><button type="button" class="sb-wa-btn sbPolicyWaBtn" style="border:none;cursor:pointer;background:#25D366;color:#fff;border-radius:999px;padding:9px 16px;font-weight:700">💬 Main Admin-কে WhatsApp করুন</button></p>
       <p><b>এই নীতিমালা পড়ে অর্ডার / লগইন / আবেদন করলে ধরে নেওয়া হবে আপনি সম্মত।</b></p></div>
   </div>
@@ -5817,11 +5891,11 @@ showPage();
   <script>
   (function(){
     var DATA={
-      about:{t:'আমাদের সম্পর্কে — Smart Bazar',h:'<p>Smart Bazar একটি স্থানীয় অনলাইন মার্কেটপ্লেস। চান্দনা, গাজীপুর থেকে পরিচালিত এই প্ল্যাটফর্মে কাছের দোকানদাররা নিজেদের দোকান খুলে খুচরা ও পাইকারি পণ্য বিক্রি করেন, আর ক্রেতারা কাছের দোকান থেকে দ্রুত ডেলিভারিতে কেনাকাটা করেন।</p><p>আমরা নিজেরা সব পণ্যের বিক্রেতা নই — আমরা ক্রেতা ও অনুমোদিত দোকানদারদের সংযুক্ত করি। প্রতিটি দোকান Main Admin-এর অনুমোদনের পরেই চালু হয়।</p>'},
+      about:{t:'আমাদের সম্পর্কে — Smart Bazar',h:'<p>Smart Bazar একটি স্থানীয় অনলাইন মার্কেটপ্লেস। চান্দনা, গাজীপুর থেকে পরিচালিত এই প্ল্যাটফর্মে কাছের দোকানদাররা নিজেদের দোকান খুলে খুচরা ও পাইকারি পণ্য বিক্রি করেন, আর ক্রেতারা কাছের দোকান থেকে দ্রুত ডেলিভারিতে কেনাকাটা করেন।</p><p>আমরা নিজেরা সব পণ্যের বিক্রেতা নই — আমরা ক্রেতা ও নিবন্ধিত দোকানদারদের সংযুক্ত করি। আবেদন করলেই দোকান চালু হয়ে যায় — ক্রেতা ও বিক্রেতা নিজেরাই কেনাবেচা সম্পূর্ণ করেন।</p>'},
       contact:{t:'যোগাযোগ — Smart Bazar',h:'<p><b>ঠিকানা:</b> Smart Bazar, চান্দনা, গাজীপুর, বাংলাদেশ</p><p><b>মোবাইল / WhatsApp:</b> 01307-998875</p><p><b>ইমেইল:</b> roxyrakib26@gmail.com</p><p><b>সাপোর্ট:</b> সাইটের যেকোনো পেজে “Main Admin-কে WhatsApp করুন” বাটনে চাপ দিন।</p><p>অর্ডার, রিটার্ন, রিফান্ড বা তথ্য মুছতে চাইলে এই নম্বরে WhatsApp করুন। সাধারণত একই দিনে উত্তর দেওয়া হয়।</p>'},
-      terms:{t:'শর্তাবলী (Terms & Conditions) — সম্পূর্ণ নীতিমালার সংক্ষেপ',h:'<h3>১. সাধারণ</h3><p>সাইট ব্যবহার / অর্ডার / লগইন / আবেদন করলে সম্পূর্ণ নীতিমালায় (প্রাইভেসি পলিসি পপআপে) সম্মত বলে ধরা হবে। কোথাও অমিল থাকলে সম্পূর্ণ নীতিমালাই চূড়ান্ত।</p><h3>২. ক্রেতা</h3><p>সঠিক নাম, ১১ ডিজিটের মোবাইল (০১৩–০১৯) ও ঠিকানা দিতে হবে। ভুল তথ্যে অর্ডার বাতিল হতে পারে। Order ID সংরক্ষণ করুন।</p><h3>৩. দাম ও পেমেন্ট</h3><p>দাম দোকানদার নির্ধারণ করেন। পেমেন্ট: ক্যাশ অন ডেলিভারি, বিকাশ, নগদ, রকেট। অগ্রিম পেমেন্টে TrxID সংরক্ষণ করুন।</p><h3>৪. ডেলিভারি</h3><p>একই জেলায় ১–২ কর্মদিবস, অন্য জেলায় ৩–৫ কর্মদিবস। বিলে দেখানো ডেলিভারি চার্জই চূড়ান্ত।</p><h3>৫. নিষিদ্ধ পণ্য</h3><p>আইনে নিষিদ্ধ, ভেজাল, নকল, মেয়াদোত্তীর্ণ, অশ্লীল বা ক্ষতিকর পণ্য সম্পূর্ণ নিষিদ্ধ — সরাসরি Block।</p><h3>৬. দায় ও মধ্যস্থতা</h3><p>পণ্যের প্রাথমিক দায় দোকানের। বিরোধে Main Admin-এর সিদ্ধান্তই চূড়ান্ত। দোকানের অনুমোদন / Gate / Block করার অধিকার শুধু Main Admin-এর।</p>'},
+      terms:{t:'শর্তাবলী (Terms & Conditions) — সম্পূর্ণ নীতিমালার সংক্ষেপ',h:'<h3>১. সাধারণ</h3><p>সাইট ব্যবহার / অর্ডার / লগইন / আবেদন করলে সম্পূর্ণ নীতিমালায় (প্রাইভেসি পলিসি পপআপে) সম্মত বলে ধরা হবে। কোথাও অমিল থাকলে সম্পূর্ণ নীতিমালাই চূড়ান্ত।</p><h3>২. ক্রেতা</h3><p>সঠিক নাম, ১১ ডিজিটের মোবাইল (০১৩–০১৯) ও ঠিকানা দিতে হবে। ভুল তথ্যে অর্ডার বাতিল হতে পারে। Order ID সংরক্ষণ করুন।</p><h3>৩. দাম ও পেমেন্ট</h3><p>দাম দোকানদার নির্ধারণ করেন। পেমেন্ট: ক্যাশ অন ডেলিভারি, বিকাশ, নগদ, রকেট। অগ্রিম পেমেন্টে TrxID সংরক্ষণ করুন।</p><h3>৪. ডেলিভারি</h3><p>একই জেলায় ১–২ কর্মদিবস, অন্য জেলায় ৩–৫ কর্মদিবস। বিলে দেখানো ডেলিভারি চার্জই চূড়ান্ত।</p><h3>৫. নিষিদ্ধ পণ্য</h3><p>আইনে নিষিদ্ধ, ভেজাল, নকল, মেয়াদোত্তীর্ণ, অশ্লীল বা ক্ষতিকর পণ্য সম্পূর্ণ নিষিদ্ধ — সরাসরি Block।</p><h3>৬. দায় ও মধ্যস্থতা</h3><p>পণ্যের প্রাথমিক দায় দোকানের। বিরোধে Main Admin-এর সিদ্ধান্তই চূড়ান্ত। নিষিদ্ধ পণ্যের রিপোর্ট পেলে Gate / Block করার অধিকার শুধু Main Admin-এর।</p>'},
       return:{t:'রিটার্ন / রিফান্ড পলিসি — সব জায়গায় একই নিয়ম',h:'<h3>১. কখন রিটার্ন হবে</h3><p>ভুল পণ্য, ক্ষতিগ্রস্ত / নষ্ট পণ্য, বা ছবির সাথে একদম না মিললে ডেলিভারির <b>২৪ ঘণ্টার মধ্যে</b> প্রমাণসহ (ছবি/ভিডিও) WhatsApp-এ জানাতে হবে।</p><h3>২. কীভাবে হবে</h3><p>যাচাই সাপেক্ষে রিপ্লেসমেন্ট / পুনরায় পাঠানো হবে, অথবা অনুমোদনের পর <b>১–৩ কর্মদিবসের মধ্যে একই মাধ্যমে (বিকাশ / নগদ / ক্যাশ) রিফান্ড</b> দেওয়া হবে।</p><h3>৩. অর্ডার বাতিল</h3><p>ডেলিভারি শুরু হওয়ার আগে বাতিল করলে পুরো টাকা ফেরত। শুরু হয়ে গেলে ডেলিভারি চার্জ কাটা যেতে পারে।</p><h3>৪. রিটার্ন হবে না</h3><p>ক্রেতার ভুলে ভাঙা, ব্যবহার করা, বা ২৪ ঘণ্টা পার হয়ে যাওয়া অভিযোগে রিটার্ন প্রযোজ্য নাও হতে পারে।</p><h3>৫. রিফান্ড না দিলে</h3><p>বিক্রেতা রিফান্ড দিতে অস্বীকৃতি জানালে তার দোকান স্থায়ীভাবে Block করা হবে।</p>'},
-      seller:{t:'বিক্রেতাদের জন্য নিয়ম — সম্পূর্ণ',h:'<h3>১. কে বিক্রেতা হতে পারবে</h3><p>বৈধ দোকান / ব্যবসা আছে এমন যে কেউ আবেদন করতে পারবে। আবেদনে সত্য তথ্য দিতে হবে: দোকানের নাম, মালিকের নাম, মোবাইল, WhatsApp, পেমেন্ট নম্বর, ঠিকানা ও ব্যবসার ধরন (৩১টি ক্যাটাগরি থেকে)।</p><h3>২. অনুমোদন</h3><p>আবেদন জমা দিলে Firebase-এ অ্যাকাউন্ট তৈরি হয়, তবে দোকান চালু হবে <b>Main Admin-এর অনুমোদনের পরেই</b>। অনুমোদনের আগে লগইন করে পণ্য যোগ করা যাবে না।</p><h3>৩. পণ্যের নিয়ম</h3><p>সঠিক নাম, দাম, ছবি ও মজুদ দিতে হবে। ভেজাল, নকল, মেয়াদোত্তীর্ণ বা নিষিদ্ধ পণ্য দিলে দোকান সাথে সাথে বন্ধ হবে।</p><h3>৪. অর্ডার ও ডেলিভারি</h3><p>অর্ডার সময়মতো কনফার্ম ও ডেলিভারি করতে হবে। বারবার দেরি / বাতিল করলে দোকান সাময়িক বন্ধ (Gate) হতে পারে।</p><h3>৫. পেমেন্ট ও রিফান্ড</h3><p>বিক্রেতা নিজের বিকাশ / নগদ / রকেট নম্বরে পেমেন্ট নেয়। রিটার্ন প্রমাণিত হলে ১–৩ কর্মদিবসে রিফান্ড দিতে হবে — না দিলে স্থায়ী Block।</p><h3>৬. অভিযোগ</h3><p>ক্রেতার অভিযোগ এলে বিক্রেতাকে জবাব দিতে হবে। সমাধান না হলে Main Admin চূড়ান্ত সিদ্ধান্ত নিবেন।</p>'}
+      seller:{t:'বিক্রেতাদের জন্য নিয়ম — সম্পূর্ণ',h:'<h3>১. কে বিক্রেতা হতে পারবে</h3><p>বৈধ দোকান / ব্যবসা আছে এমন যে কেউ আবেদন করতে পারবে। আবেদনে সত্য তথ্য দিতে হবে: দোকানের নাম, মালিকের নাম, মোবাইল, WhatsApp, পেমেন্ট নম্বর, ঠিকানা ও ব্যবসার ধরন (৩১টি ক্যাটাগরি থেকে)।</p><h3>২. অনুমোদন</h3><p>আবেদন শুধু লগইন করা ব্যবহারকারী করতে পারবে। Main Admin সাধারণত <b>১২–২৪ ঘণ্টার</b> মধ্যে তথ্য যাচাই করে অনুমোদন দিবেন — অনুমোদন পেলে তবেই ব্যবসায়ী তার ড্যাশবোর্ডে পণ্য যোগ, নিজের পণ্যের অর্ডার দেখা ও প্রয়োজনীয় সবকিছু করতে পারবে।</p><h3>৩. পণ্যের নিয়ম</h3><p>সঠিক নাম, দাম, ছবি ও মজুদ দিতে হবে। ভেজাল, নকল, মেয়াদোত্তীর্ণ বা নিষিদ্ধ পণ্য দিলে দোকান সাথে সাথে বন্ধ হবে।</p><h3>৪. অর্ডার ও ডেলিভারি</h3><p>অর্ডার সময়মতো কনফার্ম ও ডেলিভারি করতে হবে। বারবার দেরি / বাতিল করলে দোকান সাময়িক বন্ধ (Gate) হতে পারে।</p><h3>৫. পেমেন্ট ও রিফান্ড</h3><p>বিক্রেতা নিজের বিকাশ / নগদ / রকেট নম্বরে পেমেন্ট নেয়। রিটার্ন প্রমাণিত হলে ১–৩ কর্মদিবসে রিফান্ড দিতে হবে — না দিলে স্থায়ী Block।</p><h3>৬. অভিযোগ</h3><p>ক্রেতার অভিযোগ এলে বিক্রেতাকে জবাব দিতে হবে। সমাধান না হলে Main Admin চূড়ান্ত সিদ্ধান্ত নিবেন।</p>'}
     
     };
     function openLegal(k){if(k==='privacy'){var m=document.getElementById('sbPolicyModal');if(m)m.classList.add('show');return;}var d=DATA[k];if(!d)return;document.getElementById('sbLegalTitle').textContent=d.t;document.getElementById('sbLegalBody').innerHTML=d.h;document.getElementById('sbLegalModal').classList.add('show');}
@@ -6046,6 +6120,81 @@ var token = await messaging.getToken({ vapidKey: window.SB_VAPID_PUBLIC_KEY });
     document.addEventListener("DOMContentLoaded", function(){ ensureSelects(); setTimeout(ensureSelects, 800); });
   })();
   </script>
+
+<!-- SB LOGIN GATE: লগইন ছাড়া কোনো অপশনে চাপ দিলে নিবন্ধন / লগইন করতে বলবে।
+     খোলা থাকবে: দোকান/পণ্য দেখা, ভিডিও দেখা, প্রাইভেসি পলিসি / নীতিমালা পড়া, ব্যবসায়ী আবেদন (নিবন্ধন নিজেই)। -->
+<script>
+(function(){
+  function sbIsLoggedIn(){
+    try{
+      if (window.SB && window.SB._currentFirebaseUser && window.SB._currentFirebaseUser.uid) return true;
+      if (typeof firebase !== "undefined" && firebase.auth && firebase.auth().currentUser) return true;
+      var s = null; try{ s = JSON.parse(localStorage.getItem('sb_session') || 'null'); }catch(e){}
+      if (s && s.uid) return true;
+    }catch(e){}
+    return false;
+  }
+  function sbAskLogin(){
+    alert((typeof CURRENT_LANG !== "undefined" && CURRENT_LANG === "en")
+      ? "Please register / login first to use this option."
+      : "এই অপশনটি ব্যবহার করতে আগে নিবন্ধন / লগইন করুন।");
+    try{ location.hash = "#dashboard"; }catch(e){}
+    var el = document.getElementById("dashLock");
+    if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  // লগইন লাগবে এমন অপশন — ভিডিও / ব্রাউজিং / নীতিমালা / ব্যবসায়ী আবেদন এখানে নেই, ওগুলো সবার জন্য খোলা
+  var PROTECTED_CLICK = "#orderSubmitBtn, #sbFastOrderBtn, #homeOrdersBtn, #custMyOrdersLink, #cartMyOrdersLink, #sbMainAdminFab, [data-require-login]";
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest(PROTECTED_CLICK);
+    if (!b) return;
+    if (sbIsLoggedIn()) return;
+    e.preventDefault(); e.stopPropagation();
+    sbAskLogin();
+  }, true);
+  ["trackOrderForm"].forEach(function(id){
+    var f = document.getElementById(id);
+    if (f) f.addEventListener("submit", function(e){
+      if (!sbIsLoggedIn()){ e.preventDefault(); e.stopPropagation(); sbAskLogin(); }
+    }, true);
+  });
+  var pf = document.getElementById("productForm");
+  if (pf) pf.addEventListener("submit", function(e){
+    if (!sbIsLoggedIn()){ e.preventDefault(); e.stopPropagation(); sbAskLogin(); return; }
+    // SB APPROVAL GATE: অনুমোদন ছাড়া পণ্য যোগ হবে না (রুলসও আটকাবে)
+    if (window.SB && window.SB._vendorApproved === false){
+      e.preventDefault(); e.stopPropagation();
+      alert((typeof CURRENT_LANG !== "undefined" && CURRENT_LANG === "en")
+        ? "Your application is still under review. Main Admin usually approves within 12-24 hours."
+        : "আপনার আবেদন এখনো যাচাই চলছে। Main Admin সাধারণত ১২–২৪ ঘণ্টার মধ্যে অনুমোদন দিবেন। অনুমোদন পেলে পণ্য যোগ করতে পারবেন।");
+    }
+  }, true);
+  // SB APPROVAL FLOW: ব্যবসায়ী আবেদন ফরম — লগইন থাকলে ইমেইল বসে যাবে, পাসওয়ার্ড লাগবে না
+  function sbSyncBizForm(){
+    try{
+      var logged = sbIsLoggedIn();
+      var em = document.getElementById("bizEmailInput");
+      var pw = document.getElementById("bizPassInput");
+      var pwLabel = document.getElementById("bizPassLabel");
+      var hint = document.getElementById("bizPassHint");
+      if (!em) return;
+      if (logged) {
+        var u = null;
+        try{ if (window.SB && window.SB._currentFirebaseUser) u = window.SB._currentFirebaseUser; }catch(e){}
+        try{ if (!u && typeof firebase !== "undefined" && firebase.auth) u = firebase.auth().currentUser; }catch(e){}
+        if (u && u.email) { em.value = u.email; em.readOnly = true; }
+        if (pw) { pw.required = false; pw.value = ""; if (pw.parentNode) pw.parentNode.style.display = "none"; }
+        if (pwLabel) pwLabel.style.display = "none";
+        if (hint) hint.textContent = "লগইন করা আছে — এই আবেদন আপনার অ্যাকাউন্টেই জমা হবে। Main Admin সাধারণত ১২–২৪ ঘণ্টার মধ্যে যাচাই করে অনুমোদন দিবেন।";
+      }
+    }catch(e){}
+  }
+  sbSyncBizForm();
+  setInterval(sbSyncBizForm, 3000);
+  // ব্যবসায়ী আবেদন ফরম লগইন ছাড়াও খোলা — কারণ নতুন ব্যবহারকারীর অ্যাকাউন্ট এই ফরমই বানায়।
+  // লগইন থাকলে আবেদন নিজের UID-তে জমা হবে, লগইন না থাকলে ফরম অ্যাকাউন্ট বানিয়ে আবেদন জমা দিবে।
+  // দুই ক্ষেত্রেই অনুমোদন না পাওয়া পর্যন্ত ড্যাশবোর্ড লক থাকবে।
+})();
+</script>
 </body>
 
 </html>
