@@ -6057,7 +6057,7 @@ showPage();
 
 <script>
 (function(){
-  window.SB_VAPID_PUBLIC_KEY = "[STRIPPED 87 bytes]";
+  window.SB_VAPID_PUBLIC_KEY = "BEs_-a-zJqMuqVc04pv2vKyQXABevSijGo5-SEpkLj-8JPJyV10SYmDTON6359eiyTH21QWHG4y4UR09IjRGVaE";
   function getLS(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
   function setLS(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
   function myTargets(){ var t=['all']; try{ var s=null; try{s=JSON.parse(localStorage.getItem('sb_session')||'null')}catch(e){} if(s){ if(s.role==='admin') t.push('admin'); if(s.role==='vendor'){t.push('vendor'); t.push('vendor:'+(s.uid||''));} if(s.uid) t.push('user:'+s.uid); if(s.email) t.push('email:'+s.email); if(s.phone) t.push('phone:'+s.phone); } var ph=localStorage.getItem('sb_saved_phone')||localStorage.getItem('sb_customer_phone')||''; if(ph) t.push('phone:'+ph); }catch(e){} return t; }
