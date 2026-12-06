@@ -22,12 +22,12 @@ messaging.onBackgroundMessage(function(payload) {
   const notificationTitle = notification.title || data.title || 'Smart Bazar';
   const notificationOptions = {
     body: notification.body || data.body || 'নতুন আপডেট এসেছে',
-    icon: '/icon.png',
-    badge: '/icon.png',
+    icon: '/smart-bazaar-/smart-bazar-logo.jpg',
+    badge: '/smart-bazaar-/smart-bazar-logo.jpg',
     tag: 'smart-bazar-noti',
     renotify: true,
     data: {
-      url: data.url || data.link || data.click_action || '/'
+      url: data.url || data.link || data.click_action || '/smart-bazaar-/'
     }
   };
 
@@ -39,7 +39,7 @@ self.addEventListener('notificationclick', function(event) {
   console.log('[firebase-messaging-sw.js] Notification click ', event);
   event.notification.close();
 
-  const url = (event.notification.data && event.notification.data.url) || '/';
+  const url = (event.notification.data && event.notification.data.url) || '/smart-bazaar-/';
 
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function(clientList) {
