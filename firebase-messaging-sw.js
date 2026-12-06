@@ -12,12 +12,48 @@ firebase.initializeApp({
 
 const messaging = firebase.messaging();
 
+// ব্যাকগ্রাউন্ডে মেসেজ আসলে নোটিফিকেশন দেখাবে
 messaging.onBackgroundMessage(function(payload) {
   console.log('[firebase-messaging-sw.js] Background message ', payload);
-  const notificationTitle = (payload.notification && payload.notification.title) || 'Smart Bazar';
+
+  const notification = payload.notification || {};
+  const data = payload.data || {};
+
+  const notificationTitle = notification.title || data.title || 'Smart Bazar';
   const notificationOptions = {
-    body: (payload.notification && payload.notification.body) || 'নতুন আপডেট এসেছে',
-    icon: '/smart-bazaar-/icon.png'
+    body: notification.body || data.body || 'নতুন আপডেট এসেছে',
+    icon: '/icon.png',
+    badge: '/icon.png',
+    tag: 'smart-bazar-noti',
+    renotify: true,
+    data: {
+      url: data.url || data.link || data.click_action || '/'
+    }
   };
-  self.registration.showNotification(notificationTitle, notificationOptions);
+
+  return self.registration.showNotification(notificationTitle, notificationOptions);
+});
+
+// নোটিফিকেশনে ক্লিক করলে সাইট খুলবে
+self.addEventListener('notificationclick', function(event) {
+  console.log('[firebase-messaging-sw.js] Notification click ', event);
+  event.notification.close();
+
+  const url = (event.notification.data && event.notification.data.url) || '/';
+
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function(clientList) {
+      // যদি সাইট আগেই খোলা থাকে, তাহলে ওইটাতেই ফোকাস করো
+      for (let i = 0; i < clientList.length; i++) {
+        const client = clientList[i];
+        if ('focus' in client) {
+          return client.focus();
+        }
+      }
+      // খোলা না থাকলে নতুন করে খোলো
+      if (clients.openWindow) {
+        return clients.openWindow(url);
+      }
+    })
+  );
 });
