@@ -1624,7 +1624,7 @@ table{border-radius:14px;overflow:hidden}
     </header>
     <main class="main-container">
       <a class="back" id="dashBackHome" href="#home">← হোম পেজে ফিরুন</a>
-      <button type="button" class="sb-mainadmin-fab" id="sbMainAdminFab">🛡️ Main Admin ড্যাশবোর্ড খুলুন</button>
+      <button type="button" class="sb-mainadmin-fab" id="sbMainAdminFab" style="display:none">🛡️ Main Admin ড্যাশবোর্ড খুলুন</button>
 
       <div class="dash-net" id="dashNet"></div>
       <div class="loading-banner" id="dashLoadingBanner">⏳ আপনার দোকানের তথ্য ও অর্ডার লোড হচ্ছে...</div>
@@ -4761,6 +4761,9 @@ var renderDashboardOrders = null;
     userEmailSpan.textContent = (CURRENT_LANG === "en" ? "Logged in: " : "লগইনকৃত: ") + (session.email || "") + roleTag;
 
     var isAdmin = session.role === "admin";
+    window.__sbIsAdmin = isAdmin;
+    var _fab = document.getElementById("sbMainAdminFab");
+    if (_fab) _fab.style.display = isAdmin ? "block" : "none";
     document.getElementById("adminMasterBar").classList.toggle("show", isAdmin);
     document.getElementById("adminVendorPerformanceBox").style.display = isAdmin ? "block" : "none";
     document.getElementById("adminCategoryBox").style.display = isAdmin ? "block" : "none";
@@ -4875,6 +4878,11 @@ var renderDashboardOrders = null;
     logoutBtn.addEventListener("click", async function () {
       if (typeof window.SB.logoutUser === "function") await window.SB.logoutUser();
       currentSession = null;
+      window.__sbIsAdmin = false;
+      var _fab2 = document.getElementById("sbMainAdminFab");
+      if (_fab2) _fab2.style.display = "none";
+      var _am = document.getElementById("sbAdminModal");
+      if (_am) _am.classList.remove("show");
       document.getElementById("adminMasterBar").classList.remove("show");
       dashBody.style.display = "none";
       dashLock.style.display = "block";
@@ -5476,6 +5484,9 @@ showPage();
   function saveShops(){setLs('sb_admin_shops',SB_ADMIN_SHOPS)}
   function allProducts(){var list=[];try{if(Array.isArray(window.PRODUCTS))list=list.concat(window.PRODUCTS)}catch(e){}try{var r=ls('sb_demo_remote_products',[]);r.forEach(function(p){if(!list.some(function(x){return x.id===p.id}))list.push(p)})}catch(e){}return list;}
   function renderAdmin(){
+    var _sess = null; try { _sess = JSON.parse(localStorage.getItem("sb_session") || "null"); } catch(e) {}
+    var _isAdmin = (window.__sbIsAdmin === true) || (_sess && _sess.role === "admin");
+    if (!_isAdmin) { var _m = document.getElementById("sbAdminModal"); if (_m) _m.classList.remove("show"); return; }
     var apps=ls('sb_demo_apps',[]);
     // Merge apps into admin shop list (keep Gate/Block state)
     apps.forEach(function(a){var uid=a.uid||a.id;if(!SB_ADMIN_SHOPS.some(function(s){return s.uid===uid})){SB_ADMIN_SHOPS.push({uid:uid,name:a.businessName||'দোকান',owner:a.ownerName||'',status:a.status||'pending'})}});
@@ -5508,7 +5519,11 @@ showPage();
         renderRecent(mode);alert('পণ্য ডিলিট হয়েছে।');};
       box.appendChild(d);});
   }
-  var fab=document.getElementById('sbMainAdminFab');if(fab)fab.onclick=function(){renderAdmin();var m=document.getElementById('sbAdminModal');if(m)m.classList.add('show');};
+  var fab=document.getElementById('sbMainAdminFab');if(fab)fab.onclick=function(){
+    var _sess2=null; try{ _sess2=JSON.parse(localStorage.getItem('sb_session')||'null'); }catch(e){}
+    var _ok = (window.__sbIsAdmin===true) || (_sess2 && _sess2.role==='admin');
+    if(!_ok){ alert((typeof CURRENT_LANG!=='undefined' && CURRENT_LANG==='en') ? 'Only Main Admin can open this dashboard.' : 'দুঃখিত! এই ড্যাশবোর্ড শুধু Main Admin-এর জন্য।'); return; }
+    renderAdmin();var m=document.getElementById('sbAdminModal');if(m)m.classList.add('show');};
   var closeBtn=document.getElementById('sbAdminClose');if(closeBtn)closeBtn.onclick=function(){document.getElementById('sbAdminModal').classList.remove('show');};
   var m=document.getElementById('sbAdminModal');if(m)m.addEventListener('click',function(e){if(e.target===m)m.classList.remove('show')});
   var b7=document.getElementById('sbRecent7Btn');if(b7)b7.onclick=function(){renderRecent('7')};
