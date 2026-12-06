@@ -6077,8 +6077,7 @@ showPage();
       var perm = await Notification.requestPermission(); if(perm!=='granted'){ alert('নোটিফিকেশন অনুমতি দাও'); return null; }
       var registration = await navigator.serviceWorker.register('/smart-bazaar-/firebase-messaging-sw.js');
 var messaging = firebase.messaging();
-messaging.useServiceWorker(registration);
-var token = await messaging.getToken({ vapidKey: window.SB_VAPID_PUBLIC_KEY });
+var token = await messaging.getToken({ vapidKey: window.SB_VAPID_PUBLIC_KEY, serviceWorkerRegistration: registration });
       if(token){ try{ localStorage.setItem('sb_fcm_token', token); }catch(e){} try{ var fb = window.SB && window.SB._firebase; var uid='anon'; var role='customer'; try{ var s=JSON.parse(localStorage.getItem('sb_session')||'null'); if(s){ if(s.uid) uid=s.uid; if(s.role) role=s.role; } }catch(e){} if(fb && fb.db){ await fb.db.collection('pushTokens').doc(uid+'_'+token.slice(-12)).set({ token: token, uid: uid, role: role, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, {merge:true}); } }catch(e){ console.warn('pushTokens save failed', e); } alert('✅ Push নোটিফিকেশন চালু! সাইট বন্ধ থাকলেও নোটিফিকেশন যাবে।'); return token; }
       return null;
     }catch(e){ console.warn('FCM failed', e); alert('Push চালু হয়নি: '+(e && e.message)); return null; }
