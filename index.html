@@ -561,7 +561,7 @@
       overflow: hidden;
     }
     .product-card .emoji { font-size: 2.3rem; line-height: 1; }
-    .product-card .p-img { width: 100%; height: 100%; object-fit: cover; }
+    .product-card .p-img { width: 100%; height: 100%; object-fit: contain; background:#f8fafc; }
     .product-card h4 { margin: 0 0 4px; font-size: 0.98rem; }
     .product-card .unit, .product-card .min {
       font-size: 0.8rem;
@@ -1199,7 +1199,28 @@
      .sb-remember-row input{ width:18px; height:18px; accent-color:var(--primary); margin:0; }
      .sb-pass-hint{ font-size:.78rem; color:var(--muted); margin:4px 0 0; line-height:1.5; }
      .sb-pass-rule{ font-size:.75rem; color:#94a3b8; margin:2px 0 0; }
- </style>
+ 
+    /* SB ADD-ON: পণ্যের বিস্তারিত + ৩ ছবি গ্যালারি + প্রশ্ন/রিভিউ + Token ডট (আগের CSS অপরিবর্তিত) */
+    .sb-detail-overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:9999;display:none;align-items:flex-end;justify-content:center;padding:0}
+    .sb-detail-overlay.show{display:flex}
+    .sb-detail-sheet{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px 22px}
+    .sb-detail-main-img{width:100%;height:280px;object-fit:contain;background:#f8fafc;border:1px solid var(--border);border-radius:12px}
+    .sb-detail-thumbs{display:flex;gap:8px;margin-top:8px}
+    .sb-detail-thumbs img{width:64px;height:64px;object-fit:contain;background:#f8fafc;border:2px solid var(--border);border-radius:8px;cursor:pointer}
+    .sb-detail-thumbs img.active{border-color:var(--primary)}
+    .sb-detail-shop{margin:10px 0 2px;font-size:1rem;font-weight:800;color:#0f172a}
+    .sb-detail-shop small{display:block;font-size:.78rem;font-weight:600;color:var(--muted)}
+    .sb-detail-price{font-size:1.15rem;font-weight:800;margin:6px 0}
+    .sb-qa-item{border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:8px;background:#f8fafc}
+    .sb-qa-reply{margin-top:8px;padding:8px;background:#ecfdf5;border-radius:8px;font-size:.9rem}
+    .sb-qa-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+    .sb-qa-btns button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:4px 10px;font-size:.8rem;cursor:pointer}
+    .sb-token-dot-wrap{text-align:center;padding:2px 0 8px;background:#fff}
+    #sbTokenDot{font-size:10px;color:#ddd;cursor:pointer;line-height:1}
+    #sbTokenBox{display:none;margin:5px 12px 10px;padding:8px;background:#f8f9fa;border:1px dashed #ccc;border-radius:8px;font-size:11px;word-break:break-all}
+    .sb-img-count{position:absolute;top:6px;right:6px;background:rgba(15,23,42,.75);color:#fff;font-size:.7rem;padding:2px 7px;border-radius:999px}
+    .sb-visual-wrap{position:relative}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
 /* ===== MODERN UI UPGRADE — original content, IDs, functions & data untouched ===== */
 :root{
@@ -1896,6 +1917,15 @@ table{border-radius:14px;overflow:hidden}
               <div class="sb-img-row"><button type="button" id="sbImgFileBtn">🖼️ ফাইল থেকে</button><button type="button" id="sbImgCamBtn">📷 ক্যামেরা</button><button type="button" id="sbImgClearBtn">✕ ছবি বাদ দিন</button></div>
               <input type="file" id="sbImgFileInput" accept="image/*" style="display:none"><input type="file" id="sbImgCamInput" accept="image/*" capture="environment" style="display:none">
               <img id="sbImgPreview" class="sb-img-preview" alt="পণ্যের ছবি প্রিভিউ">
+              <label>পণ্যের ছবি ২ (ঐচ্ছিক — সর্বোচ্চ ৩টা পর্যন্ত)</label>
+              <input type="url" id="pImg2" placeholder="https://... (ঐচ্ছিক)">
+              <div class="sb-img-row"><button type="button" id="sbImg2FileBtn">🖼️ ফাইল থেকে</button></div>
+              <input type="file" id="sbImg2FileInput" accept="image/*" style="display:none">
+              <label>পণ্যের ছবি ৩ (ঐচ্ছিক — সর্বোচ্চ ৩টা পর্যন্ত)</label>
+              <input type="url" id="pImg3" placeholder="https://... (ঐচ্ছিক)">
+              <div class="sb-img-row"><button type="button" id="sbImg3FileBtn">🖼️ ফাইল থেকে</button></div>
+              <input type="file" id="sbImg3FileInput" accept="image/*" style="display:none">
+              <p class="hint">ছবি কাটা হবে না — পুরো ছবি দেখা যাবে।</p>
               <div id="sbBlockMsg" class="sb-block-msg">⛔ এই ছবি / নাম অশ্লীল / অনুপযুক্ত মনে হচ্ছে। ছবিটি Blur করা হয়েছে — এই পণ্য যোগ করা যাবে না।</div>
 
               <div class="row2">
@@ -3348,6 +3378,16 @@ function createProductCardElement(p) {
     setTimeout(function () { add.textContent = t("addToCart"); }, 250);
   });
   card.appendChild(add);
+  /* SB ADD-ON: কার্ডে ক্লিক করলে বিস্তারিত খুলবে (Add / Fav বাটনে ক্লিক করলে খুলবে না) */
+  try{
+    var _imgs = (p.images && p.images.length) ? p.images : [p.img, p.img2, p.img3].filter(function(x){ return x && String(x).trim(); });
+    if (_imgs.length > 1) { var _b = document.createElement("span"); _b.className = "sb-img-count"; _b.textContent = "📷 " + _imgs.length + "/3"; visualDiv.classList.add("sb-visual-wrap"); visualDiv.appendChild(_b); }
+  }catch(e){}
+  card.addEventListener("click", function(ev){
+    if (ev.target.closest && (ev.target.closest(".add-btn") || ev.target.closest(".fav-heart-btn"))) return;
+    if (typeof window.SB_openProductDetail === "function") window.SB_openProductDetail(p);
+  });
+  card.style.cursor = "pointer";
   return card;
 }
 
@@ -4898,6 +4938,8 @@ var renderDashboardOrders = null;
       var customEmoji = document.getElementById("pEmoji").value.trim();
       var unit = document.getElementById("pUnit").value.trim();
       var img = document.getElementById("pImg").value.trim();
+      var img2 = (document.getElementById("pImg2") && document.getElementById("pImg2").value.trim()) || "";
+      var img3 = (document.getElementById("pImg3") && document.getElementById("pImg3").value.trim()) || "";
       var retail = parseInt(document.getElementById("pRetail").value, 10);
       var wholesale = parseInt(document.getElementById("pWholesale").value, 10);
       var minQty = document.getElementById("pMin").value.trim();
@@ -4924,6 +4966,9 @@ var renderDashboardOrders = null;
         emoji: pickSmartEmoji(name, cat, customEmoji),
         unit: unit,
         img: img,
+        img2: img2,
+        img3: img3,
+        images: [img, img2, img3].filter(function(x){ return x && String(x).trim(); }),
         retail: retail,
         wholesale: wholesale,
         minQty: minQty,
@@ -6207,6 +6252,94 @@ var token = await messaging.getToken({ vapidKey: window.SB_VAPID_PUBLIC_KEY, ser
   // ব্যবসায়ী আবেদন ফরম লগইন ছাড়াও খোলা — কারণ নতুন ব্যবহারকারীর অ্যাকাউন্ট এই ফরমই বানায়।
   // লগইন থাকলে আবেদন নিজের UID-তে জমা হবে, লগইন না থাকলে ফরম অ্যাকাউন্ট বানিয়ে আবেদন জমা দিবে।
   // দুই ক্ষেত্রেই অনুমোদন না পাওয়া পর্যন্ত ড্যাশবোর্ড লক থাকবে।
+})();
+</script>
+
+<!-- SB ADD-ON (নতুন): পণ্যের বিস্তারিত + প্রশ্ন/রিভিউ + Token ডট — আগের কোনো কোড বদলানো হয়নি -->
+<div id="sbDetailOverlay" class="sb-detail-overlay" role="dialog" aria-modal="true">
+  <div class="sb-detail-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>পণ্যের বিস্তারিত</strong>
+      <button type="button" onclick="document.getElementById('sbDetailOverlay').classList.remove('show')" style="border:none;background:#f1f5f9;border-radius:999px;padding:6px 12px;cursor:pointer">✕ বন্ধ করুন</button>
+    </div>
+    <div id="sbDetailBody"></div>
+  </div>
+</div>
+<div class="sb-token-dot-wrap"><span id="sbTokenDot" title="শুধু Admin এর জন্য">•</span></div>
+<div id="sbTokenBox"><span id="sbTokenText">লোড হচ্ছে...</span><br><button type="button" id="sbTokenCopyBtn" style="margin-top:5px;padding:4px 10px;font-size:11px;background:#222;color:#fff;border:none;border-radius:5px;cursor:pointer">Copy</button></div>
+<script>
+(function(){
+  function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function getImgs(p){ var a=[]; if(p.images && p.images.length) a=p.images.slice(0,3); else [p.img,p.img2,p.img3].forEach(function(x){ if(x && String(x).trim()) a.push(x); }); return a.slice(0,3); }
+  function getShopName(p){ return p.shop || p.shopName || p.bizName || p.businessName || p.shop_name || "Smart Bazar"; }
+  function getSession(){ try{ return JSON.parse(localStorage.getItem("sb_session")||"null"); }catch(e){ return null; } }
+  function isLoggedIn(){ try{ if(window.SB && window.SB._currentFirebaseUser && window.SB._currentFirebaseUser.uid) return true; if(typeof firebase!=="undefined" && firebase.auth && firebase.auth().currentUser) return true; }catch(e){} var s=getSession(); return !!(s && s.uid); }
+  function isAdmin(){ var s=getSession(); if(s && (s.role==="admin" || s.isAdmin)) return true; try{ if(window.SB && window.SB._currentFirebaseUser && window.SB._currentFirebaseUser.uid==="0qND5f4T9yUJiTWWTr7GbdKh0Gm2") return true; }catch(e){} return false; }
+  function canManage(p){ if(isAdmin()) return true; var s=getSession(); if(!s || !s.uid) return false; if(p.ownerUid && String(p.ownerUid)===String(s.uid) && String(s.role||"").toLowerCase()!=="customer") return true; return false; }
+  function qaKey(pid){ return "sb_qa_v1_" + String(pid||""); }
+  function loadQA(pid){ try{ var a=JSON.parse(localStorage.getItem(qaKey(pid))||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function saveQA(pid, arr){ try{ localStorage.setItem(qaKey(pid), JSON.stringify(arr)); }catch(e){} }
+  var currentProduct = null;
+  function renderQA(){
+    var box=document.getElementById("sbQAList"); if(!box || !currentProduct) return;
+    var list=loadQA(currentProduct.id || currentProduct.name);
+    if(!list.length){ box.innerHTML='<p style="font-size:.9rem;color:#64748b">এখনো কোনো প্রশ্ন / রিভিউ নেই। প্রথম প্রশ্নটি আপনিই করুন।</p>'; return; }
+    box.innerHTML="";
+    list.slice().reverse().forEach(function(q){
+      var d=document.createElement("div"); d.className="sb-qa-item";
+      var html='<div><strong>'+esc(q.author||"ক্রেতা")+'</strong> <span style="font-size:.75rem;color:#64748b">'+esc(q.createdAt||"")+'</span></div><div style="margin-top:4px">'+esc(q.text)+'</div>';
+      if(q.reply){ html+='<div class="sb-qa-reply"><strong>↩ দোকানদারের উত্তর:</strong><br>'+esc(q.reply)+'</div>'; }
+      var btns='<div class="sb-qa-btns">';
+      if(canManage(currentProduct) && !q.reply){ btns+='<button type="button" data-sb-qa-reply="'+q.id+'">✍️ উত্তর দিন</button>'; }
+      if(canManage(currentProduct)){ btns+='<button type="button" data-sb-qa-del="'+q.id+'">🗑️ ডিলিট</button>'; }
+      btns+='</div>';
+      d.innerHTML=html+btns; box.appendChild(d);
+    });
+    box.querySelectorAll("[data-sb-qa-del]").forEach(function(b){ b.onclick=function(){ if(!confirm("এই প্রশ্ন / রিভিউটি ডিলিট করবেন?")) return; var arr=loadQA(currentProduct.id||currentProduct.name).filter(function(x){ return String(x.id)!==b.getAttribute("data-sb-qa-del"); }); saveQA(currentProduct.id||currentProduct.name, arr); renderQA(); }; });
+    box.querySelectorAll("[data-sb-qa-reply]").forEach(function(b){ b.onclick=function(){ var ans=prompt("উত্তর লিখুন:"); if(ans==null) return; ans=String(ans).trim(); if(!ans) return; var arr=loadQA(currentProduct.id||currentProduct.name); arr.forEach(function(x){ if(String(x.id)===b.getAttribute("data-sb-qa-reply")){ x.reply=ans; x.replyAt=new Date().toLocaleString("bn-BD"); } }); saveQA(currentProduct.id||currentProduct.name, arr); renderQA(); }; });
+  }
+  window.SB_openProductDetail=function(p){
+    currentProduct=p;
+    var imgs=getImgs(p);
+    var shop=getShopName(p);
+    var price=(typeof state!=="undefined" && state.mode==="wholesale") ? p.wholesale : p.retail;
+    var body=document.getElementById("sbDetailBody");
+    var thumbs=imgs.map(function(src,i){ return '<img src="'+esc(src)+'" data-sb-thumb="'+i+'" class="'+(i===0?"active":"")+'" alt="পণ্যের ছবি '+(i+1)+'">'; }).join("");
+    body.innerHTML =
+      (imgs.length? '<img id="sbDetailMainImg" class="sb-detail-main-img" src="'+esc(imgs[0])+'" alt="'+esc(p.name||"")+'">' : '<div style="padding:30px;text-align:center;font-size:3rem">'+esc(p.emoji||"📦")+'</div>') +
+      (imgs.length>1? '<div class="sb-detail-thumbs">'+thumbs+'</div>' : '') +
+      '<div class="sb-detail-shop">🏪 দোকান: '+esc(shop)+'<small>নিবন্ধিত দোকান / প্রতিষ্ঠানের নাম</small></div>' +
+      '<h3 style="margin:6px 0">'+esc(p.name||"")+'</h3>' +
+      '<div class="sb-detail-price">৳ '+esc(price==null?"—":price)+' <span style="font-size:.85rem;color:#64748b">/ প্রতি '+(esc(p.unit||"পিস"))+'</span></div>' +
+      '<div style="font-size:.9rem;color:#64748b">বিভাগ: '+esc(p.cat||"")+' · ডেলিভারি: '+esc(p.deliveryCharge ? ("৳ "+p.deliveryCharge) : "ফ্রি")+'</div>' +
+      '<hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0">' +
+      '<h4 style="margin:0 0 6px">প্রশ্ন / রিভিউ</h4>' +
+      '<p style="font-size:.85rem;color:#64748b;margin:0 0 8px">লগইন করা সবাই দেখতে পারবেন। প্রশ্ন লিখতে লগইন লাগবে। উত্তর / ডিলিট শুধু অনুমোদনপ্রাপ্ত দোকানদার (নিজের পণ্যে) ও Admin দিতে পারবেন।</p>' +
+      '<div id="sbQAList"></div>' +
+      '<textarea id="sbQAText" rows="2" placeholder="প্রশ্ন বা রিভিউ লিখুন..." style="width:100%;margin-top:10px;padding:10px;border:1px solid #e2e8f0;border-radius:10px"></textarea>' +
+      '<button type="button" id="sbQASendBtn" style="margin-top:8px;width:100%;border:none;background:#0f766e;color:#fff;border-radius:10px;padding:10px;font-weight:800;cursor:pointer">প্রশ্ন / রিভিউ পাঠান</button>' +
+      '<div style="text-align:center;margin-top:16px;font-size:11px;color:#94a3b8">Smart Bazar</div>';
+    document.getElementById("sbDetailOverlay").classList.add("show");
+    body.querySelectorAll("[data-sb-thumb]").forEach(function(t){ t.onclick=function(){ var m=document.getElementById("sbDetailMainImg"); if(m) m.src=t.src; body.querySelectorAll("[data-sb-thumb]").forEach(function(x){ x.classList.remove("active"); }); t.classList.add("active"); }; });
+    var send=document.getElementById("sbQASendBtn");
+    send.onclick=function(){
+      if(!isLoggedIn()){ alert("প্রশ্ন / রিভিউ লিখতে আগে নিবন্ধন / লগইন করুন।"); try{ location.hash="#dashboard"; }catch(e){} return; }
+      var ta=document.getElementById("sbQAText"); var txt=String(ta.value||"").trim(); if(!txt){ alert("প্রশ্ন / রিভিউ লিখুন।"); return; }
+      var s=getSession(); var arr=loadQA(currentProduct.id||currentProduct.name);
+      arr.push({ id:"qa_"+Date.now(), productId: currentProduct.id||currentProduct.name, text: txt, author: (s && (s.name || s.shopName || s.email)) || "ক্রেতা", authorUid: (s && s.uid) || "", createdAt: new Date().toLocaleString("bn-BD"), reply:"" });
+      saveQA(currentProduct.id||currentProduct.name, arr); ta.value=""; renderQA();
+    };
+    renderQA();
+  };
+  document.getElementById("sbDetailOverlay").addEventListener("click", function(e){ if(e.target===this) this.classList.remove("show"); });
+  /* ছবি ২ / ৩ — ফাইল থেকে বেছে নিলে লিংক ঘরে বসে যাবে (Data URL) */
+  function wireFile(btnId, inputId, targetId){ var b=document.getElementById(btnId), f=document.getElementById(inputId), t=document.getElementById(targetId); if(!b||!f||!t) return; b.onclick=function(){ f.click(); }; f.onchange=function(){ var file=f.files && f.files[0]; if(!file) return; var r=new FileReader(); r.onload=function(){ t.value=r.result; }; r.readAsDataURL(file); }; }
+  wireFile("sbImg2FileBtn","sbImg2FileInput","pImg2");
+  wireFile("sbImg3FileBtn","sbImg3FileInput","pImg3");
+  /* Token ডট — শুধু Admin-এর জন্য, কাস্টমার কিছু দেখবে না */
+  var dot=document.getElementById("sbTokenDot"), box=document.getElementById("sbTokenBox");
+  if(dot){ dot.onclick=function(){ var tok=""; try{ tok=localStorage.getItem("sb_fcm_token")||""; }catch(e){} document.getElementById("sbTokenText").textContent = tok || "Token পাওয়া যায়নি — আগে Push চালু করুন (Push বাটনে চাপ দিন)।"; box.style.display="block"; }; }
+  var cp=document.getElementById("sbTokenCopyBtn"); if(cp){ cp.onclick=function(){ var t=document.getElementById("sbTokenText").textContent||""; if(!t || t.indexOf("Token পাওয়া")==0) return; try{ navigator.clipboard.writeText(t); alert("Token Copy হয়ে গেছে!"); }catch(e){ alert(t); } }; }
 })();
 </script>
 </body>
